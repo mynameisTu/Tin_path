@@ -91,7 +91,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
         <form onSubmit={handleSave} className="p-6 space-y-4 text-sm text-[#202020] dark:text-[#E0E0E0]">
           {/* Google Sign-in Section */}
-          <div className="p-4 rounded-xl bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#333333]">
+          <div className="p-4 rounded-lg bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#333333]">
             <div className="flex items-center justify-between gap-3">
               <div>
                 <p className="font-semibold text-sm text-gray-900 dark:text-white flex items-center gap-1.5">
@@ -148,7 +148,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               required
               value={displayName}
               onChange={(e) => setDisplayName(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 dark:border-[#333] bg-white dark:bg-[#121212] focus:outline-none focus:border-[#2878C8] text-sm"
+              className="w-full px-3.5 py-2.5 rounded-md border border-gray-300 dark:border-[#333] bg-white dark:bg-[#121212] focus:outline-none focus:border-[#2878C8] text-sm"
               placeholder="Nguyễn Văn A"
             />
           </div>
@@ -161,7 +161,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 type="text"
                 disabled
                 value={PROVINCE_NAME}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-[#333] bg-gray-100 dark:bg-[#1A1A1A] text-gray-500 cursor-not-allowed text-sm font-medium"
+                className="w-full px-3.5 py-2.5 rounded-md border border-gray-200 dark:border-[#333] bg-gray-100 dark:bg-[#1A1A1A] text-gray-500 cursor-not-allowed text-sm font-medium"
               />
             </div>
             <div>
@@ -169,7 +169,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               <select
                 value={district}
                 onChange={(e) => handleDistrictChange(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 dark:border-[#333] bg-white dark:bg-[#121212] focus:outline-none focus:border-[#2878C8] text-sm"
+                className="w-full px-3.5 py-2.5 rounded-md border border-gray-300 dark:border-[#333] bg-white dark:bg-[#121212] focus:outline-none focus:border-[#2878C8] text-sm"
               >
                 {QUANG_NGAI_DISTRICTS.map((d) => (
                   <option key={d} value={d}>
@@ -186,7 +186,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             <select
               value={schoolId}
               onChange={(e) => setSchoolId(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 dark:border-[#333] bg-white dark:bg-[#121212] focus:outline-none focus:border-[#2878C8] text-sm font-medium"
+              className="w-full px-3.5 py-2.5 rounded-md border border-gray-300 dark:border-[#333] bg-white dark:bg-[#121212] focus:outline-none focus:border-[#2878C8] text-sm font-medium"
             >
               {availableSchools.map((s) => (
                 <option key={s.id} value={s.id}>
@@ -208,7 +208,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               <select
                 value={grade}
                 onChange={(e) => setGrade(e.target.value as any)}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 dark:border-[#333] bg-white dark:bg-[#121212] focus:outline-none focus:border-[#2878C8] text-sm"
+                className="w-full px-3.5 py-2.5 rounded-md border border-gray-300 dark:border-[#333] bg-white dark:bg-[#121212] focus:outline-none focus:border-[#2878C8] text-sm"
               >
                 <option value="12">Lớp 12 (Thi Tốt Nghiệp)</option>
                 <option value="11">Lớp 11</option>
@@ -220,7 +220,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               <select
                 value={track}
                 onChange={(e) => setTrack(e.target.value as any)}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 dark:border-[#333] bg-white dark:bg-[#121212] focus:outline-none focus:border-[#2878C8] text-sm font-semibold"
+                className="w-full px-3.5 py-2.5 rounded-md border border-gray-300 dark:border-[#333] bg-white dark:bg-[#121212] focus:outline-none focus:border-[#2878C8] text-sm font-semibold"
               >
                 <option value="CS">Khoa học máy tính (CS)</option>
                 <option value="ICT">Tin học ứng dụng (ICT)</option>
@@ -238,7 +238,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               <select
                 value={targetScore}
                 onChange={(e) => setTargetScore(Number(e.target.value))}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 dark:border-[#333] bg-white dark:bg-[#121212] focus:outline-none focus:border-[#2878C8] text-sm font-bold text-[#2878C8]"
+                className="w-full px-3.5 py-2.5 rounded-md border border-gray-300 dark:border-[#333] bg-white dark:bg-[#121212] focus:outline-none focus:border-[#2878C8] text-sm font-bold text-[#2878C8]"
               >
                 <option value="10.0">10.0 Điểm (Thủ khoa)</option>
                 <option value="9.5">9.5 Điểm</option>
@@ -258,7 +258,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               <select
                 value={dailyMinutes}
                 onChange={(e) => setDailyMinutes(Number(e.target.value))}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 dark:border-[#333] bg-white dark:bg-[#121212] focus:outline-none focus:border-[#2878C8] text-sm"
+                className="w-full px-3.5 py-2.5 rounded-md border border-gray-300 dark:border-[#333] bg-white dark:bg-[#121212] focus:outline-none focus:border-[#2878C8] text-sm"
               >
                 <option value="15">15 phút / ngày</option>
                 <option value="30">30 phút / ngày</option>
@@ -276,7 +276,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               <button
                 type="button"
                 onClick={() => setRole('student')}
-                className={`flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold border transition-colors ${
+                className={`flex-1 py-2 px-3 rounded-md text-xs sm:text-sm font-semibold border transition-colors ${
                   role === 'student'
                     ? 'bg-[#2878C8] text-white border-[#2878C8] shadow-xs'
                     : 'border-gray-200 dark:border-[#333] text-gray-700 dark:text-gray-300'
@@ -287,7 +287,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               <button
                 type="button"
                 onClick={() => setRole('teacher')}
-                className={`flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold border transition-colors ${
+                className={`flex-1 py-2 px-3 rounded-md text-xs sm:text-sm font-semibold border transition-colors ${
                   role === 'teacher'
                     ? 'bg-[#2878C8] text-white border-[#2878C8] shadow-xs'
                     : 'border-gray-200 dark:border-[#333] text-gray-700 dark:text-gray-300'
@@ -303,13 +303,13 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="px-4.5 py-2.5 rounded-xl text-sm font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-[#2A2A2A]"
+              className="px-4.5 py-2.5 rounded-md text-sm font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-[#2A2A2A]"
             >
               Đóng
             </button>
             <button
               type="submit"
-              className="px-6 py-2.5 rounded-xl text-sm font-bold text-white bg-[#2878C8] hover:bg-[#2068B0] transition-colors shadow-xs"
+              className="px-6 py-2.5 rounded-md text-sm font-bold text-white bg-[#2878C8] hover:bg-[#2068B0] transition-colors shadow-xs"
             >
               Lưu thiết lập
             </button>

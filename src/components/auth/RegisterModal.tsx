@@ -360,7 +360,7 @@ export const RegisterModal: React.FC<RegisterModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="absolute top-5 right-5 p-2 rounded-xl text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors z-20 cursor-pointer"
+            className="absolute top-5 right-5 p-2 rounded-md text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors z-20 cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -470,7 +470,7 @@ export const RegisterModal: React.FC<RegisterModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setStep('role_select')}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-500 hover:text-gray-800 dark:hover:text-gray-200 transition-colors py-1.5 px-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer -ml-2"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-500 hover:text-gray-800 dark:hover:text-gray-200 transition-colors py-1.5 px-3 rounded-md hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer -ml-2"
                 >
                   <ChevronLeft className="w-4 h-4" />
                   <span>Quay lại</span>
@@ -517,7 +517,7 @@ export const RegisterModal: React.FC<RegisterModalProps> = ({
                         placeholder="Nguyễn"
                         value={form.firstName}
                         onChange={(e) => setField('firstName', e.target.value)}
-                        className={`w-full pl-9 pr-3.5 py-2.5 text-sm rounded-xl border bg-white dark:bg-[#141414] text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 transition-all ${
+                        className={`w-full pl-9 pr-3.5 py-2.5 text-sm rounded-md border bg-white dark:bg-[#141414] text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 transition-all ${
                           errors.firstName
                             ? 'border-red-400 bg-red-50 focus:ring-red-500/20'
                             : form.role === 'teacher'
@@ -540,7 +540,7 @@ export const RegisterModal: React.FC<RegisterModalProps> = ({
                       placeholder="Văn An"
                       value={form.lastName}
                       onChange={(e) => setField('lastName', e.target.value)}
-                      className={`w-full px-3.5 py-2.5 text-sm rounded-xl border bg-white dark:bg-[#141414] text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 transition-all ${
+                      className={`w-full px-3.5 py-2.5 text-sm rounded-md border bg-white dark:bg-[#141414] text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 transition-all ${
                         errors.lastName
                           ? 'border-red-400 bg-red-50 focus:ring-red-500/20'
                           : form.role === 'teacher'
@@ -566,7 +566,7 @@ export const RegisterModal: React.FC<RegisterModalProps> = ({
                       placeholder="ten@email.com"
                       value={form.email}
                       onChange={(e) => setField('email', e.target.value)}
-                      className={`w-full pl-9 pr-3.5 py-2.5 text-sm rounded-xl border bg-white dark:bg-[#141414] text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 transition-all ${
+                      className={`w-full pl-9 pr-3.5 py-2.5 text-sm rounded-md border bg-white dark:bg-[#141414] text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 transition-all ${
                         errors.email
                           ? 'border-red-400 bg-red-50 focus:ring-red-500/20'
                           : form.role === 'teacher'
@@ -596,7 +596,7 @@ export const RegisterModal: React.FC<RegisterModalProps> = ({
                       placeholder="Tối thiểu 8 ký tự"
                       value={form.password}
                       onChange={(e) => setField('password', e.target.value)}
-                      className={`w-full pl-9 pr-10 py-2.5 text-sm rounded-xl border bg-white dark:bg-[#141414] text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 transition-all ${
+                      className={`w-full pl-9 pr-10 py-2.5 text-sm rounded-md border bg-white dark:bg-[#141414] text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 transition-all ${
                         errors.password
                           ? 'border-red-400 bg-red-50 focus:ring-red-500/20'
                           : form.role === 'teacher'
@@ -629,7 +629,7 @@ export const RegisterModal: React.FC<RegisterModalProps> = ({
                       placeholder="Nhập lại mật khẩu"
                       value={form.confirmPassword}
                       onChange={(e) => setField('confirmPassword', e.target.value)}
-                      className={`w-full pl-9 pr-10 py-2.5 text-sm rounded-xl border bg-white dark:bg-[#141414] text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 transition-all ${
+                      className={`w-full pl-9 pr-10 py-2.5 text-sm rounded-md border bg-white dark:bg-[#141414] text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 transition-all ${
                         errors.confirmPassword
                           ? 'border-red-400 bg-red-50 focus:ring-red-500/20'
                           : form.role === 'teacher'
@@ -668,7 +668,7 @@ export const RegisterModal: React.FC<RegisterModalProps> = ({
                         setShowSchoolDropdown(true);
                       }}
                       onFocus={() => setShowSchoolDropdown(true)}
-                      className={`w-full pl-9 pr-3.5 py-2.5 text-sm rounded-xl border bg-white dark:bg-[#141414] text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 transition-all ${
+                      className={`w-full pl-9 pr-3.5 py-2.5 text-sm rounded-md border bg-white dark:bg-[#141414] text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 transition-all ${
                         errors.school
                           ? 'border-red-400 bg-red-50 focus:ring-red-500/20'
                           : form.role === 'teacher'
@@ -691,7 +691,7 @@ export const RegisterModal: React.FC<RegisterModalProps> = ({
                             setSchoolQuery('');
                             setShowSchoolDropdown(false);
                           }}
-                          className="w-full text-left px-3.5 py-2 rounded-xl text-xs sm:text-sm text-gray-800 dark:text-gray-200 hover:bg-blue-50 dark:hover:bg-blue-950/40 hover:text-blue-600 transition-colors cursor-pointer"
+                          className="w-full text-left px-3.5 py-2 rounded-md text-xs sm:text-sm text-gray-800 dark:text-gray-200 hover:bg-blue-50 dark:hover:bg-blue-950/40 hover:text-blue-600 transition-colors cursor-pointer"
                         >
                           {school}
                         </button>
@@ -712,7 +712,7 @@ export const RegisterModal: React.FC<RegisterModalProps> = ({
                           key={g}
                           type="button"
                           onClick={() => setField('grade', g)}
-                          className={`py-2.5 rounded-xl text-sm font-semibold border transition-all cursor-pointer ${
+                          className={`py-2.5 rounded-md text-sm font-semibold border transition-all cursor-pointer ${
                             form.grade === g
                               ? 'border-blue-600 bg-blue-600 text-white shadow-sm'
                               : 'border-gray-200 dark:border-gray-700 bg-gray-50/80 dark:bg-[#252525] text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-[#2e2e2e]'
@@ -732,7 +732,7 @@ export const RegisterModal: React.FC<RegisterModalProps> = ({
                 type="button"
                 onClick={handleSendOTP}
                 disabled={isLoading}
-                className={`w-full mt-5 py-3 px-4 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 transition-all disabled:opacity-60 text-white cursor-pointer shadow-md ${
+                className={`w-full mt-5 py-3 px-4 rounded-md font-semibold text-sm flex items-center justify-center gap-2 transition-all disabled:opacity-60 text-white cursor-pointer shadow-md ${
                   form.role === 'teacher'
                     ? 'bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 shadow-emerald-500/25'
                     : 'bg-blue-600 hover:bg-blue-700 active:bg-blue-800 shadow-blue-500/25'
@@ -774,7 +774,7 @@ export const RegisterModal: React.FC<RegisterModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setStep('register')}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-500 hover:text-gray-800 dark:hover:text-gray-200 transition-colors py-1.5 px-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer -ml-2"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-500 hover:text-gray-800 dark:hover:text-gray-200 transition-colors py-1.5 px-3 rounded-md hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer -ml-2"
                 >
                   <ChevronLeft className="w-4 h-4" />
                   <span>Quay lại</span>
@@ -864,7 +864,7 @@ export const RegisterModal: React.FC<RegisterModalProps> = ({
                 type="button"
                 onClick={handleVerifyOTP}
                 disabled={isLoading || form.otp.length !== 6}
-                className="w-full py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-semibold text-sm flex items-center justify-center gap-2 transition-all disabled:opacity-60 shadow-md shadow-blue-500/25 cursor-pointer"
+                className="w-full py-3 px-4 rounded-md bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-semibold text-sm flex items-center justify-center gap-2 transition-all disabled:opacity-60 shadow-md shadow-blue-500/25 cursor-pointer"
               >
                 {isLoading ? (
                   <Loader2 className="w-4 h-4 animate-spin" />
@@ -883,7 +883,7 @@ export const RegisterModal: React.FC<RegisterModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setStep('role_select')}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-500 hover:text-gray-800 dark:hover:text-gray-200 transition-colors py-1.5 px-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer -ml-2"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-500 hover:text-gray-800 dark:hover:text-gray-200 transition-colors py-1.5 px-3 rounded-md hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer -ml-2"
                 >
                   <ChevronLeft className="w-4 h-4" />
                   <span>Quay lại</span>
@@ -931,7 +931,7 @@ export const RegisterModal: React.FC<RegisterModalProps> = ({
                       }));
                       setErrors({});
                     }}
-                    className={`py-2 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer ${
+                    className={`py-2 px-3 rounded-md text-xs font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer ${
                       form.role === 'student'
                         ? 'bg-white dark:bg-[#1E1E1E] text-blue-600 dark:text-blue-400 shadow-sm'
                         : 'text-gray-500 dark:text-gray-400 hover:text-gray-700'
@@ -952,7 +952,7 @@ export const RegisterModal: React.FC<RegisterModalProps> = ({
                       }));
                       setErrors({});
                     }}
-                    className={`py-2 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer ${
+                    className={`py-2 px-3 rounded-md text-xs font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer ${
                       form.role === 'teacher'
                         ? 'bg-white dark:bg-[#1E1E1E] text-blue-600 dark:text-blue-400 shadow-sm'
                         : 'text-gray-500 dark:text-gray-400 hover:text-gray-700'
@@ -975,7 +975,7 @@ export const RegisterModal: React.FC<RegisterModalProps> = ({
                     placeholder="ten@email.com"
                     value={form.email}
                     onChange={(e) => setField('email', e.target.value)}
-                    className={`w-full px-3.5 py-2.5 text-sm rounded-xl border bg-white dark:bg-[#141414] text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all ${
+                    className={`w-full px-3.5 py-2.5 text-sm rounded-md border bg-white dark:bg-[#141414] text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all ${
                       errors.email ? 'border-red-400 bg-red-50' : 'border-gray-200 dark:border-gray-700'
                     }`}
                   />
@@ -994,7 +994,7 @@ export const RegisterModal: React.FC<RegisterModalProps> = ({
                       placeholder="••••••••"
                       value={form.password}
                       onChange={(e) => setField('password', e.target.value)}
-                      className={`w-full px-3.5 py-2.5 pr-10 text-sm rounded-xl border bg-white dark:bg-[#141414] text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all ${
+                      className={`w-full px-3.5 py-2.5 pr-10 text-sm rounded-md border bg-white dark:bg-[#141414] text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all ${
                         errors.password ? 'border-red-400 bg-red-50' : 'border-gray-200 dark:border-gray-700'
                       }`}
                     />
@@ -1015,7 +1015,7 @@ export const RegisterModal: React.FC<RegisterModalProps> = ({
                   type="button"
                   onClick={() => handleLogin()}
                   disabled={isLoading || !form.role}
-                  className="w-full mt-2 py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-semibold text-sm flex items-center justify-center gap-2 transition-all disabled:opacity-60 shadow-md shadow-blue-500/25 cursor-pointer"
+                  className="w-full mt-2 py-3 px-4 rounded-md bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-semibold text-sm flex items-center justify-center gap-2 transition-all disabled:opacity-60 shadow-md shadow-blue-500/25 cursor-pointer"
                 >
                   {isLoading ? (
                     <Loader2 className="w-4 h-4 animate-spin" />

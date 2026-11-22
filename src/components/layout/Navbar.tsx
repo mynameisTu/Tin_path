@@ -173,7 +173,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <div className="flex items-center gap-2 sm:gap-3 h-full shrink-0">
             {/* Demo Mode Badge */}
             {isDemoMode && (
-              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[11px] font-semibold">
+              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[11px] font-semibold">
                 <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping" />
                 <span>Trải nghiệm Demo</span>
                 {onExitDemo && (
@@ -409,7 +409,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       {/* Modal: Báo cáo vấn đề (Matching VNOI Problem Reporter) */}
       {isReportModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-          <div className="bg-white dark:bg-[#1E1E1E] w-full max-w-md rounded-xl border border-gray-200 dark:border-[#333] shadow-2xl p-5 text-gray-800 dark:text-gray-100">
+          <div className="bg-white dark:bg-[#1E1E1E] w-full max-w-md rounded-lg border border-gray-200 dark:border-[#333] shadow-lg p-5 text-gray-800 dark:text-gray-100">
             <div className="flex items-center justify-between pb-3 border-b border-gray-100 dark:border-[#2C2C2C]">
               <div className="flex items-center gap-2">
                 <AlertTriangle className="w-5 h-5 text-amber-500" />
@@ -427,7 +427,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             {reportSent ? (
               <div className="py-8 text-center space-y-2">
-                <CheckCircle2 className="w-12 h-12 text-[#22A06B] mx-auto animate-bounce" />
+                <CheckCircle2 className="w-12 h-12 text-[#22A06B] mx-auto" />
                 <h4 className="font-bold text-base text-gray-900 dark:text-white">
                   Đã tiếp nhận báo cáo!
                 </h4>

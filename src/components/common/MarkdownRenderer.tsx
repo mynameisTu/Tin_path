@@ -41,7 +41,7 @@ const CodeBlock: React.FC<{ children?: React.ReactNode }> = ({ children }) => {
   };
 
   return (
-    <div className="not-prose my-3 rounded-xl overflow-hidden border border-gray-800 bg-[#18181b] text-gray-100 shadow-md">
+    <div className="not-prose my-3 rounded-lg overflow-hidden border border-gray-800 bg-[#18181b] text-gray-100 shadow-md">
       {/* Header bar with language & copy button */}
       <div className="flex items-center justify-between px-3.5 py-1.5 bg-[#202024] border-b border-gray-800 text-[11px] font-mono text-gray-400 select-none">
         <span className="uppercase tracking-wider font-semibold text-gray-300">

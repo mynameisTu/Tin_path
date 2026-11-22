@@ -817,7 +817,7 @@ export default function App() {
       {/* 4. Privacy & Terms Modal */}
       {isPrivacyOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-[#1E1E1E] rounded-xl max-w-lg w-full p-6 sm:p-7 border border-gray-200 dark:border-[#333] shadow-2xl text-sm space-y-4">
+          <div className="bg-white dark:bg-[#1E1E1E] rounded-lg max-w-lg w-full p-6 sm:p-7 border border-gray-200 dark:border-[#333] shadow-lg text-sm space-y-4">
             <h3 className="font-bold text-base text-gray-900 dark:text-white">
               Chính sách Quyền riêng tư & Bảo vệ Dữ liệu TinPath
             </h3>

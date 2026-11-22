@@ -115,7 +115,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
   return (
     <div className="space-y-6 text-[#202020] dark:text-[#E0E0E0]">
       {/* Teacher Top Bar */}
-      <div className="bg-white dark:bg-[#1E1E1E] rounded-xl border border-gray-200 dark:border-[#333] p-6 shadow-xs">
+      <div className="bg-white dark:bg-[#1E1E1E] rounded-lg border border-gray-200 dark:border-[#333] p-6 shadow-xs">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-5">
           <div>
             <h2 className="text-2xl font-bold text-gray-900 dark:text-white flex items-center gap-2.5">
@@ -173,25 +173,25 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
         <div className="space-y-6">
           {/* Key KPI Stats */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-5">
-            <div className="bg-white dark:bg-[#1E1E1E] p-5 rounded-xl border border-gray-200 dark:border-[#333] shadow-xs">
+            <div className="bg-white dark:bg-[#1E1E1E] p-5 rounded-lg border border-gray-200 dark:border-[#333] shadow-xs">
               <span className="text-xs font-semibold text-gray-500 block mb-1">Lớp quản lý</span>
               <span className="text-3xl font-bold text-gray-900 dark:text-white tabular-nums">
                 {classrooms.length}
               </span>
             </div>
-            <div className="bg-white dark:bg-[#1E1E1E] p-5 rounded-xl border border-gray-200 dark:border-[#333] shadow-xs">
+            <div className="bg-white dark:bg-[#1E1E1E] p-5 rounded-lg border border-gray-200 dark:border-[#333] shadow-xs">
               <span className="text-xs font-semibold text-gray-500 block mb-1">Tổng số học sinh</span>
               <span className="text-3xl font-bold text-[#2878C8] tabular-nums">
                 {totalStudents}
               </span>
             </div>
-            <div className="bg-white dark:bg-[#1E1E1E] p-5 rounded-xl border border-gray-200 dark:border-[#333] shadow-xs">
+            <div className="bg-white dark:bg-[#1E1E1E] p-5 rounded-lg border border-gray-200 dark:border-[#333] shadow-xs">
               <span className="text-xs font-semibold text-gray-500 block mb-1">Bài tập đang giao</span>
               <span className="text-3xl font-bold text-amber-500 tabular-nums">
                 {assignments.filter((a) => a.status === 'active').length}
               </span>
             </div>
-            <div className="bg-white dark:bg-[#1E1E1E] p-5 rounded-xl border border-gray-200 dark:border-[#333] shadow-xs">
+            <div className="bg-white dark:bg-[#1E1E1E] p-5 rounded-lg border border-gray-200 dark:border-[#333] shadow-xs">
               <span className="text-xs font-semibold text-gray-500 block mb-1">Tỷ lệ nộp bài</span>
               <span className="text-3xl font-bold text-[#22A06B] tabular-nums">
                 {completionRate}
@@ -202,7 +202,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
           {/* Quick lists */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Active Classrooms */}
-            <div className="bg-white dark:bg-[#1E1E1E] rounded-xl border border-gray-200 dark:border-[#333] p-6 shadow-xs space-y-4">
+            <div className="bg-white dark:bg-[#1E1E1E] rounded-lg border border-gray-200 dark:border-[#333] p-6 shadow-xs space-y-4">
               <div className="flex items-center justify-between">
                 <h3 className="text-sm font-bold uppercase tracking-wider text-gray-900 dark:text-white">
                   Danh sách lớp học trực tuyến
@@ -211,7 +211,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
               </div>
 
               {classrooms.length === 0 ? (
-                <div className="py-8 px-4 rounded-xl border border-dashed border-gray-200 dark:border-[#333] text-center space-y-2.5">
+                <div className="py-8 px-4 rounded-lg border border-dashed border-gray-200 dark:border-[#333] text-center space-y-2.5">
                   <BookOpen className="w-8 h-8 text-gray-400 mx-auto" />
                   <p className="text-sm font-semibold text-gray-700 dark:text-gray-300">
                     Chưa có lớp học trực tuyến nào
@@ -231,7 +231,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                   {classrooms.map((cls) => (
                     <div
                       key={cls.id}
-                      className="p-4 rounded-xl border border-gray-200 dark:border-[#333] bg-gray-50/50 dark:bg-[#252525] flex items-center justify-between text-sm"
+                      className="p-4 rounded-md border border-gray-200 dark:border-[#333] bg-gray-50/50 dark:bg-[#252525] flex items-center justify-between text-sm"
                     >
                       <div>
                         <h4 className="font-bold text-gray-900 dark:text-white text-base">{cls.name}</h4>
@@ -251,7 +251,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
             </div>
 
             {/* Students requiring attention */}
-            <div className="bg-white dark:bg-[#1E1E1E] rounded-xl border border-gray-200 dark:border-[#333] p-6 shadow-xs space-y-4">
+            <div className="bg-white dark:bg-[#1E1E1E] rounded-lg border border-gray-200 dark:border-[#333] p-6 shadow-xs space-y-4">
               <div className="flex items-center justify-between">
                 <h3 className="text-sm font-bold uppercase tracking-wider text-gray-900 dark:text-white flex items-center gap-2">
                   <AlertCircle className="w-5 h-5 text-amber-500" />
@@ -260,7 +260,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
               </div>
 
               {!isDemo && (classrooms.length === 0 || totalStudents === 0) ? (
-                <div className="py-8 px-4 rounded-xl border border-dashed border-gray-200 dark:border-[#333] text-center space-y-2">
+                <div className="py-8 px-4 rounded-lg border border-dashed border-gray-200 dark:border-[#333] text-center space-y-2">
                   <Users className="w-8 h-8 text-gray-400 mx-auto" />
                   <p className="text-sm font-semibold text-gray-700 dark:text-gray-300">
                     Chưa có học sinh cần hỗ trợ
@@ -271,7 +271,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                 </div>
               ) : (
                 <div className="space-y-3 text-sm">
-                  <div className="p-4 rounded-xl bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/40">
+                  <div className="p-4 rounded-md bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/40">
                     <div className="flex justify-between font-bold text-gray-900 dark:text-white text-base">
                       <span>Lê Hoàng Nam (12 Tin)</span>
                       <span className="text-amber-600">Điểm TB: 6.2đ</span>
@@ -281,7 +281,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/40">
+                  <div className="p-4 rounded-md bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/40">
                     <div className="flex justify-between font-bold text-gray-900 dark:text-white text-base">
                       <span>Võ Thị Thanh Thảo (12 Tin)</span>
                       <span className="text-amber-600">Điểm TB: 6.5đ</span>
@@ -299,7 +299,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
 
       {/* SECTION 2: LỚP HỌC */}
       {activeSection === 'classes' && (
-        <div className="bg-white dark:bg-[#1E1E1E] rounded-xl border border-gray-200 dark:border-[#333] p-6 shadow-xs space-y-5">
+        <div className="bg-white dark:bg-[#1E1E1E] rounded-lg border border-gray-200 dark:border-[#333] p-6 shadow-xs space-y-5">
           <div className="flex justify-between items-center">
             <h3 className="text-lg font-bold text-gray-900 dark:text-white">Quản lý lớp học</h3>
             <button
@@ -311,7 +311,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
           </div>
 
           {classrooms.length === 0 ? (
-            <div className="py-12 px-4 rounded-xl border border-dashed border-gray-200 dark:border-[#333] text-center space-y-3">
+            <div className="py-12 px-4 rounded-lg border border-dashed border-gray-200 dark:border-[#333] text-center space-y-3">
               <Users className="w-10 h-10 text-gray-400 mx-auto" />
               <h4 className="font-bold text-gray-800 dark:text-gray-200 text-base">Chưa có lớp học nào</h4>
               <p className="text-xs text-gray-500 max-w-sm mx-auto">
@@ -329,7 +329,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
               {classrooms.map((c) => (
                 <div
                   key={c.id}
-                  className="p-5 rounded-xl border border-gray-200 dark:border-[#333] bg-gray-50/50 dark:bg-[#252525] space-y-2.5 text-sm"
+                  className="p-5 rounded-md border border-gray-200 dark:border-[#333] bg-gray-50/50 dark:bg-[#252525] space-y-2.5 text-sm"
                 >
                   <div className="flex justify-between items-start">
                     <h4 className="font-bold text-base text-gray-900 dark:text-white">{c.name}</h4>
@@ -357,7 +357,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
 
       {/* SECTION 3: BÀI TẬP */}
       {activeSection === 'assignments' && (
-        <div className="bg-white dark:bg-[#1E1E1E] rounded-xl border border-gray-200 dark:border-[#333] p-6 shadow-xs space-y-5">
+        <div className="bg-white dark:bg-[#1E1E1E] rounded-lg border border-gray-200 dark:border-[#333] p-6 shadow-xs space-y-5">
           <div className="flex justify-between items-center">
             <h3 className="text-lg font-bold text-gray-900 dark:text-white">Danh sách bài tập đã giao</h3>
             <button
@@ -369,7 +369,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
           </div>
 
           {assignments.length === 0 ? (
-            <div className="py-12 px-4 rounded-xl border border-dashed border-gray-200 dark:border-[#333] text-center space-y-3">
+            <div className="py-12 px-4 rounded-lg border border-dashed border-gray-200 dark:border-[#333] text-center space-y-3">
               <FileText className="w-10 h-10 text-gray-400 mx-auto" />
               <h4 className="font-bold text-gray-800 dark:text-gray-200 text-base">Chưa có bài tập nào được giao</h4>
               <p className="text-xs text-gray-500 max-w-sm mx-auto">
@@ -387,7 +387,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
               {assignments.map((a) => (
                 <div
                   key={a.id}
-                  className="p-4 sm:p-5 rounded-xl border border-gray-200 dark:border-[#333] bg-gray-50/50 dark:bg-[#252525] flex items-center justify-between text-sm"
+                  className="p-4 sm:p-5 rounded-md border border-gray-200 dark:border-[#333] bg-gray-50/50 dark:bg-[#252525] flex items-center justify-between text-sm"
                 >
                   <div>
                     <h4 className="font-bold text-gray-900 dark:text-white text-base">{a.title}</h4>
@@ -407,7 +407,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
 
       {/* SECTION 6: THỐNG KÊ & XUẤT GOOGLE SHEETS */}
       {activeSection === 'stats' && (
-        <div className="bg-white dark:bg-[#1E1E1E] rounded-xl border border-gray-200 dark:border-[#333] p-6 shadow-xs space-y-5">
+        <div className="bg-white dark:bg-[#1E1E1E] rounded-lg border border-gray-200 dark:border-[#333] p-6 shadow-xs space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <h3 className="text-lg font-bold text-gray-900 dark:text-white flex items-center gap-2.5">
@@ -422,7 +422,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
             <button
               onClick={handleExportGradebook}
               disabled={exportingSheet}
-              className="px-5 py-2.5 rounded-xl bg-[#22A06B] text-white text-sm font-bold hover:bg-[#1B8055] transition-colors flex items-center gap-2 shadow-sm"
+              className="px-5 py-2.5 rounded-md bg-[#22A06B] text-white text-sm font-bold hover:bg-[#1B8055] transition-colors flex items-center gap-2 shadow-sm"
             >
               <FileSpreadsheet className="w-4 h-4" />
               {exportingSheet ? 'Đang xuất Google Sheets...' : 'Xuất bảng điểm sang Google Sheets'}
@@ -430,13 +430,13 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
           </div>
 
           {sheetNotice && (
-            <div className="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 text-sm text-emerald-900 dark:text-emerald-200">
+            <div className="p-4 rounded-md bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 text-sm text-emerald-900 dark:text-emerald-200">
               {sheetNotice}
             </div>
           )}
 
           {!isDemo && (classrooms.length === 0 || totalStudents === 0) ? (
-            <div className="p-8 rounded-xl border border-dashed border-gray-200 dark:border-[#333] text-center space-y-2 bg-gray-50 dark:bg-[#252525]">
+            <div className="p-8 rounded-lg border border-dashed border-gray-200 dark:border-[#333] text-center space-y-2 bg-gray-50 dark:bg-[#252525]">
               <BarChart2 className="w-8 h-8 text-gray-400 mx-auto" />
               <p className="text-sm font-semibold text-gray-700 dark:text-gray-300">
                 Chưa có dữ liệu thống kê từ học sinh
@@ -446,7 +446,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
               </p>
             </div>
           ) : (
-            <div className="p-5 rounded-xl border border-gray-200 dark:border-[#333] bg-gray-50 dark:bg-[#252525] text-sm space-y-3">
+            <div className="p-5 rounded-lg border border-gray-200 dark:border-[#333] bg-gray-50 dark:bg-[#252525] text-sm space-y-3">
               <div className="flex items-center justify-between">
                 <h4 className="font-bold text-gray-900 dark:text-white text-base">Phân bố điểm thi thử gần nhất:</h4>
               </div>
@@ -478,7 +478,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
         <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
           <form
             onSubmit={handleCreateClass}
-            className="bg-white dark:bg-[#1E1E1E] p-6 sm:p-7 rounded-xl max-w-md w-full border border-gray-200 dark:border-[#333] shadow-2xl text-sm space-y-4"
+            className="bg-white dark:bg-[#1E1E1E] p-6 sm:p-7 rounded-lg max-w-md w-full border border-gray-200 dark:border-[#333] shadow-lg text-sm space-y-4"
           >
             <h4 className="font-bold text-base text-gray-900 dark:text-white">Tạo lớp học trực tuyến mới</h4>
             <div>
@@ -489,7 +489,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                 value={newClassName}
                 onChange={(e) => setNewClassName(e.target.value)}
                 placeholder="VD: 12A1 - Luyện đề tốt nghiệp Tin học"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 dark:border-[#444] bg-white dark:bg-[#121212] text-sm focus:outline-none focus:border-[#2878C8]"
+                className="w-full px-3.5 py-2.5 rounded-md border border-gray-300 dark:border-[#444] bg-white dark:bg-[#121212] text-sm focus:outline-none focus:border-[#2878C8]"
               />
             </div>
             <div className="flex justify-end gap-2.5 pt-2">
@@ -513,7 +513,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
         <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
           <form
             onSubmit={handleCreateAssignment}
-            className="bg-white dark:bg-[#1E1E1E] p-6 sm:p-7 rounded-xl max-w-md w-full border border-gray-200 dark:border-[#333] shadow-2xl text-sm space-y-4"
+            className="bg-white dark:bg-[#1E1E1E] p-6 sm:p-7 rounded-lg max-w-md w-full border border-gray-200 dark:border-[#333] shadow-lg text-sm space-y-4"
           >
             <h4 className="font-bold text-base text-gray-900 dark:text-white">Giao bài tập mới</h4>
             <div>
@@ -524,7 +524,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                 value={assignTitle}
                 onChange={(e) => setAssignTitle(e.target.value)}
                 placeholder="VD: 20 câu trắc nghiệm đúng/sai CSDL quan hệ"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 dark:border-[#444] bg-white dark:bg-[#121212] text-sm focus:outline-none focus:border-[#2878C8]"
+                className="w-full px-3.5 py-2.5 rounded-md border border-gray-300 dark:border-[#444] bg-white dark:bg-[#121212] text-sm focus:outline-none focus:border-[#2878C8]"
               />
             </div>
             <div className="flex justify-end gap-2.5 pt-2">

@@ -232,10 +232,10 @@ export const CodeStudioHub: React.FC<CodeStudioHubProps> = ({ onNavigateTab }) =
 
           <div className="space-y-3 relative z-10">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="px-3 py-1 rounded-full text-[11.5px] font-bold bg-white/20 text-white uppercase tracking-wider backdrop-blur-xs border border-white/20">
+              <span className="px-2.5 py-1 rounded-[4px] text-[11.5px] font-bold bg-white/20 text-white uppercase tracking-wider backdrop-blur-xs border border-white/20">
                 HỆ THỐNG CHẤM BÀI TỰ ĐỘNG ONLINE JUDGE
               </span>
-              <span className="px-3 py-1 rounded-full text-[11.5px] font-bold bg-emerald-400 text-emerald-950 uppercase tracking-wider shadow-xs">
+              <span className="px-2.5 py-1 rounded-[4px] text-[11.5px] font-bold bg-emerald-400 text-emerald-950 uppercase tracking-wider shadow-xs">
                 NTV-Judge Engine v3.5
               </span>
             </div>
@@ -253,14 +253,14 @@ export const CodeStudioHub: React.FC<CodeStudioHubProps> = ({ onNavigateTab }) =
           <div className="pt-6 flex flex-wrap items-center gap-3 relative z-10">
             <button
               onClick={() => handleOpenProblem(CODE_PROBLEMS[0])}
-              className="px-5 py-3 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer"
+              className="px-5 py-3 rounded-md bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer"
             >
               <Award className="w-4 h-4" />
               <span>LÀM BÀI &amp; CHẤM THỬ NGAY (ADIVB)</span>
             </button>
             <button
               onClick={() => handleOpenFreeEditor('python')}
-              className="px-5 py-3 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer"
+              className="px-5 py-3 rounded-md bg-white/15 hover:bg-white/25 border border-white/30 text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer"
             >
               <span>&lt;&gt; MỞ CODE SANDBOX TỰ DO</span>
               <ExternalLink className="w-4 h-4" />
@@ -302,7 +302,7 @@ export const CodeStudioHub: React.FC<CodeStudioHubProps> = ({ onNavigateTab }) =
               </div>
             </div>
 
-            <div className="mt-3 bg-[#070A11] p-3.5 rounded-xl border border-gray-800/80 font-mono text-[12px] leading-relaxed text-gray-300">
+            <div className="mt-3 bg-[#070A11] p-3.5 rounded-lg border border-gray-800/80 font-mono text-[12px] leading-relaxed text-gray-300">
               <div className="flex items-center justify-between pb-2 mb-2 border-b border-gray-800 text-[11px] text-gray-500">
                 <span className="flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
@@ -343,7 +343,7 @@ int main() {
         <div className="flex flex-wrap items-center gap-1.5 w-full md:w-auto">
           <button
             onClick={() => setActiveCategoryTab('all')}
-            className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all cursor-pointer ${
+            className={`px-3.5 py-2 rounded-md text-xs sm:text-sm font-bold flex items-center gap-2 transition-all cursor-pointer ${
               activeCategoryTab === 'all'
                 ? 'bg-blue-600 text-white shadow-xs'
                 : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-[#1E293B]'
@@ -351,28 +351,28 @@ int main() {
           >
             <Layers className="w-4 h-4" />
             <span>Tất cả bài tập</span>
-            <span className="px-1.5 py-0.2 rounded-full bg-white/20 text-xs">
+            <span className="px-1.5 py-0.2 rounded-[4px] bg-white/20 text-xs">
               {categoryCounts.all}
             </span>
           </button>
 
           <button
             onClick={() => setActiveCategoryTab('algorithm')}
-            className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all cursor-pointer ${
+            className={`px-3.5 py-2 rounded-md text-xs sm:text-sm font-bold flex items-center gap-2 transition-all cursor-pointer ${
               activeCategoryTab === 'algorithm'
                 ? 'bg-blue-600 text-white shadow-xs'
                 : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-[#1E293B]'
             }`}
           >
             <span>Thuật toán &amp; HSG</span>
-            <span className="px-1.5 py-0.2 rounded-full bg-gray-200 dark:bg-[#253248] text-xs font-semibold">
+            <span className="px-1.5 py-0.2 rounded-[4px] bg-gray-200 dark:bg-[#253248] text-xs font-semibold">
               {categoryCounts.algorithm}
             </span>
           </button>
 
           <button
             onClick={() => setActiveCategoryTab('cpp')}
-            className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all cursor-pointer ${
+            className={`px-3.5 py-2 rounded-md text-xs sm:text-sm font-bold flex items-center gap-2 transition-all cursor-pointer ${
               activeCategoryTab === 'cpp'
                 ? 'bg-blue-600 text-white shadow-xs'
                 : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-[#1E293B]'
@@ -380,14 +380,14 @@ int main() {
           >
             <span className="font-mono font-bold">&lt;&gt;</span>
             <span>Lập trình C++</span>
-            <span className="px-1.5 py-0.2 rounded-full bg-gray-200 dark:bg-[#253248] text-xs font-semibold">
+            <span className="px-1.5 py-0.2 rounded-[4px] bg-gray-200 dark:bg-[#253248] text-xs font-semibold">
               {categoryCounts.cpp}
             </span>
           </button>
 
           <button
             onClick={() => setActiveCategoryTab('python')}
-            className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all cursor-pointer ${
+            className={`px-3.5 py-2 rounded-md text-xs sm:text-sm font-bold flex items-center gap-2 transition-all cursor-pointer ${
               activeCategoryTab === 'python'
                 ? 'bg-blue-600 text-white shadow-xs'
                 : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-[#1E293B]'
@@ -395,14 +395,14 @@ int main() {
           >
             <span className="font-mono font-bold">&gt;_</span>
             <span>Lập trình Python</span>
-            <span className="px-1.5 py-0.2 rounded-full bg-gray-200 dark:bg-[#253248] text-xs font-semibold">
+            <span className="px-1.5 py-0.2 rounded-[4px] bg-gray-200 dark:bg-[#253248] text-xs font-semibold">
               {categoryCounts.python}
             </span>
           </button>
 
           <button
             onClick={() => setActiveCategoryTab('web')}
-            className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all cursor-pointer ${
+            className={`px-3.5 py-2 rounded-md text-xs sm:text-sm font-bold flex items-center gap-2 transition-all cursor-pointer ${
               activeCategoryTab === 'web'
                 ? 'bg-blue-600 text-white shadow-xs'
                 : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-[#1E293B]'
@@ -410,7 +410,7 @@ int main() {
           >
             <Globe className="w-4 h-4" />
             <span>Thiết kế Web</span>
-            <span className="px-1.5 py-0.2 rounded-full bg-gray-200 dark:bg-[#253248] text-xs font-semibold">
+            <span className="px-1.5 py-0.2 rounded-[4px] bg-gray-200 dark:bg-[#253248] text-xs font-semibold">
               {categoryCounts.web}
             </span>
           </button>
@@ -672,7 +672,7 @@ int main() {
                   value={searchKeyword}
                   onChange={e => setSearchKeyword(e.target.value)}
                   placeholder="Tìm mã bài (VD: ADIVB, NVT003, BFS)..."
-                  className="w-full bg-gray-50 dark:bg-[#0F172A] border border-gray-200 dark:border-[#334155] rounded-xl pl-9 pr-3 py-2 text-xs text-gray-800 dark:text-gray-200 focus:outline-none focus:border-blue-500"
+                  className="w-full bg-gray-50 dark:bg-[#0F172A] border border-gray-200 dark:border-[#334155] rounded-md pl-9 pr-3 py-2 text-xs text-gray-800 dark:text-gray-200 focus:outline-none focus:border-blue-500"
                 />
               </div>
             </div>
@@ -684,7 +684,7 @@ int main() {
               <select
                 value={filterLang}
                 onChange={e => setFilterLang(e.target.value)}
-                className="w-full bg-gray-50 dark:bg-[#0F172A] border border-gray-200 dark:border-[#334155] rounded-xl px-3 py-2 text-xs font-medium text-gray-800 dark:text-gray-200 focus:outline-none"
+                className="w-full bg-gray-50 dark:bg-[#0F172A] border border-gray-200 dark:border-[#334155] rounded-md px-3 py-2 text-xs font-medium text-gray-800 dark:text-gray-200 focus:outline-none"
               >
                 <option value="all">Tất cả ngôn ngữ</option>
                 <option value="algorithm">Thuật toán &amp; Cấu trúc dữ liệu</option>
@@ -701,7 +701,7 @@ int main() {
               <select
                 value={filterDifficulty}
                 onChange={e => setFilterDifficulty(e.target.value)}
-                className="w-full bg-gray-50 dark:bg-[#0F172A] border border-gray-200 dark:border-[#334155] rounded-xl px-3 py-2 text-xs font-medium text-gray-800 dark:text-gray-200 focus:outline-none"
+                className="w-full bg-gray-50 dark:bg-[#0F172A] border border-gray-200 dark:border-[#334155] rounded-md px-3 py-2 text-xs font-medium text-gray-800 dark:text-gray-200 focus:outline-none"
               >
                 <option value="all">Tất cả độ khó</option>
                 <option value="Easy">Dễ (100đ)</option>
@@ -741,7 +741,7 @@ int main() {
                   setHideSolved(false);
                   setActiveCategoryTab('all');
                 }}
-                className="w-full py-2 rounded-xl border border-gray-200 dark:border-[#334155] text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-[#1E293B] font-semibold text-xs cursor-pointer"
+                className="w-full py-2 rounded-md border border-gray-200 dark:border-[#334155] text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-[#1E293B] font-semibold text-xs cursor-pointer"
               >
                 Đặt lại bộ lọc
               </button>
@@ -751,7 +751,7 @@ int main() {
           {/* Card: TIN HỌC TQT AI Widget */}
           <div className="bg-blue-50/60 dark:bg-blue-950/30 rounded-lg border border-blue-200/80 dark:border-blue-900/40 p-4 shadow-xs flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold shadow-xs">
+              <div className="w-10 h-10 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold shadow-xs">
                 <Bot className="w-5 h-5" />
               </div>
               <div>
@@ -766,7 +766,7 @@ int main() {
 
             <button
               onClick={() => onNavigateTab && onNavigateTab('personalized_ai')}
-              className="p-2 rounded-xl bg-white dark:bg-[#1E293B] border border-blue-200 dark:border-blue-800 text-blue-600 dark:text-blue-400 hover:bg-blue-50 transition-colors shadow-xs cursor-pointer"
+              className="p-2 rounded-md bg-white dark:bg-[#1E293B] border border-blue-200 dark:border-blue-800 text-blue-600 dark:text-blue-400 hover:bg-blue-50 transition-colors shadow-xs cursor-pointer"
               title="Mở trợ giảng AI"
             >
               <Sparkles className="w-4 h-4" />

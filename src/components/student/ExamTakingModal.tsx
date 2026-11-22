@@ -453,7 +453,7 @@ export const ExamTakingModal: React.FC<ExamTakingModalProps> = ({
             </div>
 
             {/* Warning Box (Lưu ý quan trọng) */}
-            <div className="p-5 rounded-xl bg-[#1e1710] border border-amber-900/50 shadow-inner">
+            <div className="p-5 rounded-lg bg-[#1e1710] border border-amber-900/50 shadow-inner">
               <h3 className="font-bold text-base text-amber-400 flex items-center gap-2 mb-3">
                 <AlertTriangle className="w-5 h-5 text-amber-400 shrink-0" />
                 <span>Lưu ý quan trọng</span>
@@ -492,7 +492,7 @@ export const ExamTakingModal: React.FC<ExamTakingModalProps> = ({
             <div className="space-y-3 pt-2">
               <button
                 onClick={handleStartOfficialExam}
-                className="w-full py-3.5 px-6 rounded-xl bg-[#D32F2F] hover:bg-[#b71c1c] text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 shadow-lg shadow-red-900/30 transition-all active:scale-[0.99] cursor-pointer"
+                className="w-full py-3.5 px-6 rounded-md bg-[#D32F2F] hover:bg-[#b71c1c] text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 shadow-md shadow-red-900/30 transition-all active:scale-[0.99] cursor-pointer"
               >
                 <Maximize2 className="w-5 h-5" />
                 <span>Vào toàn màn hình & Bắt đầu làm bài</span>
@@ -500,7 +500,7 @@ export const ExamTakingModal: React.FC<ExamTakingModalProps> = ({
 
               <button
                 onClick={handleStartPracticeExam}
-                className="w-full py-3 px-6 rounded-xl bg-[#1A1F2E] hover:bg-[#242A3D] border border-gray-700/80 text-gray-200 font-semibold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer"
+                className="w-full py-3 px-6 rounded-md bg-[#1A1F2E] hover:bg-[#242A3D] border border-gray-700/80 text-gray-200 font-semibold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer"
               >
                 <Edit3 className="w-4 h-4 text-gray-400" />
                 <span>Ôn tập / Giải bài</span>
@@ -550,7 +550,7 @@ export const ExamTakingModal: React.FC<ExamTakingModalProps> = ({
 
             <button
               onClick={handleResumeFullscreen}
-              className="w-full py-3 px-6 rounded-xl bg-[#D32F2F] hover:bg-[#b71c1c] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-red-900/40 transition-all active:scale-[0.99] cursor-pointer"
+              className="w-full py-3 px-6 rounded-md bg-[#D32F2F] hover:bg-[#b71c1c] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md shadow-red-900/40 transition-all active:scale-[0.99] cursor-pointer"
             >
               <Maximize2 className="w-4.5 h-4.5" />
               <span>Quay lại toàn màn hình</span>
@@ -699,7 +699,7 @@ export const ExamTakingModal: React.FC<ExamTakingModalProps> = ({
             )}
 
             {/* Question Card */}
-            <div className="bg-white dark:bg-[#1E1E1E] p-6 sm:p-7 rounded-xl border border-gray-200 dark:border-[#333] shadow-xs space-y-5">
+            <div className="bg-white dark:bg-[#1E1E1E] p-6 sm:p-7 rounded-lg border border-gray-200 dark:border-[#333] shadow-xs space-y-5">
               {/* PART 1: Single Choice Question */}
               {currentItem.part === 1 ? (
                 <>
@@ -734,7 +734,7 @@ export const ExamTakingModal: React.FC<ExamTakingModalProps> = ({
                           key={optKey}
                           onClick={() => handleSelectOption(sq.id, optKey)}
                           disabled={isSubmitted}
-                          className={`w-full text-left p-4 rounded-xl border transition-colors flex items-start gap-3.5 text-sm sm:text-base ${itemStyle}`}
+                          className={`w-full text-left p-4 rounded-md border transition-colors flex items-start gap-3.5 text-sm sm:text-base ${itemStyle}`}
                         >
                           <span
                             className={`w-7 h-7 rounded-full flex items-center justify-center font-bold text-xs shrink-0 mt-0.5 ${
@@ -753,7 +753,7 @@ export const ExamTakingModal: React.FC<ExamTakingModalProps> = ({
 
                   {/* Explanation shown after submission */}
                   {isSubmitted && (
-                    <div className="p-4.5 rounded-xl bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#333] text-sm space-y-1.5">
+                    <div className="p-4.5 rounded-md bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#333] text-sm space-y-1.5">
                       <span className="font-bold text-[#22A06B] flex items-center gap-1.5">
                         <CheckCircle2 className="w-4 h-4" /> Đáp án đúng: {(currentQ as SingleChoiceQuestion).correctAnswer}
                       </span>
@@ -770,7 +770,7 @@ export const ExamTakingModal: React.FC<ExamTakingModalProps> = ({
                     Dạng 2: Trắc nghiệm Đúng/Sai (Mỗi lệnh hỏi tính điểm riêng)
                   </div>
 
-                  <div className="text-sm sm:text-base text-gray-800 dark:text-gray-200 whitespace-pre-line leading-relaxed bg-gray-50 dark:bg-[#252525] p-4.5 rounded-xl border border-gray-200 dark:border-[#333]">
+                  <div className="text-sm sm:text-base text-gray-800 dark:text-gray-200 whitespace-pre-line leading-relaxed bg-gray-50 dark:bg-[#252525] p-4.5 rounded-md border border-gray-200 dark:border-[#333]">
                     {(currentQ as TrueFalseGroupQuestion).context}
                   </div>
 
@@ -781,7 +781,7 @@ export const ExamTakingModal: React.FC<ExamTakingModalProps> = ({
                       return (
                         <div
                           key={stmt.id}
-                          className="p-4 rounded-xl border border-gray-200 dark:border-[#333] bg-white dark:bg-[#1A1A1A] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-sm sm:text-base"
+                          className="p-4 rounded-md border border-gray-200 dark:border-[#333] bg-white dark:bg-[#1A1A1A] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-sm sm:text-base"
                         >
                           <div className="flex items-start gap-2.5 flex-1 pr-2">
                             <span className="font-bold text-[#2878C8] uppercase shrink-0">
@@ -828,7 +828,7 @@ export const ExamTakingModal: React.FC<ExamTakingModalProps> = ({
                       {(currentQ as TrueFalseGroupQuestion).statements.map((stmt) => (
                         <div
                           key={stmt.id}
-                          className="p-3.5 rounded-xl bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#333] text-sm"
+                          className="p-3.5 rounded-md bg-gray-50 dark:bg-[#252525] border border-gray-200 dark:border-[#333] text-sm"
                         >
                           <span className="font-bold mr-2 uppercase">
                             {stmt.id}) Đáp án chuẩn: {stmt.isCorrect ? 'ĐÚNG' : 'SAI'}
@@ -847,7 +847,7 @@ export const ExamTakingModal: React.FC<ExamTakingModalProps> = ({
               <button
                 onClick={() => setCurrentQuestionIndex((prev) => Math.max(0, prev - 1))}
                 disabled={currentQuestionIndex === 0}
-                className="px-5 py-2.5 rounded-xl border border-gray-300 dark:border-[#444] text-sm font-semibold text-gray-700 dark:text-gray-300 disabled:opacity-40 hover:bg-white dark:hover:bg-[#252525] flex items-center gap-1.5 transition-colors"
+                className="px-5 py-2.5 rounded-md border border-gray-300 dark:border-[#444] text-sm font-semibold text-gray-700 dark:text-gray-300 disabled:opacity-40 hover:bg-white dark:hover:bg-[#252525] flex items-center gap-1.5 transition-colors"
               >
                 <ArrowLeft className="w-4 h-4" /> Câu trước
               </button>
@@ -857,7 +857,7 @@ export const ExamTakingModal: React.FC<ExamTakingModalProps> = ({
                   setCurrentQuestionIndex((prev) => Math.min(allQuestions.length - 1, prev + 1))
                 }
                 disabled={currentQuestionIndex === allQuestions.length - 1}
-                className="px-5 py-2.5 rounded-xl border border-gray-300 dark:border-[#444] text-sm font-semibold text-gray-700 dark:text-gray-300 disabled:opacity-40 hover:bg-white dark:hover:bg-[#252525] flex items-center gap-1.5 transition-colors"
+                className="px-5 py-2.5 rounded-md border border-gray-300 dark:border-[#444] text-sm font-semibold text-gray-700 dark:text-gray-300 disabled:opacity-40 hover:bg-white dark:hover:bg-[#252525] flex items-center gap-1.5 transition-colors"
               >
                 Câu sau <ArrowRight className="w-4 h-4" />
               </button>
@@ -936,13 +936,13 @@ export const ExamTakingModal: React.FC<ExamTakingModalProps> = ({
             {!isSubmitted ? (
               <button
                 onClick={() => setShowConfirmSubmit(true)}
-                className="w-full py-3 rounded-xl bg-[#22A06B] text-white text-sm font-bold hover:bg-[#1B8055] transition-colors shadow-sm"
+                className="w-full py-3 rounded-md bg-[#22A06B] text-white text-sm font-bold hover:bg-[#1B8055] transition-colors shadow-sm"
               >
                 Nộp bài & Chấm điểm
               </button>
             ) : (
               <div className="space-y-2.5">
-                <div className="text-center p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300">
+                <div className="text-center p-3.5 rounded-md bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300">
                   <span className="text-xs font-bold text-[#22A06B] block">Kết quả hoàn thành</span>
                   <span className="text-xl font-bold text-emerald-800 dark:text-emerald-300 tabular-nums">
                     {completedAttempt?.totalScore.toFixed(2)}đ
@@ -954,7 +954,7 @@ export const ExamTakingModal: React.FC<ExamTakingModalProps> = ({
 
                 <button
                   onClick={() => setIsCommentModalOpen(true)}
-                  className="w-full py-2.5 rounded-xl border border-gray-300 dark:border-[#444] hover:bg-gray-50 dark:hover:bg-[#252525] text-gray-800 dark:text-gray-200 text-sm font-bold flex items-center justify-center gap-1.5 transition-colors shadow-xs"
+                  className="w-full py-2.5 rounded-md border border-gray-300 dark:border-[#444] hover:bg-gray-50 dark:hover:bg-[#252525] text-gray-800 dark:text-gray-200 text-sm font-bold flex items-center justify-center gap-1.5 transition-colors shadow-xs"
                 >
                   <MessageSquare className="w-4 h-4 text-blue-500" />
                   <span>Thảo luận đề thi ({storageService.getComments(exam.id).length})</span>
@@ -1062,14 +1062,14 @@ export const ExamTakingModal: React.FC<ExamTakingModalProps> = ({
                     setIsMobilePaletteOpen(false);
                     setShowConfirmSubmit(true);
                   }}
-                  className="w-full py-3 rounded-xl bg-[#22A06B] text-white text-sm font-bold active:scale-[0.98] transition-transform"
+                  className="w-full py-3 rounded-md bg-[#22A06B] text-white text-sm font-bold active:scale-[0.98] transition-transform"
                 >
                   Nộp bài & Chấm điểm
                 </button>
               ) : (
                 <button
                   onClick={() => setIsMobilePaletteOpen(false)}
-                  className="w-full py-2.5 rounded-xl bg-gray-200 dark:bg-[#333] text-gray-800 dark:text-white text-sm font-bold"
+                  className="w-full py-2.5 rounded-md bg-gray-200 dark:bg-[#333] text-gray-800 dark:text-white text-sm font-bold"
                 >
                   Đóng bảng câu hỏi
                 </button>

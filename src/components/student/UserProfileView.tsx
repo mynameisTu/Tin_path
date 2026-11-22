@@ -613,7 +613,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
         </div>
 
         {/* Tab Switcher: Only 'Giới thiệu' & 'Cài đặt' */}
-        <div className="flex items-center gap-1.5 bg-gray-100 dark:bg-[#252525] p-1.5 rounded-xl text-xs sm:text-sm self-start sm:self-auto shadow-xs border border-gray-200/60 dark:border-[#333]">
+        <div className="flex items-center gap-1.5 bg-gray-100 dark:bg-[#252525] p-1.5 rounded-lg text-xs sm:text-sm self-start sm:self-auto shadow-xs border border-gray-200/60 dark:border-[#333]">
           <button
             onClick={() => setActiveTab('about')}
             className={`px-4 py-2 rounded-lg font-bold transition-all flex items-center gap-2 ${
@@ -717,7 +717,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
             </div>
 
             {/* Role Badge */}
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-900/50">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] text-xs font-bold bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-900/50">
               <Trophy className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
               <span>{user.role === 'teacher' ? 'Giáo viên Tin học' : 'Học sinh / Thí sinh'}</span>
             </div>
@@ -728,7 +728,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
             <span className="text-[11px] font-bold uppercase tracking-wider text-gray-400 block text-center">
               TỔ CHỨC / ĐƠN VỊ
             </span>
-            <div className="p-3.5 rounded-xl bg-gray-50/80 dark:bg-[#252525] border border-gray-200/70 dark:border-[#333] text-center space-y-1">
+            <div className="p-3.5 rounded-md bg-gray-50/80 dark:bg-[#252525] border border-gray-200/70 dark:border-[#333] text-center space-y-1">
               <span className="text-sm font-bold text-gray-900 dark:text-white flex items-center justify-center gap-2">
                 <SchoolIcon className="w-4 h-4 text-[#2878C8] shrink-0" />
                 {user.schoolName || 'Chưa cập nhật trường'}
@@ -780,7 +780,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
           <div className="pt-2">
             <button
               onClick={() => setActiveTab('settings')}
-              className="w-full py-2.5 rounded-xl border border-gray-300 dark:border-[#444] hover:bg-gray-50 dark:hover:bg-[#252525] text-xs font-bold text-gray-700 dark:text-gray-200 transition-colors flex items-center justify-center gap-1.5 shadow-xs"
+              className="w-full py-2.5 rounded-md border border-gray-300 dark:border-[#444] hover:bg-gray-50 dark:hover:bg-[#252525] text-xs font-bold text-gray-700 dark:text-gray-200 transition-colors flex items-center justify-center gap-1.5 shadow-xs"
             >
               <Edit3 className="w-3.5 h-3.5" />
               Chỉnh sửa thông tin cá nhân
@@ -798,7 +798,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
               {/* 5 METRIC CARDS (Số đề giải được, Số chủ đề đã học, Số bình luận, Điểm tích lũy, Thứ hạng) */}
               <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-3.5">
                 {/* 1. Số đề giải được */}
-                <div className="bg-white dark:bg-[#1E1E1E] rounded-xl border border-gray-200 dark:border-[#333] p-4 shadow-xs space-y-1.5 hover:border-blue-300 transition-colors">
+                <div className="bg-white dark:bg-[#1E1E1E] rounded-lg border border-gray-200 dark:border-[#333] p-4 shadow-xs space-y-1.5 hover:border-blue-300 transition-colors">
                   <div className="flex items-center justify-between text-xs text-gray-500">
                     <span className="font-bold uppercase tracking-wider text-[11px]">SỐ ĐỀ GIẢI ĐƯỢC</span>
                     <FileCheck className="w-4 h-4 text-[#2878C8]" />
@@ -812,7 +812,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                 </div>
 
                 {/* 2. Số chủ đề đã học */}
-                <div className="bg-white dark:bg-[#1E1E1E] rounded-xl border border-gray-200 dark:border-[#333] p-4 shadow-xs space-y-1.5 hover:border-emerald-300 transition-colors">
+                <div className="bg-white dark:bg-[#1E1E1E] rounded-lg border border-gray-200 dark:border-[#333] p-4 shadow-xs space-y-1.5 hover:border-emerald-300 transition-colors">
                   <div className="flex items-center justify-between text-xs text-gray-500">
                     <span className="font-bold uppercase tracking-wider text-[11px]">CHỦ ĐỀ ĐÃ HỌC</span>
                     <BookOpen className="w-4 h-4 text-[#22A06B]" />
@@ -826,7 +826,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                 </div>
 
                 {/* 3. Số bình luận */}
-                <div className="bg-white dark:bg-[#1E1E1E] rounded-xl border border-gray-200 dark:border-[#333] p-4 shadow-xs space-y-1.5 hover:border-sky-300 transition-colors">
+                <div className="bg-white dark:bg-[#1E1E1E] rounded-lg border border-gray-200 dark:border-[#333] p-4 shadow-xs space-y-1.5 hover:border-sky-300 transition-colors">
                   <div className="flex items-center justify-between text-xs text-gray-500">
                     <span className="font-bold uppercase tracking-wider text-[11px]">SỐ BÌNH LUẬN</span>
                     <MessageSquare className="w-4 h-4 text-[#0284c7]" />
@@ -838,7 +838,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                 </div>
 
                 {/* 4. Điểm tích lũy */}
-                <div className="bg-white dark:bg-[#1E1E1E] rounded-xl border border-gray-200 dark:border-[#333] p-4 shadow-xs space-y-1.5 hover:border-amber-300 transition-colors">
+                <div className="bg-white dark:bg-[#1E1E1E] rounded-lg border border-gray-200 dark:border-[#333] p-4 shadow-xs space-y-1.5 hover:border-amber-300 transition-colors">
                   <div className="flex items-center justify-between text-xs text-gray-500">
                     <span className="font-bold uppercase tracking-wider text-[11px]">ĐIỂM TÍCH LŨY</span>
                     <Zap className="w-4 h-4 text-amber-500 fill-amber-500" />
@@ -850,7 +850,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                 </div>
 
                 {/* 5. Thứ hạng */}
-                <div className="bg-white dark:bg-[#1E1E1E] rounded-xl border border-gray-200 dark:border-[#333] p-4 shadow-xs space-y-1.5 hover:border-purple-300 transition-colors col-span-2 sm:col-span-1">
+                <div className="bg-white dark:bg-[#1E1E1E] rounded-lg border border-gray-200 dark:border-[#333] p-4 shadow-xs space-y-1.5 hover:border-purple-300 transition-colors col-span-2 sm:col-span-1">
                   <div className="flex items-center justify-between text-xs text-gray-500">
                     <span className="font-bold uppercase tracking-wider text-[11px]">THỨ HẠNG</span>
                     <Trophy className="w-4 h-4 text-purple-500" />
@@ -1003,7 +1003,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                         <h4 className="font-bold text-sm text-gray-900 dark:text-white flex items-center justify-center sm:justify-start gap-2">
                           <span>Ảnh đại diện hồ sơ</span>
                           {user.avatarUrl && (
-                            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+                            <span className="text-[10px] font-bold px-2 py-0.5 rounded-[4px] bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
                               Đã có ảnh tùy chỉnh
                             </span>
                           )}
@@ -1068,7 +1068,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                       value={displayName}
                       onChange={(e) => setDisplayName(e.target.value)}
                       placeholder="VD: Nguyễn Văn An"
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 dark:border-[#444] bg-white dark:bg-[#252525] text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#2878C8] text-sm"
+                      className="w-full px-3.5 py-2.5 rounded-md border border-gray-300 dark:border-[#444] bg-white dark:bg-[#252525] text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#2878C8] text-sm"
                     />
                   </div>
 
@@ -1085,7 +1085,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                         value={username}
                         onChange={(e) => setUsername(e.target.value)}
                         placeholder="VD: trinhtu2026"
-                        className="w-full pl-8 pr-3.5 py-2.5 rounded-xl border border-gray-300 dark:border-[#444] bg-white dark:bg-[#252525] text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#2878C8] text-sm"
+                        className="w-full pl-8 pr-3.5 py-2.5 rounded-md border border-gray-300 dark:border-[#444] bg-white dark:bg-[#252525] text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#2878C8] text-sm"
                       />
                     </div>
                   </div>
@@ -1101,7 +1101,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                     value={bio}
                     onChange={(e) => setBio(e.target.value)}
                     placeholder="Giới thiệu ngắn gọn về bản thân, sở thích công nghệ và mục tiêu đại học..."
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 dark:border-[#444] bg-white dark:bg-[#252525] text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#2878C8] text-sm leading-relaxed"
+                    className="w-full px-3.5 py-2.5 rounded-md border border-gray-300 dark:border-[#444] bg-white dark:bg-[#252525] text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#2878C8] text-sm leading-relaxed"
                   />
                 </div>
 
@@ -1114,7 +1114,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                     <select
                       value={district}
                       onChange={(e) => handleDistrictChange(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 dark:border-[#444] bg-white dark:bg-[#252525] text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#2878C8] text-sm"
+                      className="w-full px-3.5 py-2.5 rounded-md border border-gray-300 dark:border-[#444] bg-white dark:bg-[#252525] text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#2878C8] text-sm"
                     >
                       <option value="">-- Chọn huyện / thành phố --</option>
                       {QUANG_NGAI_DISTRICTS.map((dist) => (
@@ -1132,7 +1132,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                     <select
                       value={schoolId}
                       onChange={(e) => handleSchoolChange(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 dark:border-[#444] bg-white dark:bg-[#252525] text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#2878C8] text-sm"
+                      className="w-full px-3.5 py-2.5 rounded-md border border-gray-300 dark:border-[#444] bg-white dark:bg-[#252525] text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#2878C8] text-sm"
                     >
                       <option value="">-- Chọn trường THPT --</option>
                       {availableSchools.map((s) => (
@@ -1153,7 +1153,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                     <select
                       value={grade}
                       onChange={(e) => setGrade(e.target.value as any)}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 dark:border-[#444] bg-white dark:bg-[#252525] text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#2878C8] text-sm"
+                      className="w-full px-3.5 py-2.5 rounded-md border border-gray-300 dark:border-[#444] bg-white dark:bg-[#252525] text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#2878C8] text-sm"
                     >
                       <option value="12">Lớp 12 (Ôn thi THPT)</option>
                       <option value="11">Lớp 11</option>
@@ -1168,7 +1168,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                     <select
                       value={track}
                       onChange={(e) => setTrack(e.target.value as 'CS' | 'ICT')}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 dark:border-[#444] bg-white dark:bg-[#252525] text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#2878C8] text-sm"
+                      className="w-full px-3.5 py-2.5 rounded-md border border-gray-300 dark:border-[#444] bg-white dark:bg-[#252525] text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#2878C8] text-sm"
                     >
                       <option value="CS">Khoa học máy tính (CS)</option>
                       <option value="ICT">Tin học ứng dụng (ICT)</option>
@@ -1186,7 +1186,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                       max="10"
                       value={targetScore}
                       onChange={(e) => setTargetScore(Number(e.target.value))}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 dark:border-[#444] bg-white dark:bg-[#252525] text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#2878C8] text-sm tabular-nums"
+                      className="w-full px-3.5 py-2.5 rounded-md border border-gray-300 dark:border-[#444] bg-white dark:bg-[#252525] text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#2878C8] text-sm tabular-nums"
                     />
                   </div>
                 </div>
@@ -1196,13 +1196,13 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setActiveTab('about')}
-                    className="px-5 py-2.5 rounded-xl border border-gray-300 dark:border-[#444] text-gray-700 dark:text-gray-300 text-sm font-semibold hover:bg-gray-100 dark:hover:bg-[#2C2C2C] transition-colors"
+                    className="px-5 py-2.5 rounded-md border border-gray-300 dark:border-[#444] text-gray-700 dark:text-gray-300 text-sm font-semibold hover:bg-gray-100 dark:hover:bg-[#2C2C2C] transition-colors"
                   >
                     Hủy
                   </button>
                   <button
                     type="submit"
-                    className="px-6 py-2.5 rounded-xl bg-[#2878C8] hover:bg-[#2068B0] text-white text-sm font-bold transition-all shadow-sm flex items-center gap-2"
+                    className="px-6 py-2.5 rounded-md bg-[#2878C8] hover:bg-[#2068B0] text-white text-sm font-bold transition-all shadow-sm flex items-center gap-2"
                   >
                     <Save className="w-4 h-4" />
                     Lưu thông tin hồ sơ
@@ -1267,7 +1267,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
               </div>
 
               {/* Tab Selector: Only Presets & Upload (URL mode removed as requested) */}
-              <div className="grid grid-cols-2 gap-1.5 p-1 bg-gray-100 dark:bg-[#252525] rounded-xl text-xs font-bold border border-gray-200/80 dark:border-[#333]">
+              <div className="grid grid-cols-2 gap-1.5 p-1 bg-gray-100 dark:bg-[#252525] rounded-lg text-xs font-bold border border-gray-200/80 dark:border-[#333]">
                 <button
                   type="button"
                   onClick={() => setAvatarModalTab('presets')}
@@ -1314,7 +1314,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                           key={p.id}
                           type="button"
                           onClick={() => setSelectedAvatarUrl(p.url)}
-                          className={`relative p-2 rounded-xl border-2 transition-all flex flex-col items-center gap-1.5 group cursor-pointer ${
+                          className={`relative p-2 rounded-lg border-2 transition-all flex flex-col items-center gap-1.5 group cursor-pointer ${
                             isSelected
                               ? 'border-[#2878C8] bg-blue-50/80 dark:bg-blue-950/40 shadow-xs scale-105'
                               : 'border-gray-200/80 dark:border-[#333] hover:border-blue-300 dark:hover:border-[#555] hover:bg-gray-50 dark:hover:bg-[#252525]'
@@ -1400,14 +1400,14 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsAvatarModalOpen(false)}
-                  className="px-4 py-2 rounded-xl border border-gray-300 dark:border-[#444] text-gray-700 dark:text-gray-300 text-xs font-bold hover:bg-gray-100 dark:hover:bg-[#2C2C2C] transition-colors"
+                  className="px-4 py-2 rounded-md border border-gray-300 dark:border-[#444] text-gray-700 dark:text-gray-300 text-xs font-bold hover:bg-gray-100 dark:hover:bg-[#2C2C2C] transition-colors"
                 >
                   Đóng
                 </button>
                 <button
                   type="button"
                   onClick={() => handleSaveAvatar(selectedAvatarUrl)}
-                  className="px-5 py-2 rounded-xl bg-[#2878C8] hover:bg-[#2068B0] text-white text-xs font-bold transition-all shadow-sm flex items-center gap-1.5"
+                  className="px-5 py-2 rounded-md bg-[#2878C8] hover:bg-[#2068B0] text-white text-xs font-bold transition-all shadow-sm flex items-center gap-1.5"
                 >
                   <Check className="w-3.5 h-3.5 stroke-[2.5]" />
                   Lưu thay đổi
@@ -1420,7 +1420,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
 
       {/* Floating Toast Notification */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 px-4 py-3 rounded-xl bg-gray-900/95 dark:bg-white/95 text-white dark:text-gray-900 shadow-2xl border border-gray-700/50 dark:border-gray-200 flex items-center gap-2.5 text-xs font-bold animate-in slide-in-from-bottom-3 duration-200">
+        <div className="fixed bottom-6 right-6 z-50 px-4 py-3 rounded-lg bg-gray-900/95 dark:bg-white/95 text-white dark:text-gray-900 shadow-xl border border-gray-700/50 dark:border-gray-200 flex items-center gap-2.5 text-xs font-bold animate-in slide-in-from-bottom-3 duration-200">
           <CheckCircle2 className="w-4 h-4 text-emerald-400 dark:text-emerald-600" />
           <span>{toastMessage}</span>
         </div>

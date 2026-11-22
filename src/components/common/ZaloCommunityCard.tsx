@@ -22,7 +22,7 @@ export const ZaloCommunityCard: React.FC<ZaloCommunityCardProps> = ({ compact = 
 
   return (
     <>
-      <div className="bg-white dark:bg-[#1E1E1E] rounded-xl border border-gray-200 dark:border-[#333] shadow-xs overflow-hidden flex flex-col">
+      <div className="bg-white dark:bg-[#1E1E1E] rounded-lg border border-gray-200 dark:border-[#333] shadow-xs overflow-hidden flex flex-col">
         {/* Header styled like VNOI dark title box */}
         <div className="bg-[#202020] text-white px-4 py-2.5 flex items-center justify-between text-sm font-bold">
           <div className="flex items-center gap-2">
@@ -128,7 +128,7 @@ export const ZaloCommunityCard: React.FC<ZaloCommunityCardProps> = ({ compact = 
             </p>
 
             {/* Large QR Code */}
-            <div className="p-4 bg-white rounded-xl border-2 border-blue-200 inline-block shadow-md mx-auto">
+            <div className="p-4 bg-white rounded-lg border-2 border-blue-200 inline-block shadow-md mx-auto">
               <img
                 src={`https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(ZALO_GROUP_LINK)}&bgcolor=ffffff&color=000000&margin=12&format=png`}
                 alt="QR Code Zalo KHKT TinPath"
@@ -137,7 +137,7 @@ export const ZaloCommunityCard: React.FC<ZaloCommunityCardProps> = ({ compact = 
             </div>
 
             {/* Group info */}
-            <div className="bg-gray-50 dark:bg-[#252525] rounded-xl p-3 space-y-1.5 text-left">
+            <div className="bg-gray-50 dark:bg-[#252525] rounded-lg p-3 space-y-1.5 text-left">
               <p className="text-xs font-bold text-gray-900 dark:text-white">
                 Cộng đồng Ôn thi Tin học GDPT 2018 Quảng Ngãi
               </p>
@@ -163,13 +163,13 @@ export const ZaloCommunityCard: React.FC<ZaloCommunityCardProps> = ({ compact = 
                 href={ZALO_GROUP_LINK}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 py-2.5 rounded-xl bg-[#0068FF] hover:bg-[#0052cc] text-white text-sm font-bold flex items-center justify-center gap-2 transition-colors shadow-xs"
+                className="flex-1 py-2.5 rounded-md bg-[#0068FF] hover:bg-[#0052cc] text-white text-sm font-bold flex items-center justify-center gap-2 transition-colors shadow-xs"
               >
                 <ExternalLink className="w-4 h-4" /> Mở Zalo
               </a>
               <button
                 onClick={() => setIsZoomOpen(false)}
-                className="flex-1 py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 dark:bg-[#2C2C2C] dark:hover:bg-[#383838] text-gray-700 dark:text-gray-300 text-sm font-bold transition-colors"
+                className="flex-1 py-2.5 rounded-md bg-gray-100 hover:bg-gray-200 dark:bg-[#2C2C2C] dark:hover:bg-[#383838] text-gray-700 dark:text-gray-300 text-sm font-bold transition-colors"
               >
                 Đóng
               </button>

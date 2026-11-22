@@ -186,7 +186,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
             <button
               type="button"
               onClick={() => handleRoleChange('student')}
-              className={`py-2 px-3 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer ${
+              className={`py-2 px-3 rounded-md text-sm font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer ${
                 role === 'student'
                   ? 'bg-white text-blue-600 shadow-sm'
                   : 'text-gray-500 hover:text-gray-700'
@@ -199,7 +199,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
             <button
               type="button"
               onClick={() => handleRoleChange('teacher')}
-              className={`py-2 px-3 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer ${
+              className={`py-2 px-3 rounded-md text-sm font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer ${
                 role === 'teacher'
                   ? 'bg-white text-blue-600 shadow-sm'
                   : 'text-gray-500 hover:text-gray-700'
@@ -214,7 +214,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
         {/* Form đăng nhập */}
         <form onSubmit={handleSubmit} className="space-y-4">
           {error && (
-            <div className="p-3 text-xs rounded-xl bg-red-50 border border-red-200 text-red-600">
+            <div className="p-3 text-xs rounded-md bg-red-50 border border-red-200 text-red-600">
               {error}
             </div>
           )}
@@ -229,7 +229,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="nhap-email@example.com"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-white text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
+              className="w-full px-3.5 py-2.5 rounded-md border border-gray-200 bg-white text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
             />
           </div>
 
@@ -244,7 +244,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full px-3.5 py-2.5 pr-10 rounded-xl border border-gray-200 bg-white text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
+                className="w-full px-3.5 py-2.5 pr-10 rounded-md border border-gray-200 bg-white text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
               />
               <button
                 type="button"
@@ -280,7 +280,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
           <button
             type="submit"
             disabled={isLoading}
-            className="w-full py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-semibold text-sm shadow-md shadow-blue-500/25 flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-60 mt-2"
+            className="w-full py-3 px-4 rounded-md bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-semibold text-sm shadow-md shadow-blue-500/25 flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-60 mt-2"
           >
             {isLoading ? (
               <Loader2 className="w-4 h-4 animate-spin" />
@@ -300,7 +300,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
             <button
               type="button"
               onClick={() => onStartDemo(role)}
-              className="w-full py-2.5 px-4 rounded-xl border border-cyan-200 bg-cyan-50/70 hover:bg-cyan-100/80 text-cyan-800 font-semibold text-xs transition-all flex items-center justify-center gap-2 cursor-pointer shadow-xs"
+              className="w-full py-2.5 px-4 rounded-md border border-cyan-200 bg-cyan-50/70 hover:bg-cyan-100/80 text-cyan-800 font-semibold text-xs transition-all flex items-center justify-center gap-2 cursor-pointer shadow-xs"
             >
               <span>🚀 Dùng thử (Trải nghiệm nhanh {role === 'teacher' ? 'Giáo viên' : 'Học sinh'})</span>
             </button>

@@ -63,7 +63,7 @@ export const ExamCommentModal: React.FC<ExamCommentModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
-      <div className="bg-white dark:bg-[#1E1E1E] rounded-xl max-w-4xl w-full border border-gray-200 dark:border-[#333] shadow-2xl overflow-hidden flex flex-col max-h-[88vh]">
+      <div className="bg-white dark:bg-[#1E1E1E] rounded-lg max-w-4xl w-full border border-gray-200 dark:border-[#333] shadow-lg overflow-hidden flex flex-col max-h-[88vh]">
         {/* Header */}
         <div className="bg-[#202020] text-white px-6 py-4 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
@@ -101,7 +101,7 @@ export const ExamCommentModal: React.FC<ExamCommentModalProps> = ({
             comments.map((cm) => (
               <div
                 key={cm.id}
-                className="p-4 rounded-xl bg-white dark:bg-[#222222] border border-gray-200 dark:border-[#333] shadow-xs space-y-2.5"
+                className="p-4 rounded-md bg-white dark:bg-[#222222] border border-gray-200 dark:border-[#333] shadow-xs space-y-2.5"
               >
                 <div className="flex items-center justify-between text-xs sm:text-sm">
                   <div className="flex items-center gap-2.5">
@@ -153,7 +153,7 @@ export const ExamCommentModal: React.FC<ExamCommentModalProps> = ({
                 onChange={(e) => setCommentText(e.target.value)}
                 placeholder={`Hỏi đáp, trao đổi hướng giải hoặc thắc mắc về đề thi...`}
                 rows={2}
-                className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-gray-300 dark:border-[#444] bg-[#fdfdfd] dark:bg-[#151515] text-gray-900 dark:text-white focus:outline-none focus:border-blue-500 resize-none"
+                className="w-full px-3.5 py-2.5 text-sm rounded-md border border-gray-300 dark:border-[#444] bg-[#fdfdfd] dark:bg-[#151515] text-gray-900 dark:text-white focus:outline-none focus:border-blue-500 resize-none"
               />
               <div className="flex items-center justify-between text-xs sm:text-sm">
                 <span className="text-gray-400 italic">

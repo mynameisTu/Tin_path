@@ -567,7 +567,7 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
             {examAttempts.length === 0 && (
               <div className="p-4 rounded-lg bg-linear-to-r from-blue-50 to-indigo-50 dark:from-blue-950/40 dark:to-indigo-950/30 border border-blue-200 dark:border-blue-900/50 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-blue-600/10 dark:bg-blue-500/20 text-[#2878C8] flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-lg bg-blue-600/10 dark:bg-blue-500/20 text-[#2878C8] flex items-center justify-center shrink-0">
                     <Sparkles className="w-5 h-5 text-[#2878C8]" />
                   </div>
                   <div>

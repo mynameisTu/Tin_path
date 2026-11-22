@@ -383,7 +383,7 @@ export const OnlineCodeEditor: React.FC<OnlineCodeEditorProps> = ({
           {handleBackAction && (
             <button
               onClick={handleBackAction}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 text-xs font-bold transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-slate-800/80 hover:bg-slate-700 text-slate-300 text-xs font-bold transition-colors cursor-pointer"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               Danh sách bài
@@ -393,7 +393,7 @@ export const OnlineCodeEditor: React.FC<OnlineCodeEditorProps> = ({
           {problem && (
             <button
               onClick={() => setShowProblemPane(prev => !prev)}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-colors cursor-pointer border ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-bold transition-colors cursor-pointer border ${
                 showProblemPane
                   ? 'bg-blue-600/20 text-blue-300 border-blue-500/40'
                   : 'bg-slate-800/80 text-slate-300 border-slate-700 hover:bg-slate-700'
@@ -444,7 +444,7 @@ export const OnlineCodeEditor: React.FC<OnlineCodeEditorProps> = ({
 
         {/* Language Selector & Action Buttons */}
         <div className="flex items-center gap-2 flex-wrap">
-          <div className="flex items-center bg-slate-900 p-1 rounded-xl border border-slate-800">
+          <div className="flex items-center bg-slate-900 p-1 rounded-lg border border-slate-800">
             {(
               [
                 { id: 'python', label: 'Python 3.11' },
@@ -472,14 +472,14 @@ export const OnlineCodeEditor: React.FC<OnlineCodeEditorProps> = ({
           <button
             onClick={handleResetCode}
             title="Khôi phục code mẫu"
-            className="p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 transition-colors cursor-pointer"
+            className="p-2 rounded-md bg-slate-800/80 hover:bg-slate-700 text-slate-300 transition-colors cursor-pointer"
           >
             <RotateCcw className="w-4 h-4" />
           </button>
 
           <button
             onClick={handleSaveCode}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-200 text-xs font-bold transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-2 rounded-md bg-slate-800/80 hover:bg-slate-700 text-slate-200 text-xs font-bold transition-colors cursor-pointer"
           >
             <Save className="w-3.5 h-3.5 text-cyan-400" />
             {savedToast ? 'Đã lưu!' : 'Lưu bài'}
@@ -488,7 +488,7 @@ export const OnlineCodeEditor: React.FC<OnlineCodeEditorProps> = ({
           <button
             onClick={() => handleRunCode()}
             disabled={isRunning || isJudging}
-            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white text-xs font-bold transition-all cursor-pointer disabled:opacity-50"
+            className="flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white text-xs font-bold transition-all cursor-pointer disabled:opacity-50"
           >
             <Play className="w-3.5 h-3.5 text-emerald-400 fill-emerald-400" />
             {isRunning ? 'Đang chạy...' : 'Chạy thử'}
@@ -498,7 +498,7 @@ export const OnlineCodeEditor: React.FC<OnlineCodeEditorProps> = ({
             <button
               onClick={handleJudgeProblem}
               disabled={isJudging || isRunning}
-              className="flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white text-xs font-bold shadow-lg shadow-emerald-600/25 transition-all cursor-pointer disabled:opacity-50"
+              className="flex items-center gap-2 px-4 py-2 rounded-md bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white text-xs font-bold shadow-lg shadow-emerald-600/25 transition-all cursor-pointer disabled:opacity-50"
             >
               <Award className="w-4 h-4" />
               {isJudging ? 'Đang chấm test...' : `Chấm bài (${problem.testCases?.length || 1} test)`}
@@ -607,7 +607,7 @@ export const OnlineCodeEditor: React.FC<OnlineCodeEditorProps> = ({
                   {(problem.inputDesc || problem.outputDesc) && (
                     <div className="grid grid-cols-1 gap-3">
                       {problem.inputDesc && (
-                        <div className="bg-slate-900/50 border border-slate-800/90 rounded-xl p-3.5">
+                        <div className="bg-slate-900/50 border border-slate-800/90 rounded-md p-3.5">
                           <h4 className="text-xs font-extrabold uppercase tracking-wider text-cyan-400 mb-1">
                             Dữ liệu vào (Input)
                           </h4>
@@ -617,7 +617,7 @@ export const OnlineCodeEditor: React.FC<OnlineCodeEditorProps> = ({
                         </div>
                       )}
                       {problem.outputDesc && (
-                        <div className="bg-slate-900/50 border border-slate-800/90 rounded-xl p-3.5">
+                        <div className="bg-slate-900/50 border border-slate-800/90 rounded-md p-3.5">
                           <h4 className="text-xs font-extrabold uppercase tracking-wider text-emerald-400 mb-1">
                             Kết quả ra (Output)
                           </h4>
@@ -631,7 +631,7 @@ export const OnlineCodeEditor: React.FC<OnlineCodeEditorProps> = ({
 
                   {/* Constraints */}
                   {problem.constraints && (
-                    <div className="bg-slate-900/40 border border-slate-800/80 rounded-xl p-3.5">
+                    <div className="bg-slate-900/40 border border-slate-800/80 rounded-md p-3.5">
                       <h4 className="text-xs font-extrabold uppercase tracking-wider text-amber-400 mb-1">
                         Giới hạn & Ràng buộc
                       </h4>
@@ -658,7 +658,7 @@ export const OnlineCodeEditor: React.FC<OnlineCodeEditorProps> = ({
                       </div>
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div className="bg-[#080D1A] border border-slate-800 rounded-xl p-3">
+                        <div className="bg-[#080D1A] border border-slate-800 rounded-md p-3">
                           <div className="flex items-center justify-between mb-1.5">
                             <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
                               Sample Input
@@ -680,7 +680,7 @@ export const OnlineCodeEditor: React.FC<OnlineCodeEditorProps> = ({
                           </pre>
                         </div>
 
-                        <div className="bg-[#080D1A] border border-slate-800 rounded-xl p-3">
+                        <div className="bg-[#080D1A] border border-slate-800 rounded-md p-3">
                           <div className="flex items-center justify-between mb-1.5">
                             <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
                               Sample Output
@@ -737,7 +737,7 @@ export const OnlineCodeEditor: React.FC<OnlineCodeEditorProps> = ({
                     {(problem.testCases || []).map(tc => (
                       <div
                         key={tc.id}
-                        className="p-3.5 rounded-xl bg-slate-900/70 border border-slate-800 hover:border-slate-700 transition-all space-y-2"
+                        className="p-3.5 rounded-md bg-slate-900/70 border border-slate-800 hover:border-slate-700 transition-all space-y-2"
                       >
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-2">
@@ -795,7 +795,7 @@ export const OnlineCodeEditor: React.FC<OnlineCodeEditorProps> = ({
                       </p>
                       <button
                         onClick={handleJudgeProblem}
-                        className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer"
+                        className="px-4 py-2 rounded-md bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer"
                       >
                         Chấm bài ngay
                       </button>
@@ -811,7 +811,7 @@ export const OnlineCodeEditor: React.FC<OnlineCodeEditorProps> = ({
                         <div className="flex items-center justify-between gap-2">
                           <div className="flex items-center gap-2.5">
                             <span
-                              className={`px-3 py-1 rounded-xl text-sm font-black ${
+                              className={`px-3 py-1 rounded-md text-sm font-black ${
                                 VERDICT_META[judgeResult.verdict].badgeBg
                               }`}
                             >
@@ -841,7 +841,7 @@ export const OnlineCodeEditor: React.FC<OnlineCodeEditorProps> = ({
                         </div>
 
                         {judgeResult.compileError && (
-                          <pre className="p-3 rounded-xl bg-black/50 border border-purple-500/30 text-xs font-mono text-purple-200 whitespace-pre-wrap">
+                          <pre className="p-3 rounded-md bg-black/50 border border-purple-500/30 text-xs font-mono text-purple-200 whitespace-pre-wrap">
                             {judgeResult.compileError}
                           </pre>
                         )}
@@ -860,7 +860,7 @@ export const OnlineCodeEditor: React.FC<OnlineCodeEditorProps> = ({
                                 <button
                                   key={tr.id}
                                   onClick={() => setSelectedTestCase(tr)}
-                                  className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
+                                  className={`p-2.5 rounded-md border text-left transition-all cursor-pointer ${
                                     isSelected
                                       ? 'ring-2 ring-blue-500 bg-slate-800/90 border-blue-500/50'
                                       : 'bg-slate-900/70 border-slate-800 hover:bg-slate-800/50'
@@ -910,20 +910,20 @@ export const OnlineCodeEditor: React.FC<OnlineCodeEditorProps> = ({
                           </div>
 
                           <div className="space-y-2 text-xs font-mono">
-                            <div className="p-2.5 rounded-xl bg-[#080D1A] border border-slate-800">
+                            <div className="p-2.5 rounded-md bg-[#080D1A] border border-slate-800">
                               <div className="text-[10px] text-slate-500 mb-1">DỮ LIỆU VÀO (INPUT):</div>
                               <pre className="text-amber-300 whitespace-pre-wrap break-all">
                                 {selectedTestCase.input || '(Trống)'}
                               </pre>
                             </div>
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                              <div className="p-2.5 rounded-xl bg-[#080D1A] border border-slate-800">
+                              <div className="p-2.5 rounded-md bg-[#080D1A] border border-slate-800">
                                 <div className="text-[10px] text-slate-500 mb-1">ĐÁP ÁN CHUẨN (EXPECTED):</div>
                                 <pre className="text-emerald-300 whitespace-pre-wrap break-all">
                                   {selectedTestCase.expectedOutput || '(Trống)'}
                                 </pre>
                               </div>
-                              <div className="p-2.5 rounded-xl bg-[#080D1A] border border-slate-800">
+                              <div className="p-2.5 rounded-md bg-[#080D1A] border border-slate-800">
                                 <div className="text-[10px] text-slate-500 mb-1">KẾT QUẢ CỦA BẠN (ACTUAL):</div>
                                 <pre
                                   className={`whitespace-pre-wrap break-all ${
@@ -939,7 +939,7 @@ export const OnlineCodeEditor: React.FC<OnlineCodeEditorProps> = ({
                               </div>
                             </div>
                             {selectedTestCase.diff && (
-                              <div className="p-2.5 rounded-xl bg-rose-950/30 border border-rose-500/30 text-rose-200">
+                              <div className="p-2.5 rounded-md bg-rose-950/30 border border-rose-500/30 text-rose-200">
                                 <div className="text-[10px] font-bold uppercase text-rose-400 mb-1">
                                   So sánh sai khác (Diff):
                                 </div>
@@ -1168,7 +1168,7 @@ export const OnlineCodeEditor: React.FC<OnlineCodeEditorProps> = ({
                         value={stdin}
                         onChange={e => setStdin(e.target.value)}
                         placeholder="Nhập dữ liệu đầu vào (nhiều dòng hoặc cách nhau bởi dấu cách)..."
-                        className="flex-1 w-full bg-slate-900/90 border border-slate-800 rounded-xl p-2.5 text-xs font-mono text-amber-300 focus:outline-none focus:border-blue-500 resize-none"
+                        className="flex-1 w-full bg-slate-900/90 border border-slate-800 rounded-md p-2.5 text-xs font-mono text-amber-300 focus:outline-none focus:border-blue-500 resize-none"
                       />
                     </div>
 
@@ -1188,12 +1188,12 @@ export const OnlineCodeEditor: React.FC<OnlineCodeEditorProps> = ({
                       ) : (
                         <div className="space-y-2">
                           {execResult.output && (
-                            <pre className="p-3 rounded-xl bg-slate-900/90 border border-slate-800 text-emerald-300 whitespace-pre-wrap leading-relaxed">
+                            <pre className="p-3 rounded-md bg-slate-900/90 border border-slate-800 text-emerald-300 whitespace-pre-wrap leading-relaxed">
                               {execResult.output}
                             </pre>
                           )}
                           {execResult.error && (
-                            <pre className="p-3 rounded-xl bg-rose-950/40 border border-rose-500/30 text-rose-300 whitespace-pre-wrap leading-relaxed">
+                            <pre className="p-3 rounded-md bg-rose-950/40 border border-rose-500/30 text-rose-300 whitespace-pre-wrap leading-relaxed">
                               {execResult.error}
                             </pre>
                           )}
