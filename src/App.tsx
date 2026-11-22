@@ -101,7 +101,7 @@ export default function App() {
     }
     return 'home';
   });
-  const [activeTopicId, setActiveTopicId] = useState<SubjectTopicId>('12B');
+  const [activeTopicId, setActiveTopicId] = useState<SubjectTopicId | null>(null);
 
   // Completed topics record
   const [completedTopics, setCompletedTopics] = useState<Record<SubjectTopicId, boolean>>(() =>
@@ -547,10 +547,18 @@ export default function App() {
     setUser(storageService.getUserProfile());
   };
 
-  // Continue topic from dashboard
+  // Continue topic from dashboard (direct lesson entry)
   const handleContinueTopic = (topicId: string) => {
     setActiveTopicId(topicId as SubjectTopicId);
     setCurrentTab('learning');
+  };
+
+  // Switch tab from Navbar or other navigation
+  const handleSelectTab = (tab: NavTab) => {
+    if (tab === 'learning') {
+      setActiveTopicId(null);
+    }
+    setCurrentTab(tab);
   };
 
   // Màn hình chờ trong lúc kiểm tra session Supabase ban đầu
@@ -644,11 +652,11 @@ export default function App() {
           {/* Top Navigation */}
           <Navbar
             currentTab={currentTab}
-            onSelectTab={setCurrentTab}
+            onSelectTab={handleSelectTab}
             user={user}
             themeMode={themeMode}
             onToggleTheme={handleToggleTheme}
-            onOpenProfile={() => setCurrentTab('profile')}
+            onOpenProfile={() => handleSelectTab('profile')}
             onSwitchRole={handleSwitchRole}
             onOpenGoogleHub={() => setIsGoogleHubOpen(true)}
             onOpenAuth={() => setIsAuthModalOpen(true)}
@@ -679,14 +687,14 @@ export default function App() {
                 onStartDailyChallenge={handleStartDailyChallenge}
                 onContinueTopic={handleContinueTopic}
                 onTakeExam={handleStartExam}
-                onNavigateTab={setCurrentTab}
+                onNavigateTab={handleSelectTab}
                 onOpenLeaderboard={() => setIsLeaderboardOpen(true)}
               />
             )}
 
             {currentTab === 'learning' && (
               <TopicLearning
-                initialTopicId={activeTopicId}
+                initialTopicId={activeTopicId || undefined}
                 completedTopics={completedTopics}
                 onToggleCompleteTopic={handleToggleCompleteTopic}
                 onPracticeTopicQuiz={(tId) => handleStartTopicQuiz(tId, 10, 'all')}
@@ -859,7 +867,7 @@ export default function App() {
 
       {/* Floating AI Bot in bottom-right corner: Bot Tin Học TQT */}
       {!activeExam && (
-        <FloatingAiBot user={user} currentTopicId={activeTopicId} />
+        <FloatingAiBot user={user} currentTopicId={activeTopicId || undefined} />
       )}
         </>
       )}

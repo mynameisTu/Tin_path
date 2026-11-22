@@ -439,9 +439,8 @@ export const TopicLearning: React.FC<TopicLearningProps> = ({
   onOpenLeaderboard,
 }) => {
   // Mode: 'catalog' (Danh sách bài học dạng thẻ trực quan) OR 'lesson' (Đọc chi tiết bài học đã chọn)
-  const [viewLayout, setViewLayout] = useState<'catalog' | 'lesson'>(
-    initialTopicId ? 'lesson' : 'catalog'
-  );
+  // Mặc định luôn luôn hiển thị 'catalog' (tất cả các danh mục thẻ) khi vào tab Danh sách bài
+  const [viewLayout, setViewLayout] = useState<'catalog' | 'lesson'>('catalog');
 
   const [selectedTopicId, setSelectedTopicId] = useState<SubjectTopicId>(
     initialTopicId || '12A'
@@ -473,12 +472,14 @@ export const TopicLearning: React.FC<TopicLearningProps> = ({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  // Sync initialTopicId if prop updates
+  // Sync initialTopicId if prop updates (e.g. từ Dashboard "Học tiếp bài này")
   useEffect(() => {
     if (initialTopicId) {
       setSelectedTopicId(initialTopicId);
       setViewLayout('lesson');
       setLessonSubTab('theory');
+    } else {
+      setViewLayout('catalog');
     }
   }, [initialTopicId]);
 
