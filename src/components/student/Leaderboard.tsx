@@ -479,7 +479,7 @@ export const Leaderboard: React.FC<LeaderboardProps> = ({
       {/* Top Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-gray-200 dark:border-[#333] gap-4">
         <div className="flex items-center gap-3.5">
-          <div className="w-12 h-12 rounded-xl bg-emerald-600/10 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+          <div className="w-12 h-12 rounded-lg bg-emerald-600/10 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
             <Trophy className="w-6 h-6" />
           </div>
           <div>
@@ -527,11 +527,10 @@ export const Leaderboard: React.FC<LeaderboardProps> = ({
             </button>
           </div>
 
-          {/* Close button if in modal mode */}
           {onClose && (
             <button
               onClick={onClose}
-              className="p-2 rounded-lg border border-gray-200 dark:border-[#3A3A3A] text-gray-400 hover:text-gray-700 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-[#2A2A2A] transition-colors"
+              className="p-2 rounded-md border border-gray-200 dark:border-[#3A3A3A] text-gray-400 hover:text-gray-700 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-[#2A2A2A] transition-colors"
               title="Đóng bảng xếp hạng"
             >
               <X className="w-5 h-5" />
@@ -546,50 +545,50 @@ export const Leaderboard: React.FC<LeaderboardProps> = ({
       {activeTab === 'organizations' && (
         <div className="space-y-5">
           {/* Highlight card for User's School */}
-          <div className="p-5 sm:p-6 rounded-xl bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-transparent border border-emerald-500/30 dark:border-emerald-500/20">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-5">
+          <div className="p-4 sm:p-5 rounded-lg bg-emerald-50/50 dark:bg-emerald-950/20 border border-emerald-500/20">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div>
-                <div className="flex items-center gap-2.5">
-                  <span className="px-2.5 py-1 rounded text-xs font-bold bg-emerald-600 text-white">
+                <div className="flex items-center gap-2">
+                  <span className="px-2 py-0.5 rounded-[4px] text-[11px] font-bold bg-emerald-600 text-white">
                     HẠNG #{userSchool.rank} TOÀN TỈNH
                   </span>
-                  <span className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 font-semibold">
+                  <span className="text-xs text-gray-600 dark:text-gray-400 font-semibold">
                     Trường của bạn
                   </span>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mt-1.5">
+                <h3 className="text-lg sm:text-xl font-bold text-gray-900 dark:text-white mt-1">
                   {userSchool.name}
                 </h3>
-                <p className="text-sm text-gray-600 dark:text-gray-300 mt-0.5">
+                <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-300 mt-0.5">
                   Địa bàn: {userSchool.district} · Tỉnh Quảng Ngãi
                 </p>
               </div>
 
               {/* School Quick Stats */}
-              <div className="grid grid-cols-3 gap-4 pt-3 md:pt-0 border-t md:border-t-0 border-emerald-500/20 text-center sm:text-right">
-                <div className="bg-white/80 dark:bg-[#1E1E1E]/80 backdrop-blur-xs p-3 rounded-xl border border-emerald-500/20">
+              <div className="grid grid-cols-3 gap-3 pt-2.5 md:pt-0 border-t md:border-t-0 border-emerald-500/20 text-center sm:text-right">
+                <div className="bg-white dark:bg-[#1E1E1E] p-2.5 sm:p-3 rounded-md border border-emerald-500/20">
                   <span className="text-xs text-gray-500 dark:text-gray-400 block font-medium">
                     Số học sinh
                   </span>
-                  <span className="text-lg sm:text-xl font-bold text-gray-900 dark:text-white tabular-nums">
+                  <span className="text-base sm:text-lg font-bold text-gray-900 dark:text-white tabular-nums">
                     {userSchool.studentCount.toLocaleString()}
                   </span>
                 </div>
 
-                <div className="bg-white/80 dark:bg-[#1E1E1E]/80 backdrop-blur-xs p-3 rounded-xl border border-emerald-500/20">
+                <div className="bg-white dark:bg-[#1E1E1E] p-2.5 sm:p-3 rounded-md border border-emerald-500/20">
                   <span className="text-xs text-gray-500 dark:text-gray-400 block font-medium">
                     Tổng số điểm
                   </span>
-                  <span className="text-lg sm:text-xl font-bold text-emerald-600 dark:text-emerald-400 tabular-nums">
+                  <span className="text-base sm:text-lg font-bold text-emerald-600 dark:text-emerald-400 tabular-nums">
                     {userSchool.totalPoints.toLocaleString()} đ
                   </span>
                 </div>
 
-                <div className="bg-white/80 dark:bg-[#1E1E1E]/80 backdrop-blur-xs p-3 rounded-xl border border-emerald-500/20">
+                <div className="bg-white dark:bg-[#1E1E1E] p-2.5 sm:p-3 rounded-md border border-emerald-500/20">
                   <span className="text-xs text-gray-500 dark:text-gray-400 block font-medium">
                     Điểm TB thi thử
                   </span>
-                  <span className="text-lg sm:text-xl font-bold text-blue-600 dark:text-blue-400 tabular-nums">
+                  <span className="text-base sm:text-lg font-bold text-blue-600 dark:text-blue-400 tabular-nums">
                     {userSchool.avgScore.toFixed(2)} / 10
                   </span>
                 </div>
@@ -598,27 +597,27 @@ export const Leaderboard: React.FC<LeaderboardProps> = ({
           </div>
 
           {/* Search & District Filter Controls */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             {/* Search Input */}
             <div className="relative flex-1 sm:max-w-sm">
-              <Search className="w-4 h-4 text-gray-400 absolute left-3.5 top-3" />
+              <Search className="w-4 h-4 text-gray-400 absolute left-3 top-2.5" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Tìm trường THPT hoặc huyện..."
-                className="w-full pl-10 pr-3.5 py-2 rounded-lg border border-gray-300 dark:border-[#444] bg-white dark:bg-[#1A1A1A] text-sm text-gray-900 dark:text-white focus:outline-none focus:border-emerald-500"
+                className="w-full pl-9 pr-3.5 py-2 rounded-md border border-gray-300 dark:border-[#444] bg-white dark:bg-[#1A1A1A] text-sm text-gray-900 dark:text-white focus:outline-none focus:border-emerald-500"
               />
             </div>
 
             {/* District dropdown filter */}
             <div className="flex items-center gap-2 text-sm">
               <Filter className="w-4 h-4 text-gray-400" />
-              <span className="text-gray-600 dark:text-gray-400 shrink-0 font-medium">Huyện/Thị xã:</span>
+              <span className="text-gray-600 dark:text-gray-400 shrink-0 font-medium text-xs sm:text-sm">Huyện/Thị:</span>
               <select
                 value={selectedDistrict}
                 onChange={(e) => setSelectedDistrict(e.target.value)}
-                className="px-3 py-2 rounded-lg border border-gray-300 dark:border-[#444] bg-white dark:bg-[#1A1A1A] text-sm text-gray-800 dark:text-gray-200 focus:outline-none focus:border-emerald-500"
+                className="px-2.5 py-2 rounded-md border border-gray-300 dark:border-[#444] bg-white dark:bg-[#1A1A1A] text-xs sm:text-sm text-gray-800 dark:text-gray-200 focus:outline-none focus:border-emerald-500"
               >
                 <option value="all">Tất cả huyện/thị (Toàn tỉnh Quảng Ngãi)</option>
                 {QUANG_NGAI_DISTRICTS.map((d) => (
@@ -631,7 +630,7 @@ export const Leaderboard: React.FC<LeaderboardProps> = ({
           </div>
 
           {/* School Rankings Table */}
-          <div className="bg-white dark:bg-[#1E1E1E] rounded-xl border border-gray-200 dark:border-[#333] shadow-xs overflow-hidden">
+          <div className="bg-white dark:bg-[#1E1E1E] rounded-lg border border-gray-200 dark:border-[#333] shadow-xs overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead className="bg-[#202020] text-white font-semibold text-xs uppercase tracking-wider">
@@ -728,15 +727,15 @@ export const Leaderboard: React.FC<LeaderboardProps> = ({
       {activeTab === 'individual' && (
         <div className="space-y-5">
           {/* TOP 3 PODIUM HALL OF FAME (COMPACT HEADER) */}
-          <div className="rounded-2xl bg-gradient-to-b from-amber-50/70 via-white to-gray-50/40 dark:from-[#24221b] dark:via-[#1E1E1E] dark:to-[#1A1A1A] border border-amber-200/80 dark:border-amber-900/40 p-4 sm:p-5 shadow-xs space-y-4">
+          <div className="rounded-lg bg-white dark:bg-[#1E1E1E] border border-amber-200/80 dark:border-amber-900/40 p-4 sm:p-5 shadow-xs space-y-4">
             {/* Header Title */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-amber-200/50 dark:border-amber-900/30 pb-3">
               <div>
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 border border-amber-200 dark:border-amber-900/60 uppercase tracking-wider">
+                <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[4px] text-[11px] font-bold bg-amber-100 text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 border border-amber-200 dark:border-amber-900/60 uppercase tracking-wider">
                   <Trophy className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
                   <span>BẢNG VÀNG VINH DANH • HALL OF FAME</span>
                 </div>
-                <h3 className="text-base sm:text-lg font-black text-gray-900 dark:text-white mt-1 tracking-tight">
+                <h3 className="text-base sm:text-lg font-bold text-gray-900 dark:text-white mt-1 tracking-tight">
                   Top 3 Học Sinh Xuất Sắc Nhất
                 </h3>
                 <p className="text-[11px] sm:text-xs text-gray-500 dark:text-gray-400">
@@ -745,7 +744,7 @@ export const Leaderboard: React.FC<LeaderboardProps> = ({
               </div>
 
               <div className="self-start sm:self-auto">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-white dark:bg-[#252525] border border-amber-200/60 dark:border-[#383838] text-amber-800 dark:text-amber-300 shadow-xs">
+                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[4px] text-[11px] sm:text-xs font-semibold bg-amber-50 dark:bg-[#252525] border border-amber-200/60 dark:border-[#383838] text-amber-800 dark:text-amber-300">
                   <Sparkles className="w-3.5 h-3.5 text-amber-500" />
                   Chu kỳ đánh giá: Đợt thi thử THPT 2026
                 </span>
@@ -762,7 +761,7 @@ export const Leaderboard: React.FC<LeaderboardProps> = ({
                     🥈
                   </div>
                   {/* Avatar */}
-                  <div className="w-13 h-13 sm:w-16 sm:h-16 rounded-full bg-[#1b4d3e] text-white font-bold text-lg sm:text-xl flex items-center justify-center ring-3 sm:ring-4 ring-slate-300 dark:ring-slate-500 shadow-md overflow-hidden relative">
+                  <div className="w-13 h-13 sm:w-16 sm:h-16 rounded-full bg-[#1b4d3e] text-white font-bold text-lg sm:text-xl flex items-center justify-center ring-2 ring-slate-300 dark:ring-slate-500 shadow-sm overflow-hidden relative">
                     {top2.avatarUrl ? (
                       <img src={top2.avatarUrl} alt={top2.fullName} className="w-full h-full object-cover" />
                     ) : (
@@ -770,7 +769,7 @@ export const Leaderboard: React.FC<LeaderboardProps> = ({
                     )}
                   </div>
                   {/* Badge */}
-                  <div className="px-2.5 py-0.5 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-100 font-extrabold text-[9px] sm:text-[10px] -mt-2 z-10 shadow-xs uppercase tracking-wider flex items-center gap-0.5">
+                  <div className="px-2 py-0.5 rounded-[4px] bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-bold text-[9px] sm:text-[10px] -mt-2 z-10 shadow-xs uppercase tracking-wider flex items-center gap-0.5">
                     🥈 HẠNG 2
                   </div>
                   {/* Meta */}
@@ -781,12 +780,12 @@ export const Leaderboard: React.FC<LeaderboardProps> = ({
                     <span className="text-[10px] sm:text-[11px] text-gray-500 dark:text-gray-400 block truncate">
                       @{top2.username}
                     </span>
-                    <span className="text-[9px] sm:text-[10px] text-gray-500 dark:text-gray-400 bg-gray-100 dark:bg-[#2A2A2A] px-1.5 py-0.5 rounded-full inline-block truncate max-w-full mt-0.5">
+                    <span className="text-[9px] sm:text-[10px] text-gray-500 dark:text-gray-400 bg-gray-100 dark:bg-[#2A2A2A] px-1.5 py-0.5 rounded-[4px] inline-block truncate max-w-full mt-0.5">
                       {top2.schoolName.replace('Trường THPT ', '')}
                     </span>
                   </div>
                   {/* Pedestal Box */}
-                  <div className="w-full h-22 sm:h-26 rounded-t-2xl border-2 border-b-0 border-slate-300 dark:border-slate-600 bg-gradient-to-b from-slate-100/90 via-slate-50/50 to-white dark:from-slate-800/40 dark:via-slate-900/10 dark:to-[#1E1E1E] p-2 flex flex-col justify-between items-center text-center shadow-xs mt-2">
+                  <div className="w-full h-22 sm:h-26 rounded-t-md border border-b-0 border-slate-300 dark:border-slate-700 bg-slate-50/80 dark:bg-slate-900/30 p-2 flex flex-col justify-between items-center text-center shadow-xs mt-2">
                     <span className="text-2xl sm:text-3xl font-black text-slate-400 dark:text-slate-500 leading-none pt-0.5">
                       2
                     </span>
@@ -806,14 +805,11 @@ export const Leaderboard: React.FC<LeaderboardProps> = ({
               {top1 && (
                 <div className="flex flex-col items-center">
                   {/* Crown Icon on top */}
-                  <div
-                    className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-amber-400 border border-amber-300 flex items-center justify-center text-xs sm:text-sm shadow-md -mb-2 z-10 animate-bounce"
-                    style={{ animationDuration: '2.5s' }}
-                  >
+                  <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-amber-400 border border-amber-300 flex items-center justify-center text-xs sm:text-sm shadow-sm -mb-2 z-10">
                     👑
                   </div>
                   {/* Avatar */}
-                  <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#1b4d3e] text-white font-black text-xl sm:text-2xl flex items-center justify-center ring-4 ring-amber-400 shadow-xl overflow-hidden relative">
+                  <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#1b4d3e] text-white font-black text-xl sm:text-2xl flex items-center justify-center ring-2 ring-amber-400 shadow-md overflow-hidden relative">
                     {top1.avatarUrl ? (
                       <img src={top1.avatarUrl} alt={top1.fullName} className="w-full h-full object-cover" />
                     ) : (
@@ -821,28 +817,28 @@ export const Leaderboard: React.FC<LeaderboardProps> = ({
                     )}
                   </div>
                   {/* Badge */}
-                  <div className="px-3 py-0.5 rounded-full bg-gradient-to-r from-amber-500 to-yellow-400 text-amber-950 font-black text-[10px] sm:text-xs -mt-2.5 z-10 shadow-sm uppercase tracking-wider flex items-center gap-1">
+                  <div className="px-2 py-0.5 rounded-[4px] bg-amber-400 text-amber-950 font-bold text-[10px] sm:text-[11px] -mt-2.5 z-10 shadow-xs uppercase tracking-wider flex items-center gap-1">
                     🏆 QUÁN QUÂN
                   </div>
                   {/* Meta */}
                   <div className="text-center mt-1 w-full px-1">
-                    <span className="font-black text-xs sm:text-base text-gray-900 dark:text-white block truncate">
+                    <span className="font-bold text-xs sm:text-base text-gray-900 dark:text-white block truncate">
                       {top1.fullName}
                     </span>
                     <span className="text-[11px] sm:text-xs text-gray-500 dark:text-gray-400 block truncate">
                       @{top1.username}
                     </span>
-                    <span className="text-[9px] sm:text-[10px] font-semibold text-amber-800 dark:text-amber-300 bg-amber-100/90 dark:bg-amber-950/70 px-2 py-0.5 rounded-full inline-block truncate max-w-full mt-0.5">
+                    <span className="text-[9px] sm:text-[10px] font-semibold text-amber-800 dark:text-amber-300 bg-amber-100/90 dark:bg-amber-950/70 px-1.5 py-0.5 rounded-[4px] inline-block truncate max-w-full mt-0.5">
                       {top1.schoolName.replace('Trường THPT ', '')}
                     </span>
                   </div>
                   {/* Pedestal Box */}
-                  <div className="w-full h-30 sm:h-34 rounded-t-2xl border-2 border-b-0 border-amber-400 dark:border-amber-500 bg-gradient-to-b from-amber-100/90 via-amber-50/40 to-white dark:from-amber-950/50 dark:via-amber-900/10 dark:to-[#1E1E1E] p-2.5 flex flex-col justify-between items-center text-center shadow-md mt-2">
+                  <div className="w-full h-30 sm:h-34 rounded-t-md border border-b-0 border-amber-400 dark:border-amber-600 bg-amber-50/60 dark:bg-amber-950/20 p-2.5 flex flex-col justify-between items-center text-center shadow-xs mt-2">
                     <span className="text-3xl sm:text-4xl font-black text-amber-500 dark:text-amber-400 leading-none pt-0.5">
                       1
                     </span>
                     <div className="space-y-0.5">
-                      <span className="text-xs sm:text-sm font-extrabold text-amber-900 dark:text-amber-200 block">
+                      <span className="text-xs sm:text-sm font-bold text-amber-900 dark:text-amber-200 block">
                         {top1.score} pts
                       </span>
                       <span className="text-[10px] sm:text-[11px] font-bold text-amber-800 dark:text-amber-300 block truncate">
@@ -861,7 +857,7 @@ export const Leaderboard: React.FC<LeaderboardProps> = ({
                     🥉
                   </div>
                   {/* Avatar */}
-                  <div className="w-13 h-13 sm:w-16 sm:h-16 rounded-full bg-[#1b4d3e] text-white font-bold text-lg sm:text-xl flex items-center justify-center ring-3 sm:ring-4 ring-amber-700/60 dark:ring-amber-700/70 shadow-md overflow-hidden relative">
+                  <div className="w-13 h-13 sm:w-16 sm:h-16 rounded-full bg-[#1b4d3e] text-white font-bold text-lg sm:text-xl flex items-center justify-center ring-2 ring-amber-700/60 dark:ring-amber-700/70 shadow-sm overflow-hidden relative">
                     {top3.avatarUrl ? (
                       <img src={top3.avatarUrl} alt={top3.fullName} className="w-full h-full object-cover" />
                     ) : (
@@ -869,7 +865,7 @@ export const Leaderboard: React.FC<LeaderboardProps> = ({
                     )}
                   </div>
                   {/* Badge */}
-                  <div className="px-2.5 py-0.5 rounded-full bg-amber-800 text-amber-100 font-extrabold text-[9px] sm:text-[10px] -mt-2 z-10 shadow-xs uppercase tracking-wider flex items-center gap-0.5">
+                  <div className="px-2 py-0.5 rounded-[4px] bg-amber-800 text-amber-100 font-bold text-[9px] sm:text-[10px] -mt-2 z-10 shadow-xs uppercase tracking-wider flex items-center gap-0.5">
                     🥉 HẠNG 3
                   </div>
                   {/* Meta */}
@@ -880,12 +876,12 @@ export const Leaderboard: React.FC<LeaderboardProps> = ({
                     <span className="text-[10px] sm:text-[11px] text-gray-500 dark:text-gray-400 block truncate">
                       @{top3.username}
                     </span>
-                    <span className="text-[9px] sm:text-[10px] text-gray-500 dark:text-gray-400 bg-gray-100 dark:bg-[#2A2A2A] px-1.5 py-0.5 rounded-full inline-block truncate max-w-full mt-0.5">
+                    <span className="text-[9px] sm:text-[10px] text-gray-500 dark:text-gray-400 bg-gray-100 dark:bg-[#2A2A2A] px-1.5 py-0.5 rounded-[4px] inline-block truncate max-w-full mt-0.5">
                       {top3.schoolName.replace('Trường THPT ', '')}
                     </span>
                   </div>
                   {/* Pedestal Box */}
-                  <div className="w-full h-18 sm:h-22 rounded-t-2xl border-2 border-b-0 border-amber-700/50 dark:border-amber-700/60 bg-gradient-to-b from-amber-100/60 via-orange-50/30 to-white dark:from-amber-950/30 dark:via-orange-950/10 dark:to-[#1E1E1E] p-2 flex flex-col justify-between items-center text-center shadow-xs mt-2">
+                  <div className="w-full h-18 sm:h-22 rounded-t-md border border-b-0 border-amber-700/40 dark:border-amber-700/50 bg-amber-50/40 dark:bg-amber-950/20 p-2 flex flex-col justify-between items-center text-center shadow-xs mt-2">
                     <span className="text-2xl sm:text-3xl font-black text-amber-700 dark:text-amber-600 leading-none pt-0.5">
                       3
                     </span>
@@ -912,7 +908,7 @@ export const Leaderboard: React.FC<LeaderboardProps> = ({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Tìm username, họ tên hoặc trường..."
-                className="w-full pl-10 pr-3.5 py-2 rounded-lg border border-gray-300 dark:border-[#444] bg-white dark:bg-[#1A1A1A] text-sm text-gray-900 dark:text-white focus:outline-none focus:border-emerald-500"
+                className="w-full pl-10 pr-3.5 py-2 rounded-md border border-gray-300 dark:border-[#444] bg-white dark:bg-[#1A1A1A] text-sm text-gray-900 dark:text-white focus:outline-none focus:border-emerald-500"
               />
             </div>
             <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400">
@@ -921,7 +917,7 @@ export const Leaderboard: React.FC<LeaderboardProps> = ({
           </div>
 
           {currentUser.xp === 0 && (
-            <div className="p-4 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900/40 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm">
+            <div className="p-4 rounded-md bg-emerald-50/80 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900/40 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm">
               <div className="flex items-center gap-2.5">
                 <Info className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
                 <div>
@@ -937,7 +933,7 @@ export const Leaderboard: React.FC<LeaderboardProps> = ({
           )}
 
           {/* Student Table */}
-          <div className="bg-white dark:bg-[#1E1E1E] rounded-xl border border-gray-200 dark:border-[#333] shadow-xs overflow-hidden">
+          <div className="bg-white dark:bg-[#1E1E1E] rounded-lg border border-gray-200 dark:border-[#333] shadow-xs overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead className="bg-[#202020] text-white font-semibold text-xs uppercase tracking-wider">
@@ -1018,7 +1014,7 @@ export const Leaderboard: React.FC<LeaderboardProps> = ({
       )}
 
       {/* Rules & Privacy collapsible card */}
-      <div className="p-4 sm:p-5 rounded-xl border border-gray-200 dark:border-[#333] bg-gray-50/70 dark:bg-[#1E1E1E]">
+      <div className="p-4 rounded-lg border border-gray-200 dark:border-[#333] bg-gray-50/70 dark:bg-[#1E1E1E]">
         <button
           type="button"
           onClick={() => setShowRules(!showRules)}

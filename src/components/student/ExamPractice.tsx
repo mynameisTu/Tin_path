@@ -271,28 +271,28 @@ export const ExamPractice: React.FC<ExamPracticeProps> = ({
 
       {/* TAB A: THỬ THÁCH HẰNG NGÀY */}
       {activeTab === 'daily' && (
-        <div className="bg-white dark:bg-[#1E1E1E] rounded-xl border border-gray-200 dark:border-[#333] p-6 sm:p-8 shadow-xs space-y-6">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-5 p-6 rounded-xl bg-gradient-to-r from-amber-500/10 via-amber-500/5 to-transparent border border-amber-200/50 dark:border-amber-900/40">
+        <div className="bg-white dark:bg-[#1E1E1E] rounded-lg border border-gray-200 dark:border-[#333] p-5 sm:p-6 shadow-xs space-y-5">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-4 sm:p-5 rounded-md bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200/60 dark:border-amber-900/40">
             <div>
               <div className="flex items-center gap-3">
-                <span className="p-2.5 rounded-lg bg-amber-500 text-white shadow-xs">
-                  <Flame className="w-6 h-6 fill-white" />
+                <span className="p-2 rounded-md bg-amber-500 text-white shadow-xs">
+                  <Flame className="w-5 h-5 fill-white" />
                 </span>
                 <div>
-                  <h3 className="text-lg sm:text-xl font-bold text-gray-900 dark:text-white">
+                  <h3 className="text-base sm:text-lg font-bold text-gray-900 dark:text-white">
                     Thử thách 10 câu trắc nghiệm mỗi ngày
                   </h3>
-                  <p className="text-sm text-gray-700 dark:text-gray-300 mt-0.5">
+                  <p className="text-xs sm:text-sm text-gray-700 dark:text-gray-300 mt-0.5">
                     Duy trì chuỗi ngày học liên tục · Nhận tối đa 80 XP mỗi ngày
                   </p>
                 </div>
               </div>
             </div>
 
-            <div className="flex items-center gap-5 flex-wrap">
+            <div className="flex items-center gap-4 flex-wrap">
               <div className="text-right">
                 <span className="text-xs text-gray-500 block font-medium">Chuỗi hiện tại</span>
-                <span className="text-2xl font-bold text-amber-500 tabular-nums">
+                <span className="text-xl sm:text-2xl font-bold text-amber-500 tabular-nums">
                   {streakDays} ngày liên tiếp
                 </span>
               </div>
@@ -300,35 +300,35 @@ export const ExamPractice: React.FC<ExamPracticeProps> = ({
               {!completedDailyToday ? (
                 <button
                   onClick={onStartDailyChallenge}
-                  className="px-6 py-3 rounded-lg bg-[#2878C8] text-white text-sm font-bold hover:bg-[#2068B0] transition-colors shadow-sm flex items-center gap-2"
+                  className="px-5 py-2.5 rounded-md bg-[#2878C8] text-white text-xs sm:text-sm font-bold hover:bg-[#2068B0] transition-colors shadow-xs flex items-center gap-2"
                 >
-                  <Play className="w-4.5 h-4.5 fill-white" /> Bắt đầu thử thách hôm nay
+                  <Play className="w-4 h-4 fill-white" /> Bắt đầu thử thách hôm nay
                 </button>
               ) : (
-                <div className="px-4.5 py-2.5 rounded-lg bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 text-sm font-bold flex items-center gap-2">
-                  <CheckCircle2 className="w-4.5 h-4.5 text-emerald-600" /> Đã hoàn thành hôm nay (+80 XP)
+                <div className="px-4 py-2 rounded-md bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 text-xs sm:text-sm font-bold flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600" /> Đã hoàn thành hôm nay (+80 XP)
                 </div>
               )}
             </div>
           </div>
 
           {/* Rules and Explanation */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 text-sm">
-            <div className="p-5 rounded-xl border border-gray-200 dark:border-[#333] bg-gray-50/50 dark:bg-[#252525]">
-              <h4 className="font-bold text-gray-900 dark:text-white text-base mb-1.5">Quy định nhận điểm XP</h4>
-              <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+            <div className="p-4 rounded-md border border-gray-200 dark:border-[#333] bg-gray-50/50 dark:bg-[#252525]">
+              <h4 className="font-bold text-gray-900 dark:text-white text-sm mb-1">Quy định nhận điểm XP</h4>
+              <p className="text-gray-700 dark:text-gray-300 leading-relaxed text-xs">
                 Mỗi ngày được tính điểm 1 lần duy nhất để bảo đảm tính công bằng. Bạn nhận 30 XP cơ bản khi nộp bài và 5 XP cho mỗi câu trả lời đúng (tối đa 80 XP).
               </p>
             </div>
-            <div className="p-5 rounded-xl border border-gray-200 dark:border-[#333] bg-gray-50/50 dark:bg-[#252525]">
-              <h4 className="font-bold text-gray-900 dark:text-white text-base mb-1.5">Mốc thưởng chuỗi ngày</h4>
-              <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
+            <div className="p-4 rounded-md border border-gray-200 dark:border-[#333] bg-gray-50/50 dark:bg-[#252525]">
+              <h4 className="font-bold text-gray-900 dark:text-white text-sm mb-1">Mốc thưởng chuỗi ngày</h4>
+              <p className="text-gray-700 dark:text-gray-300 leading-relaxed text-xs">
                 Đạt mốc 7 ngày: thưởng +50 XP. Mốc 14 ngày: thưởng +100 XP. Mốc 30 ngày: thưởng +200 XP được xác minh bảo mật phía máy chủ.
               </p>
             </div>
-            <div className="p-5 rounded-xl border border-gray-200 dark:border-[#333] bg-gray-50/50 dark:bg-[#252525]">
-              <h4 className="font-bold text-gray-900 dark:text-white text-base mb-1.5">Xem lại câu hỏi</h4>
-              <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
+            <div className="p-4 rounded-md border border-gray-200 dark:border-[#333] bg-gray-50/50 dark:bg-[#252525]">
+              <h4 className="font-bold text-gray-900 dark:text-white text-sm mb-1">Xem lại câu hỏi</h4>
+              <p className="text-gray-700 dark:text-gray-300 leading-relaxed text-xs">
                 Sau khi hoàn thành, bạn vẫn có thể xem lại đáp án và lời giải chi tiết bất cứ lúc nào mà không sợ ảnh hưởng đến tiến độ chuỗi.
               </p>
             </div>
@@ -338,26 +338,26 @@ export const ExamPractice: React.FC<ExamPracticeProps> = ({
 
       {/* TAB B: LUYỆN THEO CHỦ ĐỀ */}
       {activeTab === 'topic' && (
-        <div className="bg-white dark:bg-[#1E1E1E] rounded-xl border border-gray-200 dark:border-[#333] p-6 sm:p-8 shadow-xs space-y-6">
+        <div className="bg-white dark:bg-[#1E1E1E] rounded-lg border border-gray-200 dark:border-[#333] p-5 sm:p-6 shadow-xs space-y-5">
           <div>
-            <h3 className="text-xl font-bold text-gray-900 dark:text-white">
+            <h3 className="text-lg sm:text-xl font-bold text-gray-900 dark:text-white">
               Tùy chỉnh phòng luyện tập theo chủ đề
             </h3>
-            <p className="text-sm text-gray-700 dark:text-gray-300 mt-1">
+            <p className="text-xs sm:text-sm text-gray-700 dark:text-gray-300 mt-1">
               Tập trung khắc phục chủ đề yếu hoặc luyện tập chuyên sâu các dạng câu hỏi cụ thể
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {/* Topic selector */}
             <div>
-              <label className="block text-sm font-semibold mb-1.5 text-gray-700 dark:text-gray-300">
+              <label className="block text-xs sm:text-sm font-semibold mb-1 text-gray-700 dark:text-gray-300">
                 1. Chọn chủ đề kiến thức
               </label>
               <select
                 value={selectedTopic}
                 onChange={(e) => setSelectedTopic(e.target.value as SubjectTopicId)}
-                className="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 dark:border-[#444] bg-white dark:bg-[#121212] text-sm font-medium focus:outline-none focus:border-[#2878C8]"
+                className="w-full px-3 py-2 rounded-md border border-gray-300 dark:border-[#444] bg-white dark:bg-[#121212] text-xs sm:text-sm font-medium focus:outline-none focus:border-[#2878C8]"
               >
                 {Object.values(TOPIC_LESSONS).map((t) => (
                   <option key={t.id} value={t.id}>
@@ -369,13 +369,13 @@ export const ExamPractice: React.FC<ExamPracticeProps> = ({
 
             {/* Question count */}
             <div>
-              <label className="block text-sm font-semibold mb-1.5 text-gray-700 dark:text-gray-300">
+              <label className="block text-xs sm:text-sm font-semibold mb-1 text-gray-700 dark:text-gray-300">
                 2. Số lượng câu hỏi
               </label>
               <select
                 value={questionCount}
                 onChange={(e) => setQuestionCount(Number(e.target.value))}
-                className="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 dark:border-[#444] bg-white dark:bg-[#121212] text-sm font-medium focus:outline-none focus:border-[#2878C8]"
+                className="w-full px-3 py-2 rounded-md border border-gray-300 dark:border-[#444] bg-white dark:bg-[#121212] text-xs sm:text-sm font-medium focus:outline-none focus:border-[#2878C8]"
               >
                 <option value={5}>5 câu (Khởi động nhanh - 7 phút)</option>
                 <option value={10}>10 câu (Tiêu chuẩn - 15 phút)</option>
@@ -386,13 +386,13 @@ export const ExamPractice: React.FC<ExamPracticeProps> = ({
 
             {/* Difficulty Level */}
             <div>
-              <label className="block text-sm font-semibold mb-1.5 text-gray-700 dark:text-gray-300">
+              <label className="block text-xs sm:text-sm font-semibold mb-1 text-gray-700 dark:text-gray-300">
                 3. Cấp độ tư duy
               </label>
               <select
                 value={difficultyLevel}
                 onChange={(e) => setDifficultyLevel(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 dark:border-[#444] bg-white dark:bg-[#121212] text-sm font-medium focus:outline-none focus:border-[#2878C8]"
+                className="w-full px-3 py-2 rounded-md border border-gray-300 dark:border-[#444] bg-white dark:bg-[#121212] text-xs sm:text-sm font-medium focus:outline-none focus:border-[#2878C8]"
               >
                 <option value="all">Tất cả mức độ (Biết, Hiểu, Vận dụng)</option>
                 <option value="biet">Mức độ Biết (Nhận biết khái niệm)</option>
@@ -402,12 +402,12 @@ export const ExamPractice: React.FC<ExamPracticeProps> = ({
             </div>
           </div>
 
-          <div className="pt-3 flex justify-end">
+          <div className="pt-2 flex justify-end">
             <button
               onClick={() => onStartTopicQuiz(selectedTopic, questionCount, difficultyLevel)}
-              className="px-7 py-3 rounded-lg bg-[#2878C8] text-white text-sm font-bold hover:bg-[#2068B0] transition-colors flex items-center gap-2 shadow-sm"
+              className="px-6 py-2.5 rounded-md bg-[#2878C8] text-white text-xs sm:text-sm font-bold hover:bg-[#2068B0] transition-colors flex items-center gap-2 shadow-xs"
             >
-              <Play className="w-4.5 h-4.5 fill-white" /> Bắt đầu làm bài luyện tập
+              <Play className="w-4 h-4 fill-white" /> Bắt đầu làm bài luyện tập
             </button>
           </div>
         </div>
@@ -437,7 +437,7 @@ export const ExamPractice: React.FC<ExamPracticeProps> = ({
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
             {filteredExams.map((exam) => {
               const attempt = examAttempts.find((a) => a.examId === exam.id);
               const totalQuestions = (exam.part1Questions?.length || 0) + (exam.part2Questions?.length || 0) || 28;
@@ -447,12 +447,12 @@ export const ExamPractice: React.FC<ExamPracticeProps> = ({
               return (
                 <div
                   key={exam.id}
-                  className="bg-white dark:bg-[#1E1E1E] rounded-xl border border-gray-200 dark:border-[#333] p-6 shadow-xs flex flex-col justify-between hover:border-gray-300 dark:hover:border-[#444] transition-all"
+                  className="bg-white dark:bg-[#1E1E1E] rounded-lg border border-gray-200 dark:border-[#333] p-5 shadow-xs flex flex-col justify-between hover:border-gray-300 dark:hover:border-[#444] transition-all"
                 >
                   <div>
                     {/* Header tags: Độ khó & XP */}
-                    <div className="flex items-center justify-between gap-2 text-xs sm:text-sm">
-                      <span className="text-xs px-2.5 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950/60 text-[#2878C8] dark:text-blue-300 font-semibold border border-blue-200/50 dark:border-blue-900/40">
+                    <div className="flex items-center justify-between gap-2 text-xs">
+                      <span className="text-xs px-2 py-0.5 rounded-[4px] bg-blue-50 dark:bg-blue-950/60 text-[#2878C8] dark:text-blue-300 font-semibold border border-blue-200/50 dark:border-blue-900/40">
                         {exam.difficulty}
                       </span>
                       <span className="text-xs font-bold text-amber-500 tabular-nums">
@@ -461,38 +461,38 @@ export const ExamPractice: React.FC<ExamPracticeProps> = ({
                     </div>
 
                     {/* Tiêu đề đề thi */}
-                    <h3 className="font-bold text-lg sm:text-xl text-gray-900 dark:text-white mt-2.5 leading-snug">
+                    <h3 className="font-bold text-base sm:text-lg text-gray-900 dark:text-white mt-2 leading-snug">
                       {exam.title}
                     </h3>
 
                     {/* Khung thông số theo yêu cầu: Năm, Số câu, Thời gian thi, Số lượt thi, Giáo viên up đề */}
-                    <div className="mt-4 pt-3.5 border-t border-gray-100 dark:border-[#2C2C2C] space-y-3">
+                    <div className="mt-3.5 pt-3 border-t border-gray-100 dark:border-[#2C2C2C] space-y-2.5">
                       {/* Năm */}
-                      <div className="text-sm font-medium text-gray-500 dark:text-gray-400">
+                      <div className="text-xs font-medium text-gray-500 dark:text-gray-400">
                         Năm {exam.year}
                       </div>
 
                       {/* 2 cột thông số: Số câu, Thời gian, Số lượt */}
-                      <div className="grid grid-cols-2 gap-y-3 gap-x-4 text-sm">
+                      <div className="grid grid-cols-2 gap-y-2.5 gap-x-3 text-xs sm:text-sm">
                         {/* Số câu */}
-                        <div className="flex items-center gap-2 text-gray-800 dark:text-gray-200">
-                          <FileQuestion className="w-4.5 h-4.5 text-[#0284c7] dark:text-[#38bdf8] shrink-0" />
+                        <div className="flex items-center gap-1.5 text-gray-800 dark:text-gray-200">
+                          <FileQuestion className="w-4 h-4 text-[#0284c7] dark:text-[#38bdf8] shrink-0" />
                           <span>
                             <strong className="font-bold text-gray-900 dark:text-white">{totalQuestions}</strong> câu
                           </span>
                         </div>
 
                         {/* Thời gian thi */}
-                        <div className="flex items-center gap-2 text-gray-800 dark:text-gray-200">
-                          <Clock className="w-4.5 h-4.5 text-[#0284c7] dark:text-[#38bdf8] shrink-0" />
+                        <div className="flex items-center gap-1.5 text-gray-800 dark:text-gray-200">
+                          <Clock className="w-4 h-4 text-[#0284c7] dark:text-[#38bdf8] shrink-0" />
                           <span>
                             <strong className="font-bold text-gray-900 dark:text-white">{exam.durationMinutes}</strong> phút
                           </span>
                         </div>
 
                         {/* Số lượng người thi */}
-                        <div className="flex items-center gap-2 text-gray-800 dark:text-gray-200">
-                          <Users className="w-4.5 h-4.5 text-[#0284c7] dark:text-[#38bdf8] shrink-0" />
+                        <div className="flex items-center gap-1.5 text-gray-800 dark:text-gray-200">
+                          <Users className="w-4 h-4 text-[#0284c7] dark:text-[#38bdf8] shrink-0" />
                           <span>
                             <strong className="font-bold text-gray-900 dark:text-white">{takersCount}</strong> lượt
                           </span>
@@ -500,8 +500,8 @@ export const ExamPractice: React.FC<ExamPracticeProps> = ({
                       </div>
 
                       {/* Đường phân cách và Giáo viên up đề */}
-                      <div className="pt-3 border-t border-gray-100 dark:border-[#2C2C2C] flex items-center gap-2.5 text-xs sm:text-sm text-gray-600 dark:text-gray-400">
-                        <div className="w-6 h-6 rounded-full bg-gray-200 dark:bg-[#333] text-gray-700 dark:text-gray-200 flex items-center justify-center font-bold text-xs shrink-0">
+                      <div className="pt-2.5 border-t border-gray-100 dark:border-[#2C2C2C] flex items-center gap-2 text-xs text-gray-600 dark:text-gray-400">
+                        <div className="w-5 h-5 rounded-full bg-gray-200 dark:bg-[#333] text-gray-700 dark:text-gray-200 flex items-center justify-center font-bold text-[10px] shrink-0">
                           G
                         </div>
                         <span className="truncate font-medium">{teacherName}</span>
@@ -509,18 +509,18 @@ export const ExamPractice: React.FC<ExamPracticeProps> = ({
                     </div>
                   </div>
 
-                  <div className="mt-5 pt-4 border-t border-gray-100 dark:border-[#2C2C2C] flex flex-wrap items-center justify-between gap-3">
+                  <div className="mt-4 pt-3.5 border-t border-gray-100 dark:border-[#2C2C2C] flex flex-wrap items-center justify-between gap-2.5">
                     <div>
                       {attempt ? (
-                        <span className="text-sm text-[#22A06B] font-semibold flex items-center gap-1.5 tabular-nums">
-                          <CheckCircle2 className="w-4 h-4" /> Điểm cao nhất: {attempt.totalScore.toFixed(2)}đ
+                        <span className="text-xs sm:text-sm text-[#22A06B] font-semibold flex items-center gap-1.5 tabular-nums">
+                          <CheckCircle2 className="w-3.5 h-3.5" /> Điểm cao nhất: {attempt.totalScore.toFixed(2)}đ
                         </span>
                       ) : (
-                        <span className="text-xs sm:text-sm text-gray-400 italic">Chưa làm bài</span>
+                        <span className="text-xs text-gray-400 italic">Chưa làm bài</span>
                       )}
                     </div>
 
-                    <div className="flex items-center gap-2.5 flex-wrap">
+                    <div className="flex items-center gap-2 flex-wrap">
                       <button
                         onClick={() =>
                           setCommentModalExam({
@@ -528,18 +528,18 @@ export const ExamPractice: React.FC<ExamPracticeProps> = ({
                             title: exam.title,
                           })
                         }
-                        className="px-3.5 py-2 rounded-lg border border-gray-300 dark:border-[#444] hover:bg-gray-50 dark:hover:bg-[#252525] text-gray-700 dark:text-gray-200 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-colors"
+                        className="px-3 py-1.5 rounded-md border border-gray-300 dark:border-[#444] hover:bg-gray-50 dark:hover:bg-[#252525] text-gray-700 dark:text-gray-200 text-xs font-semibold flex items-center gap-1.5 transition-colors"
                         title="Xem và gửi ý kiến thảo luận đề thi"
                       >
-                        <MessageSquare className="w-4 h-4 text-blue-500" />
+                        <MessageSquare className="w-3.5 h-3.5 text-blue-500" />
                         <span>Thảo luận ({storageService.getComments(exam.id).length})</span>
                       </button>
 
                       <button
                         onClick={() => onStartExam(exam.id, Boolean(attempt))}
-                        className="px-5 py-2 rounded-lg bg-[#2878C8] text-white text-xs sm:text-sm font-bold hover:bg-[#2068B0] transition-colors flex items-center gap-2 shadow-sm"
+                        className="px-4 py-1.5 rounded-md bg-[#2878C8] text-white text-xs font-bold hover:bg-[#2068B0] transition-colors flex items-center gap-1.5 shadow-xs"
                       >
-                        <Play className="w-4 h-4 fill-white" /> {attempt ? 'Luyện lại' : 'Bắt đầu làm bài'}
+                        <Play className="w-3.5 h-3.5 fill-white" /> {attempt ? 'Luyện lại' : 'Bắt đầu làm bài'}
                       </button>
                     </div>
                   </div>
@@ -552,11 +552,11 @@ export const ExamPractice: React.FC<ExamPracticeProps> = ({
 
       {/* TAB D: CÁC BÀI NỘP (LỊCH SỬ THI) */}
       {activeTab === 'submissions' && (
-        <div className="bg-white dark:bg-[#1E1E1E] rounded-xl border border-gray-200 dark:border-[#333] p-6 shadow-xs space-y-6">
+        <div className="bg-white dark:bg-[#1E1E1E] rounded-lg border border-gray-200 dark:border-[#333] p-5 shadow-xs space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-gray-100 dark:border-[#2C2C2C]">
             <div>
               <div className="flex items-center gap-2">
-                <span className="p-2 rounded-lg bg-blue-100 dark:bg-blue-950 text-[#2878C8]">
+                <span className="p-2 rounded-md bg-blue-100 dark:bg-blue-950 text-[#2878C8]">
                   <History className="w-5 h-5" />
                 </span>
                 <h3 className="text-lg sm:text-xl font-bold text-gray-900 dark:text-white">
@@ -587,22 +587,20 @@ export const ExamPractice: React.FC<ExamPracticeProps> = ({
 
           {/* AI REMEDIAL GENERATOR FEATURE BANNER & WORKSPACE */}
           {examAttempts.length > 0 && (
-            <div className="rounded-2xl p-5 sm:p-6 bg-gradient-to-br from-indigo-950 via-slate-900 to-blue-950 text-white border border-indigo-500/30 shadow-lg relative overflow-hidden space-y-5">
-              <div className="absolute top-0 right-0 -mt-6 -mr-6 w-48 h-48 bg-blue-500/10 rounded-full blur-2xl pointer-events-none" />
-
+            <div className="rounded-lg p-5 bg-slate-900 text-white border border-indigo-900/60 shadow-xs relative overflow-hidden space-y-4">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/10 pb-4 relative z-10">
                 <div className="space-y-1.5">
                   <div className="flex items-center gap-2">
-                    <span className="px-2.5 py-0.5 rounded-full text-[10.5px] font-extrabold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-400/30 flex items-center gap-1">
+                    <span className="px-2 py-0.5 rounded-[4px] text-[10.5px] font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-400/30 flex items-center gap-1">
                       <Sparkles className="w-3 h-3 text-amber-300" />
                       Gemini AI Studio • Khắc phục lỗ hổng
                     </span>
-                    <span className="px-2 py-0.5 rounded-full text-[10.5px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30 tabular-nums">
+                    <span className="px-2 py-0.5 rounded-[4px] text-[10.5px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30 tabular-nums">
                       {allWrongQuestions.length} câu làm sai
                     </span>
                   </div>
 
-                  <h4 className="text-lg sm:text-xl font-black text-white flex items-center gap-2">
+                  <h4 className="text-base sm:text-lg font-bold text-white flex items-center gap-2">
                     <Brain className="w-5 h-5 text-indigo-400" />
                     AI Sinh Đề Mới Từ Các Câu Làm Sai
                   </h4>
@@ -615,7 +613,7 @@ export const ExamPractice: React.FC<ExamPracticeProps> = ({
 
                 <div className="shrink-0 flex md:flex-col items-center md:items-end justify-between gap-2">
                   <span className="text-[11px] text-gray-400">Định hướng hiện tại</span>
-                  <span className="px-3 py-1 rounded-lg bg-white/10 border border-white/20 text-white font-bold text-xs">
+                  <span className="px-2.5 py-1 rounded-md bg-white/10 border border-white/20 text-white font-bold text-xs">
                     {currentUser.track === 'CS' ? 'Khoa học Máy tính (CS)' : 'Tin học Ứng dụng (ICT)'}
                   </span>
                 </div>
@@ -633,7 +631,7 @@ export const ExamPractice: React.FC<ExamPracticeProps> = ({
                     <button
                       type="button"
                       onClick={() => setRemedialMode('variation')}
-                      className={`p-2.5 rounded-xl text-left border transition-all ${
+                      className={`p-2.5 rounded-md text-left border transition-all ${
                         remedialMode === 'variation'
                           ? 'bg-indigo-600/50 border-indigo-400 text-white shadow-xs'
                           : 'bg-white/5 border-white/10 text-gray-400 hover:text-white hover:bg-white/10'
@@ -653,7 +651,7 @@ export const ExamPractice: React.FC<ExamPracticeProps> = ({
                     <button
                       type="button"
                       onClick={() => setRemedialMode('retest')}
-                      className={`p-2.5 rounded-xl text-left border transition-all ${
+                      className={`p-2.5 rounded-md text-left border transition-all ${
                         remedialMode === 'retest'
                           ? 'bg-indigo-600/50 border-indigo-400 text-white shadow-xs'
                           : 'bg-white/5 border-white/10 text-gray-400 hover:text-white hover:bg-white/10'
@@ -681,7 +679,7 @@ export const ExamPractice: React.FC<ExamPracticeProps> = ({
                   <select
                     value={remedialSource}
                     onChange={(e) => setRemedialSource(e.target.value)}
-                    className="w-full px-3 py-2.5 rounded-xl bg-slate-900/90 border border-white/20 text-xs text-white focus:outline-none focus:border-indigo-400"
+                    className="w-full px-3 py-2 rounded-md bg-slate-900/90 border border-white/20 text-xs text-white focus:outline-none focus:border-indigo-400"
                   >
                     <option value="all">
                       Tất cả bài thi đã nộp ({allWrongQuestions.length} câu làm sai)
@@ -708,12 +706,12 @@ export const ExamPractice: React.FC<ExamPracticeProps> = ({
                       3. Cấu trúc chuẩn Đề thi THPTQG (Bộ GD&ĐT):
                     </label>
                     
-                    <div className="p-2.5 rounded-xl bg-white/10 border border-white/15 space-y-1.5 text-xs">
+                    <div className="p-2.5 rounded-md bg-white/10 border border-white/15 space-y-1.5 text-xs">
                       <div className="flex items-center justify-between text-white font-bold">
                         <span className="flex items-center gap-1 text-emerald-400">
                           <Clock className="w-3.5 h-3.5" /> 50 phút
                         </span>
-                        <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[11px] font-semibold">
+                        <span className="px-1.5 py-0.5 rounded-[4px] bg-emerald-500/20 text-emerald-300 text-[11px] font-semibold">
                           Thang điểm 10.0
                         </span>
                       </div>
@@ -734,7 +732,7 @@ export const ExamPractice: React.FC<ExamPracticeProps> = ({
                     type="button"
                     onClick={() => handleGenerateRemedialExam()}
                     disabled={isGeneratingRemedial || activeWrongQuestions.length === 0}
-                    className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 active:scale-95 text-white font-black text-xs sm:text-sm shadow-lg flex items-center justify-center gap-2 transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                    className="w-full py-2.5 px-4 rounded-md bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-bold text-xs sm:text-sm shadow-xs flex items-center justify-center gap-2 transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                   >
                     {isGeneratingRemedial ? (
                       <>
@@ -753,7 +751,7 @@ export const ExamPractice: React.FC<ExamPracticeProps> = ({
 
               {/* Status & Feedback message */}
               {generationFeedback && (
-                <div className="p-3 rounded-xl bg-white/10 border border-white/20 text-xs text-amber-200 flex items-center gap-2">
+                <div className="p-3 rounded-md bg-white/10 border border-white/20 text-xs text-amber-200 flex items-center gap-2">
                   <RefreshCw className="w-3.5 h-3.5 animate-spin text-amber-400 shrink-0" />
                   <span>{generationFeedback}</span>
                 </div>
@@ -775,7 +773,7 @@ export const ExamPractice: React.FC<ExamPracticeProps> = ({
               <div className="pt-2">
                 <button
                   onClick={() => setActiveTab('exams')}
-                  className="px-5 py-2.5 rounded-lg bg-[#2878C8] text-white text-xs sm:text-sm font-bold hover:bg-[#2068B0] transition-colors"
+                  className="px-4 py-2 rounded-md bg-[#2878C8] text-white text-xs sm:text-sm font-bold hover:bg-[#2068B0] transition-colors"
                 >
                   Xem Ngân hàng đề thi ➔
                 </button>
@@ -805,14 +803,14 @@ export const ExamPractice: React.FC<ExamPracticeProps> = ({
                 return (
                   <div
                     key={attempt.id}
-                    className="p-5 rounded-xl border border-gray-200 dark:border-[#333] bg-gray-50/40 dark:bg-[#1A1A1A] hover:border-gray-300 dark:hover:border-[#444] transition-all flex flex-col md:flex-row md:items-center justify-between gap-4"
+                    className="p-4 sm:p-5 rounded-lg border border-gray-200 dark:border-[#333] bg-gray-50/40 dark:bg-[#1A1A1A] hover:border-gray-300 dark:hover:border-[#444] transition-all flex flex-col md:flex-row md:items-center justify-between gap-4"
                   >
                     <div className="space-y-2">
                       <div className="flex items-center gap-2.5 flex-wrap">
                         <span className="font-bold text-sm sm:text-base text-gray-900 dark:text-white">
                           {attempt.examTitle}
                         </span>
-                        <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-blue-100 dark:bg-blue-950 text-[#2878C8]">
+                        <span className="px-2 py-0.5 rounded-[4px] text-[11px] font-bold bg-blue-100 dark:bg-blue-950 text-[#2878C8]">
                           Định hướng {attempt.track || 'CS'}
                         </span>
                         <span className="text-xs text-gray-500 flex items-center gap-1">
@@ -820,7 +818,7 @@ export const ExamPractice: React.FC<ExamPracticeProps> = ({
                           {formattedDate}
                         </span>
                         {wrongInThisAttempt > 0 && (
-                          <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-100 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-900/40 tabular-nums">
+                          <span className="px-2 py-0.5 rounded-[4px] text-[10px] font-bold bg-rose-100 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-900/40 tabular-nums">
                             {wrongInThisAttempt} câu làm sai
                           </span>
                         )}
@@ -870,7 +868,7 @@ export const ExamPractice: React.FC<ExamPracticeProps> = ({
                           type="button"
                           onClick={() => handleGenerateRemedialExam(attempt.examId)}
                           disabled={isGeneratingRemedial}
-                          className="px-3.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-xs font-bold transition-all flex items-center gap-1.5 shadow-xs disabled:opacity-50"
+                          className="px-3 py-1.5 rounded-md bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-xs font-bold transition-all flex items-center gap-1.5 shadow-xs disabled:opacity-50"
                           title="Dùng AI biến tấu các câu bạn đã làm sai ở đề này thành đề luyện tập mới"
                         >
                           <Sparkles className="w-3.5 h-3.5 text-amber-300" />
@@ -880,7 +878,7 @@ export const ExamPractice: React.FC<ExamPracticeProps> = ({
 
                       <button
                         onClick={() => onStartExam(attempt.examId, true)}
-                        className="px-3.5 py-2 rounded-lg bg-gray-200 dark:bg-[#333] hover:bg-gray-300 dark:hover:bg-[#444] text-gray-800 dark:text-gray-200 text-xs font-bold transition-colors flex items-center gap-1.5 shadow-xs"
+                        className="px-3 py-1.5 rounded-md bg-gray-200 dark:bg-[#333] hover:bg-gray-300 dark:hover:bg-[#444] text-gray-800 dark:text-gray-200 text-xs font-bold transition-colors flex items-center gap-1.5 shadow-xs"
                         title="Làm lại nguyên vẹn đề thi này"
                       >
                         <RotateCcw className="w-3.5 h-3.5" />

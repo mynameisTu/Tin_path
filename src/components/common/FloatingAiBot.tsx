@@ -267,16 +267,16 @@ Dựa theo chương trình Tin học GDPT 2018 (SGK Kết nối tri thức & Cá
               setIsMinimized(false);
             }
           }}
-          className="fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-50 flex items-center gap-2.5 px-3.5 py-2 sm:px-4 sm:py-2.5 bg-white dark:bg-[#1E1E1E] text-gray-800 dark:text-gray-100 border-2 border-emerald-500/40 hover:border-emerald-500 rounded-full shadow-xl hover:shadow-2xl transition-all duration-300 group cursor-pointer active:scale-95 select-none"
+          className="fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-50 flex items-center gap-2.5 px-3 py-2 sm:px-3.5 sm:py-2 bg-white dark:bg-[#1E1E1E] text-gray-800 dark:text-gray-100 border border-emerald-500/40 hover:border-emerald-500 rounded-md shadow-md hover:shadow-lg transition-all duration-200 group cursor-pointer active:scale-95 select-none"
           title="Mở Bot Tin Học TQT - Trợ lý Gia sư AI"
         >
           {/* Bot icon circle badge with soft mint background */}
-          <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-emerald-100 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 shadow-xs group-hover:scale-110 transition-transform">
+          <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-emerald-100 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 shadow-xs group-hover:scale-105 transition-transform">
             <Bot className="w-4 h-4 sm:w-5 sm:h-5" />
           </div>
 
           {/* Bot Title matching user specification */}
-          <span className="font-extrabold text-xs sm:text-sm tracking-wider uppercase font-sans text-gray-900 dark:text-white">
+          <span className="font-bold text-xs sm:text-sm tracking-wide uppercase font-sans text-gray-900 dark:text-white">
             BOT TIN HỌC TQT
           </span>
 
@@ -291,7 +291,7 @@ Dựa theo chương trình Tin học GDPT 2018 (SGK Kết nối tri thức & Cá
       {/* 2. EXPANDED / MINIMIZED FLOATING CHAT WINDOW */}
       {isOpen && (
         <div
-          className={`fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-50 bg-white dark:bg-[#1A1A1A] border border-gray-200 dark:border-[#333] rounded-2xl shadow-2xl overflow-hidden transition-all duration-300 flex flex-col ${
+          className={`fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-50 bg-white dark:bg-[#1A1A1A] border border-gray-200 dark:border-[#333] rounded-lg shadow-lg overflow-hidden transition-all duration-300 flex flex-col ${
             isMinimized
               ? 'w-[calc(100vw-24px)] sm:w-72 h-14'
               : 'w-[calc(100vw-24px)] sm:w-[440px] md:w-[480px] h-[540px] sm:h-[600px] max-h-[85vh]'
@@ -305,7 +305,7 @@ Dựa theo chương trình Tin học GDPT 2018 (SGK Kết nối tri thức & Cá
               </div>
               <div className="truncate">
                 <div className="flex items-center gap-1.5">
-                  <h3 className="font-extrabold text-sm text-gray-900 dark:text-white tracking-wide uppercase">
+                  <h3 className="font-bold text-sm text-gray-900 dark:text-white tracking-wide uppercase">
                     Bot Tin Học TQT
                   </h3>
                   <span className="inline-block w-2 h-2 rounded-full bg-emerald-500"></span>
@@ -323,7 +323,7 @@ Dựa theo chương trình Tin học GDPT 2018 (SGK Kết nối tri thức & Cá
               <button
                 type="button"
                 onClick={handleClearChat}
-                className="p-1.5 rounded-lg text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-[#2A2A2A] transition-colors"
+                className="p-1.5 rounded-md text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-[#2A2A2A] transition-colors"
                 title="Làm mới đoạn hội thoại"
               >
                 <RefreshCw className="w-4 h-4" />
@@ -331,7 +331,7 @@ Dựa theo chương trình Tin học GDPT 2018 (SGK Kết nối tri thức & Cá
               <button
                 type="button"
                 onClick={() => setIsMinimized((prev) => !prev)}
-                className="p-1.5 rounded-lg text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-[#2A2A2A] transition-colors"
+                className="p-1.5 rounded-md text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-[#2A2A2A] transition-colors"
                 title={isMinimized ? 'Mở rộng' : 'Thu nhỏ'}
               >
                 <Minimize2 className="w-4 h-4" />
@@ -339,7 +339,7 @@ Dựa theo chương trình Tin học GDPT 2018 (SGK Kết nối tri thức & Cá
               <button
                 type="button"
                 onClick={() => setIsOpen(false)}
-                className="p-1.5 rounded-lg text-gray-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors"
+                className="p-1.5 rounded-md text-gray-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors"
                 title="Đóng cửa sổ"
               >
                 <X className="w-4 h-4" />
@@ -404,7 +404,7 @@ Dựa theo chương trình Tin học GDPT 2018 (SGK Kết nối tri thức & Cá
                   className={`flex ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}
                 >
                   <div
-                    className={`max-w-[88%] rounded-2xl p-3 sm:p-3.5 leading-relaxed shadow-xs ${
+                    className={`max-w-[88%] rounded-md p-3 sm:p-3.5 leading-relaxed shadow-xs ${
                       msg.sender === 'user'
                         ? 'bg-[#2878C8] text-white rounded-tr-none'
                         : 'bg-white dark:bg-[#222] text-gray-900 dark:text-gray-100 border border-gray-200/80 dark:border-[#333] rounded-tl-none'
@@ -432,7 +432,7 @@ Dựa theo chương trình Tin học GDPT 2018 (SGK Kết nối tri thức & Cá
                       <div className="mt-2.5 pt-2 border-t border-indigo-100 dark:border-indigo-900/40 text-[11px] text-indigo-600 dark:text-indigo-400 font-medium">
                         📖 Trích dẫn SGK:{' '}
                         {msg.ragSources.map((s, idx) => (
-                          <span key={idx} className="inline-block bg-indigo-50 dark:bg-indigo-950/60 px-1.5 py-0.5 rounded text-[10px] mr-1 mt-1 border border-indigo-200/50 dark:border-indigo-800/40">
+                          <span key={idx} className="inline-block bg-indigo-50 dark:bg-indigo-950/60 px-1.5 py-0.5 rounded-[4px] text-[10px] mr-1 mt-1 border border-indigo-200/50 dark:border-indigo-800/40">
                             {s.bookSource}: {s.title}
                           </span>
                         ))}
@@ -459,7 +459,7 @@ Dựa theo chương trình Tin học GDPT 2018 (SGK Kết nối tri thức & Cá
 
               {isTyping && (
                 <div className="flex justify-start">
-                  <div className="p-3 rounded-2xl bg-white dark:bg-[#222] border border-gray-200 dark:border-[#333] text-xs text-gray-500 flex items-center gap-2 shadow-xs">
+                  <div className="p-3 rounded-md bg-white dark:bg-[#222] border border-gray-200 dark:border-[#333] text-xs text-gray-500 flex items-center gap-2 shadow-xs">
                     <RefreshCw className="w-3.5 h-3.5 animate-spin text-emerald-600" />
                     <span>Bot Tin Học TQT đang soạn câu trả lời...</span>
                   </div>
@@ -481,7 +481,7 @@ Dựa theo chương trình Tin học GDPT 2018 (SGK Kết nối tri thức & Cá
                   key={idx}
                   type="button"
                   onClick={() => handleSendMessage(item.prompt)}
-                  className="px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-800/40 text-[11px] font-semibold whitespace-nowrap transition-colors"
+                  className="px-2 py-0.5 rounded-[4px] bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-800/40 text-[11px] font-medium whitespace-nowrap transition-colors"
                 >
                   {item.label}
                 </button>
@@ -507,7 +507,7 @@ Dựa theo chương trình Tin học GDPT 2018 (SGK Kết nối tri thức & Cá
                     onChange={(e) => setInputQuestion(e.target.value)}
                     placeholder="Nhập câu hỏi cần Bot Tin Học TQT giải đáp..."
                     disabled={isTyping}
-                    className="w-full pl-3.5 pr-8 py-2.5 rounded-xl border border-gray-300 dark:border-[#444] bg-gray-50 dark:bg-[#121212] text-xs sm:text-sm text-gray-900 dark:text-white placeholder:text-gray-400 focus:outline-none focus:border-emerald-500 focus:bg-white dark:focus:bg-[#161616] transition-all"
+                    className="w-full pl-3 pr-8 py-2 rounded-md border border-gray-300 dark:border-[#444] bg-gray-50 dark:bg-[#121212] text-xs sm:text-sm text-gray-900 dark:text-white placeholder:text-gray-400 focus:outline-none focus:border-emerald-500 focus:bg-white dark:focus:bg-[#161616] transition-all"
                   />
                   {inputQuestion && (
                     <button
@@ -523,7 +523,7 @@ Dựa theo chương trình Tin học GDPT 2018 (SGK Kết nối tri thức & Cá
                 <button
                   type="submit"
                   disabled={isTyping || !inputQuestion.trim()}
-                  className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-bold text-xs disabled:opacity-40 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-1.5 shadow-sm"
+                  className="px-3.5 py-2 rounded-md bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-medium text-xs disabled:opacity-40 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-1.5 shadow-xs"
                   title="Gửi câu hỏi"
                 >
                   <Send className="w-4 h-4" />

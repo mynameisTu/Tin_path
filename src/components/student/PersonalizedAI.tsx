@@ -1067,13 +1067,13 @@ Dựa theo chương trình Tin học GDPT 2018 (SGK Kết nối tri thức & Cá
     return (
       <div className="w-full space-y-6 pb-12">
         {/* Header with back button */}
-        <div className="bg-white dark:bg-[#1A1A1A] rounded-2xl border border-gray-200 dark:border-[#2C2C2C] p-6 shadow-sm">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-gray-100 dark:border-[#262626]">
+        <div className="bg-white dark:bg-[#1A1A1A] rounded-lg border border-gray-200 dark:border-[#2C2C2C] p-5 shadow-xs">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-gray-100 dark:border-[#262626]">
             <div>
               <button
                 type="button"
                 onClick={() => setIsTakingExam(false)}
-                className="mb-3 inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-gray-600 dark:text-gray-400 hover:text-[#2878C8] transition-colors"
+                className="mb-2.5 inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-gray-600 dark:text-gray-400 hover:text-[#2878C8] transition-colors"
               >
                 <ArrowLeft className="w-4 h-4" />
                 <span>Quay lại Gia sư AI</span>
@@ -1090,7 +1090,7 @@ Dựa theo chương trình Tin học GDPT 2018 (SGK Kết nối tri thức & Cá
               <button
                 type="button"
                 onClick={handleQuickFillSampleAnswers}
-                className="px-4 py-2.5 rounded-xl border border-blue-200 dark:border-blue-900/60 bg-blue-50 dark:bg-blue-950/40 hover:bg-blue-100 text-[#2878C8] dark:text-blue-300 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-colors"
+                className="px-3.5 py-2 rounded-md border border-blue-200 dark:border-blue-900/60 bg-blue-50 dark:bg-blue-950/40 hover:bg-blue-100 text-[#2878C8] dark:text-blue-300 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-colors"
               >
                 <RotateCcw className="w-4 h-4" />
                 <span>Điền nhanh câu trả lời mẫu (Test)</span>
@@ -1099,15 +1099,15 @@ Dựa theo chương trình Tin học GDPT 2018 (SGK Kết nối tri thức & Cá
           </div>
 
           {/* Exam Selector */}
-          <div className="pt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="pt-5 grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-2">
+              <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-1.5">
                 Chọn đề thi đánh giá năng lực:
               </label>
               <select
                 value={selectedExamId}
                 onChange={(e) => setSelectedExamId(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-xl border border-gray-300 dark:border-[#333] bg-white dark:bg-[#121212] text-sm text-gray-900 dark:text-white font-medium focus:outline-none focus:border-[#2878C8]"
+                className="w-full px-3.5 py-2 rounded-md border border-gray-300 dark:border-[#333] bg-white dark:bg-[#121212] text-xs sm:text-sm text-gray-900 dark:text-white font-medium focus:outline-none focus:border-[#2878C8]"
               >
                 {OFFICIAL_EXAMS.map((ex) => (
                   <option key={ex.id} value={ex.id}>
@@ -1118,14 +1118,14 @@ Dựa theo chương trình Tin học GDPT 2018 (SGK Kết nối tri thức & Cá
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-2">
+              <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-1.5">
                 Hoặc sử dụng bài thi đã làm trong lịch sử:
               </label>
               {examAttempts.length > 0 ? (
                 <div className="flex items-center gap-2">
                   <select
                     id="existing_attempt_select"
-                    className="flex-1 px-4 py-2.5 rounded-xl border border-gray-300 dark:border-[#333] bg-white dark:bg-[#121212] text-sm text-gray-900 dark:text-white font-medium focus:outline-none focus:border-[#2878C8]"
+                    className="flex-1 px-3.5 py-2 rounded-md border border-gray-300 dark:border-[#333] bg-white dark:bg-[#121212] text-xs sm:text-sm text-gray-900 dark:text-white font-medium focus:outline-none focus:border-[#2878C8]"
                   >
                     {examAttempts.map((att) => (
                       <option key={att.id} value={att.id}>
@@ -1140,7 +1140,7 @@ Dựa theo chương trình Tin học GDPT 2018 (SGK Kết nối tri thức & Cá
                       const found = examAttempts.find((a) => a.id === selectEl?.value);
                       if (found) handleUseExistingExamAttempt(found);
                     }}
-                    className="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm shrink-0 transition-colors"
+                    className="px-3.5 py-2 rounded-md bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm shrink-0 transition-colors"
                   >
                     Dùng kết quả này
                   </button>
@@ -1153,51 +1153,51 @@ Dựa theo chương trình Tin học GDPT 2018 (SGK Kết nối tri thức & Cá
         </div>
 
         {/* Questions List */}
-        <div className="space-y-6">
+        <div className="space-y-5">
           {/* Part 1 */}
-          <div className="bg-white dark:bg-[#1A1A1A] rounded-2xl border border-gray-200 dark:border-[#2C2C2C] p-6 shadow-sm">
-            <div className="flex items-center justify-between pb-4 border-b border-gray-100 dark:border-[#262626]">
+          <div className="bg-white dark:bg-[#1A1A1A] rounded-lg border border-gray-200 dark:border-[#2C2C2C] p-5 shadow-xs">
+            <div className="flex items-center justify-between pb-3.5 border-b border-gray-100 dark:border-[#262626]">
               <div>
-                <h3 className="font-black text-gray-900 dark:text-white text-base sm:text-lg">
+                <h3 className="font-bold text-gray-900 dark:text-white text-base">
                   Phần I: Câu trắc nghiệm nhiều phương án lựa chọn (24 câu)
                 </h3>
                 <p className="text-xs text-gray-500 mt-0.5">Mỗi câu trả lời đúng được 0.25 điểm. Tối đa 6.0 điểm.</p>
               </div>
-              <span className="text-xs sm:text-sm font-bold text-[#2878C8] px-3.5 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-900">
+              <span className="text-xs font-semibold text-[#2878C8] px-2.5 py-1 rounded-[4px] bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-900">
                 Đã chọn: {Object.keys(part1Answers).length} / {currentExam.part1Questions.length} câu
               </span>
             </div>
 
-            <div className="mt-6 space-y-6">
+            <div className="mt-5 space-y-4">
               {currentExam.part1Questions.map((q, idx) => (
-                <div key={q.id} className="p-4 sm:p-5 rounded-xl bg-gray-50 dark:bg-[#202020] border border-gray-200 dark:border-[#333]">
-                  <div className="flex items-center gap-2 mb-3">
-                    <span className="px-2.5 py-1 rounded-lg bg-[#2878C8] text-white text-xs font-black">
+                <div key={q.id} className="p-4 rounded-md bg-gray-50 dark:bg-[#202020] border border-gray-200 dark:border-[#333]">
+                  <div className="flex items-center gap-2 mb-2.5">
+                    <span className="px-2 py-0.5 rounded-[4px] bg-[#2878C8] text-white text-xs font-bold">
                       Câu {idx + 1}
                     </span>
                     <span className="text-xs text-gray-500 font-bold">[{q.topicName}]</span>
-                    <span className="px-2 py-0.5 rounded text-xs font-bold bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300">
+                    <span className="px-1.5 py-0.5 rounded-[4px] text-xs font-medium bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300">
                       {q.level === 'biet' ? 'Nhận biết' : q.level === 'hieu' ? 'Thông hiểu' : 'Vận dụng'}
                     </span>
                   </div>
 
-                  <p className="text-sm sm:text-base font-semibold text-gray-900 dark:text-gray-100 leading-relaxed mb-4">
+                  <p className="text-sm font-semibold text-gray-900 dark:text-gray-100 leading-relaxed mb-3">
                     {q.content}
                   </p>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     {(['A', 'B', 'C', 'D'] as const).map((opt) => (
                       <button
                         key={opt}
                         type="button"
                         onClick={() => setPart1Answers((prev) => ({ ...prev, [q.id]: opt }))}
-                        className={`p-3.5 rounded-xl border text-left text-sm font-medium transition-all flex items-start gap-3 ${
+                        className={`p-3 rounded-md border text-left text-xs sm:text-sm font-medium transition-all flex items-start gap-2.5 ${
                           part1Answers[q.id] === opt
                             ? 'bg-blue-50 dark:bg-blue-950/70 border-[#2878C8] text-[#2878C8] font-bold shadow-xs'
                             : 'bg-white dark:bg-[#161616] border-gray-200 dark:border-[#333] text-gray-700 dark:text-gray-300 hover:border-gray-400'
                         }`}
                       >
-                        <span className={`w-6 h-6 rounded-lg flex items-center justify-center font-bold text-xs shrink-0 ${
+                        <span className={`w-5 h-5 rounded-[4px] flex items-center justify-center font-bold text-xs shrink-0 ${
                           part1Answers[q.id] === opt ? 'bg-[#2878C8] text-white' : 'bg-gray-100 dark:bg-[#2A2A2A]'
                         }`}>
                           {opt}
@@ -1212,46 +1212,46 @@ Dựa theo chương trình Tin học GDPT 2018 (SGK Kết nối tri thức & Cá
           </div>
 
           {/* Part 2 */}
-          <div className="bg-white dark:bg-[#1A1A1A] rounded-2xl border border-gray-200 dark:border-[#2C2C2C] p-6 shadow-sm">
-            <div className="pb-4 border-b border-gray-100 dark:border-[#262626]">
-              <h3 className="font-black text-gray-900 dark:text-white text-base sm:text-lg">
+          <div className="bg-white dark:bg-[#1A1A1A] rounded-lg border border-gray-200 dark:border-[#2C2C2C] p-5 shadow-xs">
+            <div className="pb-3.5 border-b border-gray-100 dark:border-[#262626]">
+              <h3 className="font-bold text-gray-900 dark:text-white text-base">
                 Phần II: Câu trắc nghiệm Đúng / Sai (4 câu)
               </h3>
-              <p className="text-xs text-gray-500 mt-1">
+              <p className="text-xs text-gray-500 mt-0.5">
                 Thang điểm lũy tiến: đúng 1 ý = 0.1đ | đúng 2 ý = 0.25đ | đúng 3 ý = 0.5đ | đúng 4 ý = 1.0đ. Tối đa 4.0 điểm.
               </p>
             </div>
 
-            <div className="mt-6 space-y-6">
+            <div className="mt-5 space-y-4">
               {part2Questions.map((q, qIdx) => (
-                <div key={q.id} className="p-5 rounded-xl bg-gray-50 dark:bg-[#202020] border border-gray-200 dark:border-[#333]">
+                <div key={q.id} className="p-4 rounded-md bg-gray-50 dark:bg-[#202020] border border-gray-200 dark:border-[#333]">
                   <div className="flex items-center gap-2 mb-2">
-                    <span className="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-xs font-black">
+                    <span className="px-2 py-0.5 rounded-[4px] bg-indigo-600 text-white text-xs font-bold">
                       Câu {qIdx + 1}
                     </span>
                     <span className="text-xs text-gray-500 font-bold">[{q.topicName}]</span>
                   </div>
 
-                  <p className="text-sm sm:text-base font-bold text-gray-900 dark:text-white mb-4 leading-relaxed">
+                  <p className="text-sm font-bold text-gray-900 dark:text-white mb-3 leading-relaxed">
                     {q.context}
                   </p>
 
-                  <div className="space-y-3">
+                  <div className="space-y-2.5">
                     {q.statements.map((stmt) => (
                       <div
                         key={stmt.id}
-                        className="p-3.5 rounded-xl bg-white dark:bg-[#181818] border border-gray-200 dark:border-[#333] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                        className="p-3 rounded-md bg-white dark:bg-[#181818] border border-gray-200 dark:border-[#333] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5"
                       >
-                        <div className="flex items-start gap-2.5">
-                          <span className="font-bold text-sm text-[#2878C8] uppercase shrink-0 pt-0.5">
+                        <div className="flex items-start gap-2">
+                          <span className="font-bold text-xs sm:text-sm text-[#2878C8] uppercase shrink-0 pt-0.5">
                             {stmt.id})
                           </span>
-                          <span className="text-sm text-gray-800 dark:text-gray-200 leading-snug">
+                          <span className="text-xs sm:text-sm text-gray-800 dark:text-gray-200 leading-snug">
                             {stmt.text}
                           </span>
                         </div>
 
-                        <div className="flex items-center gap-2 shrink-0 self-end sm:self-auto">
+                        <div className="flex items-center gap-1.5 shrink-0 self-end sm:self-auto">
                           <button
                             type="button"
                             onClick={() =>
@@ -1260,7 +1260,7 @@ Dựa theo chương trình Tin học GDPT 2018 (SGK Kết nối tri thức & Cá
                                 [q.id]: { ...(prev[q.id] || {}), [stmt.id]: true },
                               }))
                             }
-                            className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-all ${
+                            className={`px-3.5 py-1 rounded-md text-xs font-bold transition-all ${
                               part2Answers[q.id]?.[stmt.id] === true
                                 ? 'bg-emerald-600 text-white shadow-xs'
                                 : 'bg-gray-100 dark:bg-[#2A2A2A] text-gray-700 dark:text-gray-300 hover:bg-emerald-50'
@@ -1276,7 +1276,7 @@ Dựa theo chương trình Tin học GDPT 2018 (SGK Kết nối tri thức & Cá
                                 [q.id]: { ...(prev[q.id] || {}), [stmt.id]: false },
                               }))
                             }
-                            className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-all ${
+                            className={`px-3.5 py-1 rounded-md text-xs font-bold transition-all ${
                               part2Answers[q.id]?.[stmt.id] === false
                                 ? 'bg-rose-600 text-white shadow-xs'
                                 : 'bg-gray-100 dark:bg-[#2A2A2A] text-gray-700 dark:text-gray-300 hover:bg-rose-50'
@@ -1294,21 +1294,21 @@ Dựa theo chương trình Tin học GDPT 2018 (SGK Kết nối tri thức & Cá
           </div>
 
           {/* Action Bar */}
-          <div className="p-6 rounded-2xl bg-white dark:bg-[#1A1A1A] border border-gray-200 dark:border-[#2C2C2C] flex flex-col sm:flex-row items-center justify-between gap-4 shadow-lg">
+          <div className="p-4 sm:p-5 rounded-lg bg-white dark:bg-[#1A1A1A] border border-gray-200 dark:border-[#2C2C2C] flex flex-col sm:flex-row items-center justify-between gap-3.5 shadow-xs">
             <div>
-              <h4 className="font-black text-gray-900 dark:text-white text-base">
+              <h4 className="font-bold text-gray-900 dark:text-white text-sm sm:text-base">
                 Hoàn tất bài kiểm tra đánh giá năng lực?
               </h4>
-              <p className="text-xs sm:text-sm text-gray-500 mt-0.5">
+              <p className="text-xs text-gray-500 mt-0.5">
                 AI sẽ tính điểm và bóc tách ma trận theo 3 cấp độ tư duy & chuẩn Bảng 1 Bộ GD&ĐT.
               </p>
             </div>
 
-            <div className="flex items-center gap-3 w-full sm:w-auto">
+            <div className="flex items-center gap-2.5 w-full sm:w-auto">
               <button
                 type="button"
                 onClick={() => setIsTakingExam(false)}
-                className="px-5 py-3 rounded-xl border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 font-bold text-sm hover:bg-gray-100"
+                className="px-4 py-2 rounded-md border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 font-semibold text-xs sm:text-sm hover:bg-gray-100"
               >
                 Hủy bỏ
               </button>
@@ -1317,7 +1317,7 @@ Dựa theo chương trình Tin học GDPT 2018 (SGK Kết nối tri thức & Cá
                 type="button"
                 disabled={isAnalyzingDiagnostic}
                 onClick={handleSubmitDiagnostic}
-                className="flex-1 sm:flex-none px-7 py-3 rounded-xl bg-linear-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-black text-sm shadow-md flex items-center justify-center gap-2 transition-all disabled:opacity-50"
+                className="flex-1 sm:flex-none px-5 py-2 rounded-md bg-[#2878C8] hover:bg-[#2068B0] text-white font-bold text-xs sm:text-sm shadow-xs flex items-center justify-center gap-2 transition-all disabled:opacity-50"
               >
                 {isAnalyzingDiagnostic ? (
                   <>
@@ -1346,35 +1346,35 @@ Dựa theo chương trình Tin học GDPT 2018 (SGK Kết nối tri thức & Cá
       {/* ===================================================================== */}
       {/* TOP HEADER: BRANDING & QUICK SUMMARY */}
       {/* ===================================================================== */}
-      <div className="bg-white dark:bg-[#1A1A1A] rounded-2xl border border-gray-200 dark:border-[#2C2C2C] p-5 sm:p-6 shadow-xs">
+      <div className="bg-white dark:bg-[#1A1A1A] rounded-lg border border-gray-200 dark:border-[#2C2C2C] p-5 shadow-xs">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="flex items-start sm:items-center gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-linear-to-br from-[#2878C8] to-indigo-600 flex items-center justify-center text-white shadow-md shadow-blue-500/20 shrink-0">
-              <Sparkles className="w-6 h-6" />
+          <div className="flex items-start sm:items-center gap-3.5">
+            <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-lg bg-[#2878C8] flex items-center justify-center text-white shadow-xs shrink-0">
+              <Sparkles className="w-5 h-5" />
             </div>
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <h1 className="text-xl sm:text-2xl font-black text-gray-900 dark:text-white">
                   Gia Sư AI TinPath
                 </h1>
-                <span className="px-3 py-0.5 rounded-full text-xs font-bold bg-blue-100 dark:bg-blue-950/70 text-[#2878C8] border border-blue-200 dark:border-blue-900">
+                <span className="px-2 py-0.5 rounded-[4px] text-xs font-semibold bg-blue-100 dark:bg-blue-950/70 text-[#2878C8] border border-blue-200 dark:border-blue-900">
                   GDPT 2018 • RAG SGK
                 </span>
               </div>
-              <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-300 mt-1">
+              <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-300 mt-0.5">
                 Hỏi đáp lý thuyết SGK 10, 11, 12 • Lộ trình cá nhân hóa 7 ngày • Chẩn đoán bẫy đề thi THPT Quốc gia
               </p>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
-            <span className="px-3.5 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900/60 text-amber-700 dark:text-amber-400 font-semibold text-xs sm:text-sm flex items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="px-3 py-1.5 rounded-md bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900/60 text-amber-700 dark:text-amber-400 font-semibold text-xs sm:text-sm flex items-center gap-1.5">
               <Calendar className="w-4 h-4 text-amber-600" />
               <span>Thi THPTQG 2026: còn <strong>{daysRemaining} ngày</strong></span>
             </span>
 
             {currentProficiency !== null && (
-              <span className="px-3.5 py-1.5 rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900/60 text-[#2878C8] dark:text-blue-400 font-semibold text-xs sm:text-sm flex items-center gap-1.5">
+              <span className="px-3 py-1.5 rounded-md bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900/60 text-[#2878C8] dark:text-blue-400 font-semibold text-xs sm:text-sm flex items-center gap-1.5">
                 <Target className="w-4 h-4" />
                 <span>Năng lực: <strong>{currentProficiency.toFixed(1)}/10đ</strong></span>
               </span>
@@ -1383,84 +1383,84 @@ Dựa theo chương trình Tin học GDPT 2018 (SGK Kết nối tri thức & Cá
         </div>
 
         {/* 4 CLEAR TABS NAVIGATION (NO LOCKS, DIRECT ACCESS) */}
-        <div className="mt-6 pt-4 border-t border-gray-100 dark:border-[#262626] grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3">
+        <div className="mt-5 pt-4 border-t border-gray-100 dark:border-[#262626] grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-3">
           <button
             type="button"
             onClick={() => setActiveTab('tutor')}
-            className={`p-3 sm:p-3.5 rounded-xl border text-left transition-all flex items-center gap-3 ${
+            className={`p-2.5 sm:p-3 rounded-md border text-left transition-all flex items-center gap-2.5 ${
               activeTab === 'tutor'
                 ? 'bg-blue-50/80 dark:bg-blue-950/50 border-[#2878C8] text-[#2878C8] shadow-xs'
                 : 'bg-gray-50/60 dark:bg-[#202020] border-gray-200 dark:border-[#333] text-gray-700 dark:text-gray-300 hover:border-gray-400'
             }`}
           >
-            <div className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${
+            <div className={`w-8 h-8 rounded-md flex items-center justify-center shrink-0 ${
               activeTab === 'tutor' ? 'bg-[#2878C8] text-white' : 'bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300'
             }`}>
               <MessageSquare className="w-4 h-4" />
             </div>
             <div className="overflow-hidden">
-              <div className="text-xs sm:text-sm font-black truncate">Trợ lý Gia sư AI</div>
-              <div className="text-[11px] sm:text-xs text-gray-500 dark:text-gray-400 truncate">Hỏi đáp & Giải bài tập</div>
+              <div className="text-xs sm:text-sm font-bold truncate">Trợ lý Gia sư AI</div>
+              <div className="text-[11px] text-gray-500 dark:text-gray-400 truncate">Hỏi đáp & Giải bài tập</div>
             </div>
           </button>
 
           <button
             type="button"
             onClick={() => setActiveTab('roadmap')}
-            className={`p-3 sm:p-3.5 rounded-xl border text-left transition-all flex items-center gap-3 ${
+            className={`p-2.5 sm:p-3 rounded-md border text-left transition-all flex items-center gap-2.5 ${
               activeTab === 'roadmap'
                 ? 'bg-blue-50/80 dark:bg-blue-950/50 border-[#2878C8] text-[#2878C8] shadow-xs'
                 : 'bg-gray-50/60 dark:bg-[#202020] border-gray-200 dark:border-[#333] text-gray-700 dark:text-gray-300 hover:border-gray-400'
             }`}
           >
-            <div className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${
+            <div className={`w-8 h-8 rounded-md flex items-center justify-center shrink-0 ${
               activeTab === 'roadmap' ? 'bg-[#2878C8] text-white' : 'bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300'
             }`}>
               <Target className="w-4 h-4" />
             </div>
             <div className="overflow-hidden">
-              <div className="text-xs sm:text-sm font-black truncate">Lộ trình học tập</div>
-              <div className="text-[11px] sm:text-xs text-gray-500 dark:text-gray-400 truncate">Kế hoạch thích ứng 7 ngày</div>
+              <div className="text-xs sm:text-sm font-bold truncate">Lộ trình học tập</div>
+              <div className="text-[11px] text-gray-500 dark:text-gray-400 truncate">Kế hoạch thích ứng 7 ngày</div>
             </div>
           </button>
 
           <button
             type="button"
             onClick={() => setActiveTab('diagnostic')}
-            className={`p-3 sm:p-3.5 rounded-xl border text-left transition-all flex items-center gap-3 ${
+            className={`p-2.5 sm:p-3 rounded-md border text-left transition-all flex items-center gap-2.5 ${
               activeTab === 'diagnostic'
                 ? 'bg-blue-50/80 dark:bg-blue-950/50 border-[#2878C8] text-[#2878C8] shadow-xs'
                 : 'bg-gray-50/60 dark:bg-[#202020] border-gray-200 dark:border-[#333] text-gray-700 dark:text-gray-300 hover:border-gray-400'
             }`}
           >
-            <div className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${
+            <div className={`w-8 h-8 rounded-md flex items-center justify-center shrink-0 ${
               activeTab === 'diagnostic' ? 'bg-[#2878C8] text-white' : 'bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300'
             }`}>
               <BarChart3 className="w-4 h-4" />
             </div>
             <div className="overflow-hidden">
-              <div className="text-xs sm:text-sm font-black truncate">Chẩn đoán năng lực</div>
-              <div className="text-[11px] sm:text-xs text-gray-500 dark:text-gray-400 truncate">Ma trận 3 cấp độ tư duy</div>
+              <div className="text-xs sm:text-sm font-bold truncate">Chẩn đoán năng lực</div>
+              <div className="text-[11px] text-gray-500 dark:text-gray-400 truncate">Ma trận 3 cấp độ tư duy</div>
             </div>
           </button>
 
           <button
             type="button"
             onClick={() => setActiveTab('knowledge_map')}
-            className={`p-3 sm:p-3.5 rounded-xl border text-left transition-all flex items-center gap-3 ${
+            className={`p-2.5 sm:p-3 rounded-md border text-left transition-all flex items-center gap-2.5 ${
               activeTab === 'knowledge_map'
                 ? 'bg-blue-50/80 dark:bg-blue-950/50 border-[#2878C8] text-[#2878C8] shadow-xs'
                 : 'bg-gray-50/60 dark:bg-[#202020] border-gray-200 dark:border-[#333] text-gray-700 dark:text-gray-300 hover:border-gray-400'
             }`}
           >
-            <div className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${
+            <div className={`w-8 h-8 rounded-md flex items-center justify-center shrink-0 ${
               activeTab === 'knowledge_map' ? 'bg-[#2878C8] text-white' : 'bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300'
             }`}>
               <Compass className="w-4 h-4" />
             </div>
             <div className="overflow-hidden">
-              <div className="text-xs sm:text-sm font-black truncate">Bản đồ tri thức</div>
-              <div className="text-[11px] sm:text-xs text-gray-500 dark:text-gray-400 truncate">11 chuyên đề GDPT 2018</div>
+              <div className="text-xs sm:text-sm font-bold truncate">Bản đồ tri thức</div>
+              <div className="text-[11px] text-gray-500 dark:text-gray-400 truncate">11 chuyên đề GDPT 2018</div>
             </div>
           </button>
         </div>
@@ -1470,17 +1470,17 @@ Dựa theo chương trình Tin học GDPT 2018 (SGK Kết nối tri thức & Cá
       {/* TAB 1: TRỢ LÝ GIA SƯ AI (HỎI ĐÁP & HỖ TRỢ TRỰC TUYẾN) */}
       {/* ===================================================================== */}
       {activeTab === 'tutor' && (
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
           {/* Main Chat Area (2 columns on large screen) */}
-          <div className="lg:col-span-2 bg-white dark:bg-[#1A1A1A] rounded-2xl border border-gray-200 dark:border-[#2C2C2C] shadow-sm flex flex-col h-[520px] sm:h-[600px] lg:h-[680px]">
+          <div className="lg:col-span-2 bg-white dark:bg-[#1A1A1A] rounded-lg border border-gray-200 dark:border-[#2C2C2C] shadow-xs flex flex-col h-[520px] sm:h-[600px] lg:h-[680px]">
             {/* Chat Header */}
-            <div className="p-3.5 sm:p-5 border-b border-gray-100 dark:border-[#2C2C2C] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-blue-100 dark:bg-blue-950/80 text-[#2878C8] flex items-center justify-center shrink-0">
+            <div className="p-3.5 sm:p-4 border-b border-gray-100 dark:border-[#2C2C2C] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5">
+                <div className="w-9 h-9 rounded-md bg-blue-100 dark:bg-blue-950/80 text-[#2878C8] flex items-center justify-center shrink-0">
                   <Bot className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="font-black text-gray-900 dark:text-white text-sm sm:text-base">
+                  <h3 className="font-bold text-gray-900 dark:text-white text-sm sm:text-base">
                     Gia sư Tin học GDPT 2018
                   </h3>
                   <div className="flex items-center gap-2 text-xs text-gray-500">
@@ -1492,11 +1492,11 @@ Dựa theo chương trình Tin học GDPT 2018 (SGK Kết nối tri thức & Cá
 
               {/* Mode switch & clear chat */}
               <div className="flex items-center justify-between sm:justify-end gap-2 w-full sm:w-auto">
-                <div className="p-1 rounded-xl bg-gray-100 dark:bg-[#252525] flex items-center gap-1">
+                <div className="p-1 rounded-md bg-gray-100 dark:bg-[#252525] flex items-center gap-1">
                   <button
                     type="button"
                     onClick={() => setTutorMode('rag')}
-                    className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+                    className={`px-2.5 py-1 rounded-md text-xs font-bold transition-all ${
                       tutorMode === 'rag'
                         ? 'bg-white dark:bg-[#333] text-[#2878C8] shadow-xs'
                         : 'text-gray-600 dark:text-gray-400 hover:text-gray-900'
@@ -1508,7 +1508,7 @@ Dựa theo chương trình Tin học GDPT 2018 (SGK Kết nối tri thức & Cá
                   <button
                     type="button"
                     onClick={() => setTutorMode('thinking')}
-                    className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+                    className={`px-2.5 py-1 rounded-md text-xs font-bold transition-all ${
                       tutorMode === 'thinking'
                         ? 'bg-white dark:bg-[#333] text-indigo-600 shadow-xs'
                         : 'text-gray-600 dark:text-gray-400 hover:text-gray-900'
@@ -1522,7 +1522,7 @@ Dựa theo chương trình Tin học GDPT 2018 (SGK Kết nối tri thức & Cá
                 <button
                   type="button"
                   onClick={handleClearChat}
-                  className="p-2 rounded-xl text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-[#252525] transition-colors"
+                  className="p-1.5 rounded-md text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-[#252525] transition-colors"
                   title="Làm mới cuộc trò chuyện"
                 >
                   <Trash2 className="w-4 h-4" />
@@ -1531,14 +1531,14 @@ Dựa theo chương trình Tin học GDPT 2018 (SGK Kết nối tri thức & Cá
             </div>
 
             {/* Chat Messages */}
-            <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 pr-2">
+            <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3.5 pr-2">
               {chatMessages.map((msg, idx) => (
                 <div
                   key={idx}
                   className={`flex ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}
                 >
                   <div
-                    className={`max-w-[88%] sm:max-w-[80%] rounded-2xl p-4 sm:p-5 text-sm sm:text-base leading-relaxed ${
+                    className={`max-w-[88%] sm:max-w-[80%] rounded-md p-3 sm:p-4 text-xs sm:text-sm leading-relaxed ${
                       msg.sender === 'user'
                         ? 'bg-[#2878C8] text-white shadow-xs'
                         : 'bg-gray-50 dark:bg-[#222] text-gray-900 dark:text-gray-100 border border-gray-200/80 dark:border-[#333]'
@@ -1550,7 +1550,7 @@ Dựa theo chương trình Tin học GDPT 2018 (SGK Kết nối tri thức & Cá
                     />
 
                     {msg.ragSources && msg.ragSources.length > 0 && (
-                      <div className="mt-3 pt-2.5 border-t border-blue-200/50 dark:border-gray-700 text-xs text-[#2878C8] dark:text-blue-400 font-semibold space-y-1">
+                      <div className="mt-2.5 pt-2 border-t border-blue-200/50 dark:border-gray-700 text-xs text-[#2878C8] dark:text-blue-400 font-semibold space-y-1">
                         <div className="flex items-center gap-1 font-bold">
                           <BookOpen className="w-3.5 h-3.5" />
                           <span>Trích dẫn nguồn SGK GDPT 2018:</span>
@@ -1568,7 +1568,7 @@ Dựa theo chương trình Tin học GDPT 2018 (SGK Kết nối tri thức & Cá
 
               {isAskingAi && (
                 <div className="flex justify-start">
-                  <div className="p-4 rounded-2xl bg-gray-100 dark:bg-[#222] border border-gray-200 dark:border-[#333] text-sm text-gray-600 dark:text-gray-300 flex items-center gap-2.5">
+                  <div className="p-3 rounded-md bg-gray-100 dark:bg-[#222] border border-gray-200 dark:border-[#333] text-xs sm:text-sm text-gray-600 dark:text-gray-300 flex items-center gap-2">
                     <RefreshCw className="w-4 h-4 animate-spin text-[#2878C8]" />
                     <span>Gia sư AI đang tra cứu SGK và suy luận câu trả lời...</span>
                   </div>
@@ -1583,19 +1583,19 @@ Dựa theo chương trình Tin học GDPT 2018 (SGK Kết nối tri thức & Cá
                 e.preventDefault();
                 handleSendMessage();
               }}
-              className="p-3 sm:p-4 border-t border-gray-100 dark:border-[#2C2C2C] flex items-center gap-2"
+              className="p-3 border-t border-gray-100 dark:border-[#2C2C2C] flex items-center gap-2"
             >
               <input
                 type="text"
                 value={inputQuestion}
                 onChange={(e) => setInputQuestion(e.target.value)}
                 placeholder="Nhập câu hỏi lý thuyết hoặc bài tập Tin học cần giải đáp..."
-                className="flex-1 px-4 py-3 rounded-xl border border-gray-300 dark:border-[#444] bg-white dark:bg-[#141414] text-sm sm:text-base text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:border-[#2878C8]"
+                className="flex-1 px-3.5 py-2 rounded-md border border-gray-300 dark:border-[#444] bg-white dark:bg-[#141414] text-xs sm:text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:border-[#2878C8]"
               />
               <button
                 type="submit"
                 disabled={isAskingAi || !inputQuestion.trim()}
-                className="px-5 py-3 rounded-xl bg-[#2878C8] hover:bg-[#2068B0] text-white font-bold text-sm sm:text-base disabled:opacity-40 flex items-center gap-2 shadow-sm transition-all"
+                className="px-4 py-2 rounded-md bg-[#2878C8] hover:bg-[#2068B0] text-white font-bold text-xs sm:text-sm disabled:opacity-40 flex items-center gap-1.5 shadow-xs transition-all"
               >
                 <Send className="w-4 h-4" />
                 <span className="hidden sm:inline">Gửi</span>
@@ -1605,31 +1605,31 @@ Dựa theo chương trình Tin học GDPT 2018 (SGK Kết nối tri thức & Cá
 
           {/* Sidebar: Suggested Questions & Quick Actions */}
           <div className="space-y-4">
-            <div className="bg-white dark:bg-[#1A1A1A] rounded-2xl border border-gray-200 dark:border-[#2C2C2C] p-5 shadow-sm space-y-4">
-              <div className="flex items-center gap-2 pb-3 border-b border-gray-100 dark:border-[#262626]">
-                <Sparkles className="w-4.5 h-4.5 text-amber-500" />
-                <h4 className="font-black text-black dark:text-white text-sm uppercase tracking-wide">
+            <div className="bg-white dark:bg-[#1A1A1A] rounded-lg border border-gray-200 dark:border-[#2C2C2C] p-4 sm:p-5 shadow-xs space-y-3.5">
+              <div className="flex items-center gap-2 pb-2.5 border-b border-gray-100 dark:border-[#262626]">
+                <Sparkles className="w-4 h-4 text-amber-500" />
+                <h4 className="font-bold text-gray-900 dark:text-white text-xs sm:text-sm uppercase tracking-wide">
                   Câu hỏi ôn tập gợi ý
                 </h4>
               </div>
 
-              <div className="space-y-3">
+              <div className="space-y-2.5">
                 {SUGGESTED_QUESTIONS.map((item, idx) => (
                   <button
                     key={idx}
                     type="button"
                     onClick={() => handleSendMessage(item.question)}
-                    className="w-full p-3.5 rounded-xl border border-gray-200 dark:border-[#333] hover:border-[#2878C8] dark:hover:border-blue-500 bg-gray-50/70 dark:bg-[#202020] text-left transition-all group"
+                    className="w-full p-3 rounded-md border border-gray-200 dark:border-[#333] hover:border-[#2878C8] dark:hover:border-blue-500 bg-gray-50/70 dark:bg-[#202020] text-left transition-all group"
                   >
                     <div className="flex items-start justify-between gap-2">
-                      <span className="font-bold text-sm text-black dark:text-white group-hover:text-[#2878C8] leading-snug">
+                      <span className="font-bold text-xs sm:text-sm text-gray-900 dark:text-white group-hover:text-[#2878C8] leading-snug">
                         {item.title}
                       </span>
-                      <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-blue-100 dark:bg-blue-950 text-[#2878C8] shrink-0 mt-0.5">
+                      <span className="px-1.5 py-0.5 rounded-[4px] text-[10px] font-bold bg-blue-100 dark:bg-blue-950 text-[#2878C8] shrink-0 mt-0.5">
                         {item.topic}
                       </span>
                     </div>
-                    <p className="text-sm text-black dark:text-gray-300 mt-1.5 line-clamp-2 leading-relaxed font-normal">
+                    <p className="text-xs text-gray-600 dark:text-gray-300 mt-1 line-clamp-2 leading-relaxed font-normal">
                       {item.question}
                     </p>
                   </button>
@@ -1638,31 +1638,31 @@ Dựa theo chương trình Tin học GDPT 2018 (SGK Kết nối tri thức & Cá
             </div>
 
             {/* Quick Diagnostic / Roadmap Shortcuts */}
-            <div className="bg-linear-to-br from-indigo-50 to-blue-50 dark:from-indigo-950/30 dark:to-blue-950/30 rounded-2xl border border-blue-200 dark:border-blue-900/60 p-6 space-y-4">
-              <div className="flex items-center gap-2.5">
-                <Target className="w-5 h-5 text-[#2878C8]" />
-                <h4 className="font-black text-gray-900 dark:text-white text-base">
+            <div className="bg-blue-50/50 dark:bg-blue-950/20 rounded-lg border border-blue-200/80 dark:border-blue-900/60 p-4 sm:p-5 space-y-3">
+              <div className="flex items-center gap-2">
+                <Target className="w-4.5 h-4.5 text-[#2878C8]" />
+                <h4 className="font-bold text-gray-900 dark:text-white text-sm sm:text-base">
                   Lộ trình ôn thi của bạn
                 </h4>
               </div>
-              <p className="text-sm text-black dark:text-gray-200 leading-relaxed">
-                Mục tiêu hiện tại: <strong className="text-black dark:text-white">{user.targetScore || 8.5} điểm</strong> ({user.dailyStudyMinutes || 45} phút/ngày).
+              <p className="text-xs sm:text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
+                Mục tiêu hiện tại: <strong className="text-gray-900 dark:text-white">{user.targetScore || 8.5} điểm</strong> ({user.dailyStudyMinutes || 45} phút/ngày).
               </p>
-              <div className="pt-1 flex flex-col gap-2.5">
+              <div className="pt-1 flex flex-col gap-2">
                 <button
                   type="button"
                   onClick={() => setActiveTab('roadmap')}
-                  className="w-full py-3 px-4 rounded-xl bg-[#2878C8] text-white text-sm font-bold flex items-center justify-center gap-2 shadow-xs hover:bg-[#2068B0] transition-colors"
+                  className="w-full py-2.5 px-3.5 rounded-md bg-[#2878C8] text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 shadow-xs hover:bg-[#2068B0] transition-colors"
                 >
-                  <Calendar className="w-4.5 h-4.5" />
+                  <Calendar className="w-4 h-4" />
                   <span>Xem kế hoạch 7 ngày</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => setIsTakingExam(true)}
-                  className="w-full py-3 px-4 rounded-xl bg-white dark:bg-[#252525] border border-gray-300 dark:border-[#444] text-gray-700 dark:text-gray-300 text-sm font-bold flex items-center justify-center gap-2 hover:bg-gray-50 transition-colors"
+                  className="w-full py-2.5 px-3.5 rounded-md bg-white dark:bg-[#252525] border border-gray-300 dark:border-[#444] text-gray-700 dark:text-gray-300 text-xs sm:text-sm font-bold flex items-center justify-center gap-2 hover:bg-gray-50 transition-colors"
                 >
-                  <BarChart3 className="w-4.5 h-4.5 text-[#2878C8]" />
+                  <BarChart3 className="w-4 h-4 text-[#2878C8]" />
                   <span>Làm bài thi đánh giá năng lực</span>
                 </button>
               </div>
@@ -1675,39 +1675,39 @@ Dựa theo chương trình Tin học GDPT 2018 (SGK Kết nối tri thức & Cá
       {/* TAB 2: LỘ TRÌNH CÁ NHÂN HÓA & KẾ HOẠCH 7 NGÀY */}
       {/* ===================================================================== */}
       {activeTab === 'roadmap' && (
-        <div className="space-y-6">
+        <div className="space-y-5">
           {/* Today's Hero Banner */}
-          <div className="relative overflow-hidden rounded-3xl bg-linear-to-r from-[#2878C8] via-indigo-600 to-cyan-600 p-6 sm:p-8 text-white shadow-md">
-            <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="relative overflow-hidden rounded-lg bg-[#2878C8] p-5 sm:p-6 text-white shadow-xs">
+            <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5">
               <div className="space-y-2 max-w-2xl">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-xs font-bold uppercase tracking-wider">
+                <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[4px] bg-white/20 text-xs font-bold uppercase tracking-wider">
                   <Zap className="w-3.5 h-3.5 text-amber-300" />
                   Nhiệm vụ học tập hôm nay
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-black">
+                <h2 className="text-xl sm:text-2xl font-black">
                   {todaysTask ? todaysTask.topicTitle : 'Lộ trình ôn tập thích ứng TinPath AI'}
                 </h2>
-                <p className="text-white/90 text-sm sm:text-base leading-relaxed">
+                <p className="text-white/90 text-xs sm:text-sm leading-relaxed">
                   {todaysTask
                     ? `${todaysTask.keyTask} (${todaysTask.minutes} phút - ${todaysTask.focusQuestionType})`
                     : 'Bám sát kế hoạch từng ngày để củng cố các lỗ hổng kiến thức và nâng cao điểm số môn Tin học.'}
                 </p>
-                <div className="flex flex-wrap items-center gap-3 pt-2 text-xs sm:text-sm text-white/90">
+                <div className="flex flex-wrap items-center gap-3 pt-1 text-xs text-white/90">
                   <span className="flex items-center gap-1 font-semibold">
-                    <Clock className="w-4 h-4" /> {todaysTask ? `${todaysTask.minutes} phút` : `${dailyMinutesInput} phút`}
+                    <Clock className="w-3.5 h-3.5" /> {todaysTask ? `${todaysTask.minutes} phút` : `${dailyMinutesInput} phút`}
                   </span>
                   <span>•</span>
                   <span className="flex items-center gap-1 font-semibold">
-                    <BookOpen className="w-4 h-4" /> {todaysTask ? `Chuyên đề: ${todaysTask.topicCode}` : 'Kiến thức trọng tâm'}
+                    <BookOpen className="w-3.5 h-3.5" /> {todaysTask ? `Chuyên đề: ${todaysTask.topicCode}` : 'Kiến thức trọng tâm'}
                   </span>
                   <span>•</span>
                   <span className="flex items-center gap-1 font-semibold text-amber-300">
-                    <Award className="w-4 h-4" /> +25 XP khi hoàn thành
+                    <Award className="w-3.5 h-3.5" /> +25 XP khi hoàn thành
                   </span>
                 </div>
               </div>
 
-              <div className="flex flex-col sm:flex-row md:flex-col gap-3 shrink-0">
+              <div className="flex flex-col sm:flex-row md:flex-col gap-2.5 shrink-0">
                 {todaysTask && (
                   <button
                     type="button"
@@ -1719,9 +1719,9 @@ Dựa theo chương trình Tin học GDPT 2018 (SGK Kết nối tri thức & Cá
                         else onNavigateTopic(todaysTask.topicCode as SubjectTopicId);
                       }
                     }}
-                    className="px-7 py-3.5 rounded-2xl bg-white text-[#2878C8] hover:bg-blue-50 font-black text-sm sm:text-base shadow-xl flex items-center justify-center gap-2 transition-all transform hover:-translate-y-0.5"
+                    className="px-5 py-2.5 rounded-md bg-white text-[#2878C8] hover:bg-blue-50 font-bold text-xs sm:text-sm shadow-xs flex items-center justify-center gap-2 transition-colors"
                   >
-                    <Play className="w-5 h-5 fill-[#2878C8]" />
+                    <Play className="w-4 h-4 fill-[#2878C8]" />
                     <span>Vào học ngay</span>
                   </button>
                 )}
@@ -1730,14 +1730,14 @@ Dựa theo chương trình Tin học GDPT 2018 (SGK Kết nối tri thức & Cá
           </div>
 
           {/* Goal & Preferences Settings Card */}
-          <div className="bg-white dark:bg-[#1A1A1A] rounded-2xl border border-gray-200 dark:border-[#2C2C2C] p-6 shadow-xs space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-gray-100 dark:border-[#262626]">
+          <div className="bg-white dark:bg-[#1A1A1A] rounded-lg border border-gray-200 dark:border-[#2C2C2C] p-5 shadow-xs space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3.5 border-b border-gray-100 dark:border-[#262626]">
               <div>
-                <h3 className="text-lg font-black text-gray-900 dark:text-white flex items-center gap-2">
-                  <Sliders className="w-5 h-5 text-[#2878C8]" />
+                <h3 className="text-base sm:text-lg font-bold text-gray-900 dark:text-white flex items-center gap-2">
+                  <Sliders className="w-4.5 h-4.5 text-[#2878C8]" />
                   Thiết lập mục tiêu điểm số & Quỹ thời gian học
                 </h3>
-                <p className="text-xs sm:text-sm text-gray-500 mt-0.5">
+                <p className="text-xs text-gray-500 mt-0.5">
                   Thay đổi mục tiêu để AI tự động điều chỉnh độ khó và cường độ ôn tập phù hợp.
                 </p>
               </div>
@@ -1746,30 +1746,30 @@ Dựa theo chương trình Tin học GDPT 2018 (SGK Kết nối tri thức & Cá
                 type="button"
                 disabled={isGeneratingPlan}
                 onClick={handleGeneratePlan}
-                className="px-5 py-2.5 rounded-xl bg-linear-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-xs transition-all disabled:opacity-50"
+                className="px-4 py-2 rounded-md bg-[#2878C8] hover:bg-[#2068B0] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-xs transition-all disabled:opacity-50"
               >
                 {isGeneratingPlan ? (
                   <>
-                    <RefreshCw className="w-4 h-4 animate-spin" />
+                    <RefreshCw className="w-3.5 h-3.5 animate-spin" />
                     <span>AI đang lập lộ trình...</span>
                   </>
                 ) : (
                   <>
-                    <Sparkles className="w-4 h-4" />
+                    <Sparkles className="w-3.5 h-3.5" />
                     <span>Cập nhật lộ trình bằng AI</span>
                   </>
                 )}
               </button>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {/* Target score */}
-              <div className="p-4 rounded-xl bg-gray-50 dark:bg-[#202020] border border-gray-200 dark:border-[#333] space-y-3">
+              <div className="p-3.5 rounded-md bg-gray-50 dark:bg-[#202020] border border-gray-200 dark:border-[#333] space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <label className="text-sm font-bold text-gray-800 dark:text-gray-200">
+                  <label className="text-xs sm:text-sm font-bold text-gray-800 dark:text-gray-200">
                     Mục tiêu điểm thi THPTQG
                   </label>
-                  <span className="text-xl font-black text-[#2878C8]">
+                  <span className="text-lg font-black text-[#2878C8]">
                     {targetScoreInput} <span className="text-xs font-normal text-gray-400">/ 10</span>
                   </span>
                 </div>
@@ -1782,7 +1782,7 @@ Dựa theo chương trình Tin học GDPT 2018 (SGK Kết nối tri thức & Cá
                   onChange={(e) => setTargetScoreInput(Number(e.target.value))}
                   className="w-full accent-[#2878C8] h-2 bg-gray-200 dark:bg-gray-700 rounded-lg cursor-pointer"
                 />
-                <div className="flex justify-between text-xs text-gray-400 font-medium">
+                <div className="flex justify-between text-[11px] text-gray-400 font-medium">
                   <span>6.0 (Cơ bản)</span>
                   <span>8.5 (Giỏi)</span>
                   <span>10.0 (Tuyệt đối)</span>
@@ -1790,12 +1790,12 @@ Dựa theo chương trình Tin học GDPT 2018 (SGK Kết nối tri thức & Cá
               </div>
 
               {/* Study time */}
-              <div className="p-4 rounded-xl bg-gray-50 dark:bg-[#202020] border border-gray-200 dark:border-[#333] space-y-3">
+              <div className="p-3.5 rounded-md bg-gray-50 dark:bg-[#202020] border border-gray-200 dark:border-[#333] space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <label className="text-sm font-bold text-gray-800 dark:text-gray-200">
+                  <label className="text-xs sm:text-sm font-bold text-gray-800 dark:text-gray-200">
                     Thời gian học mỗi ngày
                   </label>
-                  <span className="text-base font-black text-indigo-600 dark:text-indigo-400">
+                  <span className="text-sm font-bold text-indigo-600 dark:text-indigo-400">
                     {dailyMinutesInput} phút
                   </span>
                 </div>
@@ -1805,7 +1805,7 @@ Dựa theo chương trình Tin học GDPT 2018 (SGK Kết nối tri thức & Cá
                       key={mins}
                       type="button"
                       onClick={() => setDailyMinutesInput(mins)}
-                      className={`py-2 rounded-lg text-xs font-bold transition-all ${
+                      className={`py-1.5 rounded-md text-xs font-bold transition-all ${
                         dailyMinutesInput === mins
                           ? 'bg-[#2878C8] text-white shadow-xs'
                           : 'bg-white dark:bg-[#2A2A2A] text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-[#333]'
@@ -1818,12 +1818,12 @@ Dựa theo chương trình Tin học GDPT 2018 (SGK Kết nối tri thức & Cá
               </div>
 
               {/* Track */}
-              <div className="p-4 rounded-xl bg-gray-50 dark:bg-[#202020] border border-gray-200 dark:border-[#333] space-y-3">
+              <div className="p-3.5 rounded-md bg-gray-50 dark:bg-[#202020] border border-gray-200 dark:border-[#333] space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <label className="text-sm font-bold text-gray-800 dark:text-gray-200">
+                  <label className="text-xs sm:text-sm font-bold text-gray-800 dark:text-gray-200">
                     Phân ban định hướng
                   </label>
-                  <span className="text-xs font-bold px-2 py-0.5 rounded bg-blue-100 text-[#2878C8]">
+                  <span className="text-xs font-bold px-2 py-0.5 rounded-[4px] bg-blue-100 text-[#2878C8]">
                     {trackInput}
                   </span>
                 </div>
@@ -1831,7 +1831,7 @@ Dựa theo chương trình Tin học GDPT 2018 (SGK Kết nối tri thức & Cá
                   <button
                     type="button"
                     onClick={() => setTrackInput('CS')}
-                    className={`py-2 px-3 rounded-lg text-xs font-bold transition-all ${
+                    className={`py-1.5 px-2.5 rounded-md text-xs font-bold transition-all ${
                       trackInput === 'CS'
                         ? 'bg-[#2878C8] text-white'
                         : 'bg-white dark:bg-[#2A2A2A] text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-[#333]'
@@ -1842,7 +1842,7 @@ Dựa theo chương trình Tin học GDPT 2018 (SGK Kết nối tri thức & Cá
                   <button
                     type="button"
                     onClick={() => setTrackInput('ICT')}
-                    className={`py-2 px-3 rounded-lg text-xs font-bold transition-all ${
+                    className={`py-1.5 px-2.5 rounded-md text-xs font-bold transition-all ${
                       trackInput === 'ICT'
                         ? 'bg-[#2878C8] text-white'
                         : 'bg-white dark:bg-[#2A2A2A] text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-[#333]'
@@ -1856,16 +1856,16 @@ Dựa theo chương trình Tin học GDPT 2018 (SGK Kết nối tri thức & Cá
           </div>
 
           {/* 7 Days Timeline List */}
-          <div className="bg-white dark:bg-[#1A1A1A] rounded-2xl border border-gray-200 dark:border-[#2C2C2C] p-6 shadow-xs space-y-4">
+          <div className="bg-white dark:bg-[#1A1A1A] rounded-lg border border-gray-200 dark:border-[#2C2C2C] p-5 shadow-xs space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-gray-100 dark:border-[#262626]">
-              <h3 className="text-base sm:text-lg font-black text-gray-900 dark:text-white flex items-center gap-2">
-                <Calendar className="w-5 h-5 text-[#2878C8]" />
+              <h3 className="text-base sm:text-lg font-bold text-gray-900 dark:text-white flex items-center gap-2">
+                <Calendar className="w-4.5 h-4.5 text-[#2878C8]" />
                 Kế hoạch học tập 7 ngày thích ứng
               </h3>
               <span className="text-xs text-gray-500">Đánh dấu tích khi bạn hoàn thành nhiệm vụ</span>
             </div>
 
-            <div className="space-y-3">
+            <div className="space-y-2.5">
               {(aiRoadmap?.dailyRoadmap || buildLocalFallbackRoadmap(targetScoreInput).dailyRoadmap).map((item) => {
                 const isCompleted = item.status === 'completed';
                 const isInProgress = item.status === 'in_progress';
@@ -1873,7 +1873,7 @@ Dựa theo chương trình Tin học GDPT 2018 (SGK Kết nối tri thức & Cá
                 return (
                   <div
                     key={item.day}
-                    className={`p-4 sm:p-5 rounded-2xl border transition-all flex flex-col md:flex-row md:items-center justify-between gap-4 ${
+                    className={`p-3.5 sm:p-4 rounded-md border transition-all flex flex-col md:flex-row md:items-center justify-between gap-3 ${
                       isCompleted
                         ? 'bg-emerald-50/40 dark:bg-emerald-950/15 border-emerald-200 dark:border-emerald-900/40'
                         : isInProgress
@@ -1881,39 +1881,39 @@ Dựa theo chương trình Tin học GDPT 2018 (SGK Kết nối tri thức & Cá
                         : 'bg-white dark:bg-[#1A1A1A] border-gray-200 dark:border-[#2C2C2C]'
                     }`}
                   >
-                    <div className="flex items-start gap-4">
+                    <div className="flex items-start gap-3">
                       <button
                         type="button"
                         onClick={() => handleToggleDayStatus(item.day)}
-                        className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 mt-0.5 transition-all ${
+                        className={`w-6 h-6 rounded-md flex items-center justify-center shrink-0 mt-0.5 transition-all ${
                           isCompleted
                             ? 'bg-emerald-600 text-white'
                             : 'border-2 border-gray-300 dark:border-gray-600 text-transparent hover:border-[#2878C8]'
                         }`}
                         title={isCompleted ? 'Đánh dấu chưa hoàn thành' : 'Đánh dấu đã hoàn thành (+25 XP)'}
                       >
-                        <Check className="w-4 h-4 stroke-[3]" />
+                        <Check className="w-3.5 h-3.5 stroke-[3]" />
                       </button>
 
                       <div>
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="px-2.5 py-0.5 rounded-md bg-gray-100 dark:bg-[#2A2A2A] text-gray-800 dark:text-gray-200 text-xs font-black">
+                          <span className="px-2 py-0.5 rounded-[4px] bg-gray-100 dark:bg-[#2A2A2A] text-gray-800 dark:text-gray-200 text-xs font-bold">
                             Ngày {item.day}
                           </span>
                           <span className="text-xs font-bold text-[#2878C8]">[{item.topicCode}]</span>
                           <span className="text-xs text-gray-500 font-medium">• {item.minutes} phút</span>
                           {isCompleted && (
-                            <span className="px-2 py-0.5 rounded text-xs font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">
+                            <span className="px-1.5 py-0.5 rounded-[4px] text-xs font-semibold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">
                               Đã hoàn thành (+25 XP)
                             </span>
                           )}
                         </div>
 
-                        <h4 className={`text-sm sm:text-base font-bold mt-1.5 ${isCompleted ? 'text-gray-400 line-through' : 'text-gray-900 dark:text-white'}`}>
+                        <h4 className={`text-sm font-bold mt-1 ${isCompleted ? 'text-gray-400 line-through' : 'text-gray-900 dark:text-white'}`}>
                           {item.topicTitle}
                         </h4>
 
-                        <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-300 mt-1 leading-relaxed">
+                        <p className="text-xs text-gray-600 dark:text-gray-300 mt-0.5 leading-relaxed">
                           {item.keyTask}
                         </p>
                       </div>
@@ -1930,7 +1930,7 @@ Dựa theo chương trình Tin học GDPT 2018 (SGK Kết nối tri thức & Cá
                             else onNavigateTopic(item.topicCode as SubjectTopicId);
                           }
                         }}
-                        className="px-4 py-2 rounded-xl bg-[#2878C8] hover:bg-[#2068B0] text-white font-bold text-xs sm:text-sm flex items-center gap-1.5 shadow-xs transition-colors"
+                        className="px-3.5 py-1.5 rounded-md bg-[#2878C8] hover:bg-[#2068B0] text-white font-bold text-xs flex items-center gap-1.5 shadow-xs transition-colors"
                       >
                         <Play className="w-3.5 h-3.5 fill-white" />
                         <span>{item.topicCode === 'ALL' ? 'Thi thử tổng hợp' : 'Vào học ngay'}</span>
@@ -1948,20 +1948,20 @@ Dựa theo chương trình Tin học GDPT 2018 (SGK Kết nối tri thức & Cá
       {/* TAB 3: CHẨN ĐOÁN & MA TRẬN NĂNG LỰC */}
       {/* ===================================================================== */}
       {activeTab === 'diagnostic' && (
-        <div className="space-y-6">
+        <div className="space-y-5">
           {diagnosticReport ? (
             <>
               {/* Header Overview Card */}
-              <div className="bg-white dark:bg-[#1A1A1A] rounded-2xl border border-gray-200 dark:border-[#2C2C2C] p-6 shadow-xs">
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-gray-100 dark:border-[#262626]">
+              <div className="bg-white dark:bg-[#1A1A1A] rounded-lg border border-gray-200 dark:border-[#2C2C2C] p-5 shadow-xs">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-gray-100 dark:border-[#262626]">
                   <div>
-                    <span className="px-3 py-1 rounded-full text-xs font-bold bg-purple-100 dark:bg-purple-950/60 text-purple-600 dark:text-purple-300 inline-block mb-1.5">
+                    <span className="px-2 py-0.5 rounded-[4px] text-xs font-semibold bg-purple-100 dark:bg-purple-950/60 text-purple-600 dark:text-purple-300 inline-block mb-1">
                       Báo cáo Chẩn đoán Năng lực Chuyên sâu
                     </span>
                     <h2 className="text-xl sm:text-2xl font-black text-gray-900 dark:text-white">
                       Phân tích kiến thức đã vững & Lỗ hổng cần bù đắp
                     </h2>
-                    <p className="text-xs sm:text-sm text-gray-500 mt-1">
+                    <p className="text-xs sm:text-sm text-gray-500 mt-0.5">
                       Bài thi: {diagnosticReport.examTitle} • Điểm đạt:{' '}
                       <strong className="text-blue-600 dark:text-blue-400 text-base">
                         {diagnosticReport.score.toFixed(2)}/10
@@ -1970,11 +1970,11 @@ Dựa theo chương trình Tin học GDPT 2018 (SGK Kết nối tri thức & Cá
                     </p>
                   </div>
 
-                  <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-2.5">
                     <button
                       type="button"
                       onClick={() => setIsTakingExam(true)}
-                      className="px-4 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 dark:bg-blue-950/60 text-[#2878C8] font-bold text-xs sm:text-sm flex items-center gap-1.5 transition-colors border border-blue-200 dark:border-blue-900"
+                      className="px-3 py-1.5 rounded-md bg-blue-50 hover:bg-blue-100 dark:bg-blue-950/60 text-[#2878C8] font-bold text-xs sm:text-sm flex items-center gap-1.5 transition-colors border border-blue-200 dark:border-blue-900"
                     >
                       <RotateCcw className="w-4 h-4" />
                       <span>Thi lại đầu vào</span>
@@ -1983,20 +1983,20 @@ Dựa theo chương trình Tin học GDPT 2018 (SGK Kết nối tri thức & Cá
                 </div>
 
                 {/* Overall Assessment */}
-                <div className="mt-5 p-4 rounded-xl bg-gray-50 dark:bg-[#222] border border-gray-100 dark:border-[#333]">
-                  <h4 className="font-bold text-gray-900 dark:text-white text-sm sm:text-base mb-1 flex items-center gap-2">
+                <div className="mt-4 p-3.5 rounded-md bg-gray-50 dark:bg-[#222] border border-gray-100 dark:border-[#333]">
+                  <h4 className="font-bold text-gray-900 dark:text-white text-xs sm:text-sm mb-1 flex items-center gap-2">
                     <Brain className="w-4 h-4 text-purple-500" /> Nhận định tổng quan từ Gia sư AI:
                   </h4>
-                  <p className="text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
                     {diagnosticReport.analysis.overallAssessment}
                   </p>
                 </div>
               </div>
 
               {/* 3 Cognitive Levels */}
-              <div className="bg-white dark:bg-[#1A1A1A] rounded-2xl border border-gray-200 dark:border-[#2C2C2C] p-6 shadow-xs">
-                <div className="pb-4 border-b border-gray-100 dark:border-[#262626]">
-                  <h3 className="text-base sm:text-lg font-black text-gray-900 dark:text-white">
+              <div className="bg-white dark:bg-[#1A1A1A] rounded-lg border border-gray-200 dark:border-[#2C2C2C] p-5 shadow-xs">
+                <div className="pb-3 border-b border-gray-100 dark:border-[#262626]">
+                  <h3 className="text-base sm:text-lg font-bold text-gray-900 dark:text-white">
                     Phân bổ Năng lực theo 3 Cấp độ Tư duy GDPT 2018
                   </h3>
                   <p className="text-xs sm:text-sm text-gray-500 mt-0.5">
@@ -2004,7 +2004,7 @@ Dựa theo chương trình Tin học GDPT 2018 (SGK Kết nối tri thức & Cá
                   </p>
                 </div>
 
-                <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-3.5">
                   {(['biet', 'hieu', 'van_dung'] as const).map((lvl) => {
                     const item = diagnosticReport.cognitiveLevels[lvl];
                     const isPassed = item.percentage >= 80;
@@ -2012,27 +2012,27 @@ Dựa theo chương trình Tin học GDPT 2018 (SGK Kết nối tri thức & Cá
                     return (
                       <div
                         key={lvl}
-                        className="p-5 rounded-xl border border-gray-200 dark:border-[#333] bg-gray-50/70 dark:bg-[#202020] space-y-3"
+                        className="p-3.5 rounded-md border border-gray-200 dark:border-[#333] bg-gray-50/70 dark:bg-[#202020] space-y-2.5"
                       >
                         <div className="flex items-center justify-between">
-                          <span className="font-bold text-sm text-gray-900 dark:text-white">
+                          <span className="font-bold text-xs sm:text-sm text-gray-900 dark:text-white">
                             {item.name}
                           </span>
-                          <span className={`text-base font-black ${isPassed ? 'text-emerald-600' : 'text-amber-600'}`}>
+                          <span className={`text-sm sm:text-base font-black ${isPassed ? 'text-emerald-600' : 'text-amber-600'}`}>
                             {item.percentage}%
                           </span>
                         </div>
 
-                        <div className="w-full h-2.5 rounded-full bg-gray-200 dark:bg-gray-700 overflow-hidden">
+                        <div className="w-full h-2 rounded-full bg-gray-200 dark:bg-gray-700 overflow-hidden">
                           <div
                             className={`h-full rounded-full transition-all ${isPassed ? 'bg-emerald-500' : 'bg-amber-500'}`}
                             style={{ width: `${item.percentage}%` }}
                           />
                         </div>
 
-                        <div className="flex items-center justify-between text-xs text-gray-500">
+                        <div className="flex items-center justify-between text-[11px] text-gray-500">
                           <span>Đúng {item.correctCount}/{item.totalCount} câu</span>
-                          <span>Chuẩn mục tiêu: ≥80%</span>
+                          <span>Mục tiêu: ≥80%</span>
                         </div>
                       </div>
                     );
@@ -2041,32 +2041,32 @@ Dựa theo chương trình Tin học GDPT 2018 (SGK Kết nối tri thức & Cá
               </div>
 
               {/* MOET Competencies */}
-              <div className="bg-white dark:bg-[#1A1A1A] rounded-2xl border border-gray-200 dark:border-[#2C2C2C] p-6 shadow-xs">
-                <div className="pb-4 border-b border-gray-100 dark:border-[#262626]">
-                  <h3 className="text-base sm:text-lg font-black text-gray-900 dark:text-white">
+              <div className="bg-white dark:bg-[#1A1A1A] rounded-lg border border-gray-200 dark:border-[#2C2C2C] p-5 shadow-xs">
+                <div className="pb-3 border-b border-gray-100 dark:border-[#262626]">
+                  <h3 className="text-base sm:text-lg font-bold text-gray-900 dark:text-white">
                     3 Thành phần Năng lực cốt lõi theo Bảng 1 Bộ GD&ĐT
                   </h3>
                 </div>
 
-                <div className="mt-5 grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-3.5">
                   {[
                     { key: 'nla', data: diagnosticReport.competencies?.nla, code: 'NLa' },
                     { key: 'nlb', data: diagnosticReport.competencies?.nlb, code: 'NLb' },
                     { key: 'nlc', data: diagnosticReport.competencies?.nlc, code: 'NLc' },
                   ].map(({ key, data, code }) => (
-                    <div key={key} className="p-4 rounded-xl border border-gray-200 dark:border-[#333] bg-gray-50/50 dark:bg-[#202020] space-y-2">
+                    <div key={key} className="p-3.5 rounded-md border border-gray-200 dark:border-[#333] bg-gray-50/50 dark:bg-[#202020] space-y-1.5">
                       <div className="flex items-center justify-between">
-                        <span className="px-2 py-0.5 rounded text-xs font-black bg-blue-100 text-[#2878C8]">
+                        <span className="px-1.5 py-0.5 rounded-[4px] text-xs font-bold bg-blue-100 text-[#2878C8]">
                           {code}
                         </span>
-                        <span className="text-sm font-black text-gray-900 dark:text-white">
+                        <span className="text-xs sm:text-sm font-black text-gray-900 dark:text-white">
                           {data?.percentage ?? 0}%
                         </span>
                       </div>
                       <h4 className="text-xs font-bold text-gray-900 dark:text-white line-clamp-2">
                         {data?.title}
                       </h4>
-                      <p className="text-xs text-gray-500 line-clamp-2">
+                      <p className="text-[11px] text-gray-500 line-clamp-2">
                         {data?.pedagogicalRemark}
                       </p>
                     </div>
@@ -2075,30 +2075,30 @@ Dựa theo chương trình Tin học GDPT 2018 (SGK Kết nối tri thức & Cá
               </div>
 
               {/* Topic Details & Missing Gaps */}
-              <div className="bg-white dark:bg-[#1A1A1A] rounded-2xl border border-gray-200 dark:border-[#2C2C2C] p-6 shadow-xs space-y-4">
-                <div className="pb-3 border-b border-gray-100 dark:border-[#262626]">
-                  <h3 className="text-base sm:text-lg font-black text-gray-900 dark:text-white">
+              <div className="bg-white dark:bg-[#1A1A1A] rounded-lg border border-gray-200 dark:border-[#2C2C2C] p-5 shadow-xs space-y-3.5">
+                <div className="pb-2.5 border-b border-gray-100 dark:border-[#262626]">
+                  <h3 className="text-base sm:text-lg font-bold text-gray-900 dark:text-white">
                     Ma trận Lỗ hổng kiến thức từng chuyên đề SGK
                   </h3>
                 </div>
 
-                <div className="space-y-3">
+                <div className="space-y-2.5">
                   {diagnosticReport.topicDetails?.map((td) => (
                     <div
                       key={td.topicId}
-                      className="p-4 rounded-xl border border-gray-200 dark:border-[#333] bg-gray-50/50 dark:bg-[#202020] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                      className="p-3.5 rounded-md border border-gray-200 dark:border-[#333] bg-gray-50/50 dark:bg-[#202020] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5"
                     >
                       <div>
                         <div className="flex items-center gap-2">
-                          <span className="px-2 py-0.5 rounded bg-[#2878C8] text-white text-xs font-black">
+                          <span className="px-1.5 py-0.5 rounded-[4px] bg-[#2878C8] text-white text-xs font-bold">
                             {td.topicId}
                           </span>
-                          <span className="font-bold text-sm text-gray-900 dark:text-white">
+                          <span className="font-bold text-xs sm:text-sm text-gray-900 dark:text-white">
                             {td.topicName}
                           </span>
                           <span className="text-xs text-gray-500">({td.percentage}%)</span>
                         </div>
-                        <p className="text-xs text-gray-600 dark:text-gray-300 mt-1">
+                        <p className="text-xs text-gray-600 dark:text-gray-300 mt-0.5">
                           {td.specificMissingGaps?.[0] || 'Kiến thức trọng tâm chuyên đề'}
                         </p>
                       </div>
@@ -2109,7 +2109,7 @@ Dựa theo chương trình Tin học GDPT 2018 (SGK Kết nối tri thức & Cá
                           if (onStartTopicQuiz) onStartTopicQuiz(td.topicId, 10);
                           else onNavigateTopic(td.topicId);
                         }}
-                        className="px-4 py-2 rounded-xl bg-[#2878C8] text-white font-bold text-xs self-end sm:self-auto shrink-0 shadow-xs hover:bg-[#2068B0] transition-colors"
+                        className="px-3 py-1.5 rounded-md bg-[#2878C8] text-white font-bold text-xs self-end sm:self-auto shrink-0 shadow-xs hover:bg-[#2068B0] transition-colors"
                       >
                         Luyện 10 câu
                       </button>
@@ -2120,24 +2120,24 @@ Dựa theo chương trình Tin học GDPT 2018 (SGK Kết nối tri thức & Cá
             </>
           ) : (
             /* Empty State: Prompt user to take diagnostic */
-            <div className="bg-white dark:bg-[#1A1A1A] rounded-2xl border border-gray-200 dark:border-[#2C2C2C] p-8 sm:p-12 text-center space-y-5 shadow-xs">
-              <div className="w-16 h-16 rounded-2xl bg-blue-50 dark:bg-blue-950/60 text-[#2878C8] flex items-center justify-center mx-auto">
-                <BarChart3 className="w-8 h-8" />
+            <div className="bg-white dark:bg-[#1A1A1A] rounded-lg border border-gray-200 dark:border-[#2C2C2C] p-6 sm:p-8 text-center space-y-4 shadow-xs">
+              <div className="w-12 h-12 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-[#2878C8] flex items-center justify-center mx-auto">
+                <BarChart3 className="w-6 h-6" />
               </div>
-              <div className="max-w-md mx-auto space-y-2">
-                <h3 className="text-xl font-black text-gray-900 dark:text-white">
+              <div className="max-w-md mx-auto space-y-1.5">
+                <h3 className="text-lg sm:text-xl font-bold text-gray-900 dark:text-white">
                   Chưa có dữ liệu chẩn đoán năng lực
                 </h3>
-                <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
+                <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
                   Hãy làm bài kiểm tra đánh giá năng lực 28 câu chuẩn ma trận Bộ GD&ĐT để AI phân tích 3 cấp độ tư duy và phát hiện chính xác lỗ hổng kiến thức của bạn.
                 </p>
               </div>
 
-              <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
+              <div className="pt-1 flex flex-wrap items-center justify-center gap-2.5">
                 <button
                   type="button"
                   onClick={() => setIsTakingExam(true)}
-                  className="px-6 py-3 rounded-xl bg-[#2878C8] hover:bg-[#2068B0] text-white font-bold text-sm shadow-md flex items-center gap-2 transition-all"
+                  className="px-5 py-2.5 rounded-md bg-[#2878C8] hover:bg-[#2068B0] text-white font-bold text-xs sm:text-sm shadow-xs flex items-center gap-2 transition-all"
                 >
                   <Play className="w-4 h-4 fill-white" />
                   <span>Bắt đầu làm bài thi đánh giá (50 phút)</span>
@@ -2152,10 +2152,10 @@ Dựa theo chương trình Tin học GDPT 2018 (SGK Kết nối tri thức & Cá
       {/* TAB 4: BẢN ĐỒ TRI THỨC (11 CHUYÊN ĐỀ GDPT 2018) */}
       {/* ===================================================================== */}
       {activeTab === 'knowledge_map' && (
-        <div className="bg-white dark:bg-[#1A1A1A] rounded-2xl border border-gray-200 dark:border-[#2C2C2C] p-6 shadow-xs space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-gray-100 dark:border-[#262626]">
+        <div className="bg-white dark:bg-[#1A1A1A] rounded-lg border border-gray-200 dark:border-[#2C2C2C] p-5 shadow-xs space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-gray-100 dark:border-[#262626]">
             <div>
-              <h3 className="text-lg sm:text-xl font-black text-gray-900 dark:text-white">
+              <h3 className="text-base sm:text-lg font-bold text-gray-900 dark:text-white">
                 Bản đồ tri thức 11 chuyên đề GDPT 2018
               </h3>
               <p className="text-xs sm:text-sm text-gray-500 mt-0.5">
@@ -2167,7 +2167,7 @@ Dựa theo chương trình Tin học GDPT 2018 (SGK Kết nối tri thức & Cá
               <select
                 value={gradeFilter}
                 onChange={(e) => setGradeFilter(e.target.value as any)}
-                className="px-3.5 py-2 rounded-xl border border-gray-300 dark:border-[#333] bg-gray-50 dark:bg-[#222] text-xs sm:text-sm font-bold text-gray-700 dark:text-gray-200"
+                className="px-3 py-1.5 rounded-md border border-gray-300 dark:border-[#333] bg-gray-50 dark:bg-[#222] text-xs font-semibold text-gray-700 dark:text-gray-200"
               >
                 <option value="all">Tất cả khối lớp</option>
                 <option value="12">Lớp 12 (Trọng tâm đề thi)</option>
@@ -2177,7 +2177,7 @@ Dựa theo chương trình Tin học GDPT 2018 (SGK Kết nối tri thức & Cá
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
             {filteredTopics.map((t) => {
               const isNeedsImp = t.status === 'needs_improvement';
               const isProf = t.status === 'proficient';
@@ -2185,7 +2185,7 @@ Dựa theo chương trình Tin học GDPT 2018 (SGK Kết nối tri thức & Cá
               return (
                 <div
                   key={t.topicId}
-                  className={`p-5 rounded-2xl border flex flex-col justify-between transition-all ${
+                  className={`p-4 rounded-md border flex flex-col justify-between transition-all ${
                     isNeedsImp
                       ? 'bg-rose-50/40 dark:bg-rose-950/15 border-rose-200 dark:border-rose-900/40'
                       : isProf
@@ -2195,26 +2195,26 @@ Dựa theo chương trình Tin học GDPT 2018 (SGK Kết nối tri thức & Cá
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-2">
-                      <span className="px-2.5 py-1 rounded-md bg-[#2878C8] text-white font-black text-xs">
+                      <span className="px-2 py-0.5 rounded-[4px] bg-[#2878C8] text-white font-bold text-xs">
                         {t.topicId}
                       </span>
-                      <span className="text-xs font-bold text-gray-500">{t.statusLabel}</span>
+                      <span className="text-xs font-medium text-gray-500">{t.statusLabel}</span>
                     </div>
 
-                    <h4 className="font-bold text-sm sm:text-base text-gray-900 dark:text-white line-clamp-1">
+                    <h4 className="font-bold text-xs sm:text-sm text-gray-900 dark:text-white line-clamp-1">
                       {t.topicName}
                     </h4>
 
-                    <div className="mt-2 text-xs sm:text-sm text-gray-600 dark:text-gray-400">
+                    <div className="mt-1.5 text-xs text-gray-600 dark:text-gray-400">
                       Độ chính xác: <strong>{t.percentage}%</strong> ({t.totalCorrect}/{t.totalAnswered} câu)
                     </div>
                   </div>
 
-                  <div className="mt-5 pt-3.5 border-t border-gray-100 dark:border-[#2C2C2C] flex items-center gap-2">
+                  <div className="mt-4 pt-3 border-t border-gray-100 dark:border-[#2C2C2C] flex items-center gap-2">
                     <button
                       type="button"
                       onClick={() => onNavigateTopic(t.topicId)}
-                      className="flex-1 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 dark:bg-[#282828] text-gray-700 dark:text-gray-300 font-bold text-xs transition-colors"
+                      className="flex-1 py-1.5 rounded-md bg-gray-100 hover:bg-gray-200 dark:bg-[#282828] text-gray-700 dark:text-gray-300 font-bold text-xs transition-colors"
                     >
                       Lý thuyết
                     </button>
@@ -2224,7 +2224,7 @@ Dựa theo chương trình Tin học GDPT 2018 (SGK Kết nối tri thức & Cá
                         if (onStartTopicQuiz) onStartTopicQuiz(t.topicId, 10);
                         else onNavigateTopic(t.topicId);
                       }}
-                      className="flex-1 py-2 rounded-xl bg-[#2878C8] hover:bg-[#2068B0] text-white font-bold text-xs transition-colors shadow-xs"
+                      className="flex-1 py-1.5 rounded-md bg-[#2878C8] hover:bg-[#2068B0] text-white font-bold text-xs transition-colors shadow-xs"
                     >
                       Luyện 10 câu
                     </button>
