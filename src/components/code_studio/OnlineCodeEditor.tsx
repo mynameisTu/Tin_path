@@ -374,7 +374,7 @@ export const OnlineCodeEditor: React.FC<OnlineCodeEditorProps> = ({
       className={`flex flex-col ${
         isStandaloneFullscreen
           ? 'h-screen w-screen rounded-none border-0'
-          : 'h-[calc(100vh-110px)] min-h-[700px] rounded-3xl border border-slate-800'
+          : 'h-[calc(100vh-110px)] min-h-[700px] rounded-lg border border-slate-800'
       } bg-[#0B1120] overflow-hidden shadow-2xl`}
     >
       {/* Top IDE Bar */}
@@ -593,7 +593,7 @@ export const OnlineCodeEditor: React.FC<OnlineCodeEditorProps> = ({
                   </div>
 
                   {/* Problem Statement */}
-                  <div className="bg-slate-900/70 border border-slate-800 rounded-2xl p-4 space-y-2">
+                  <div className="bg-slate-900/70 border border-slate-800 rounded-lg p-4 space-y-2">
                     <h3 className="text-xs font-extrabold uppercase tracking-wider text-blue-400 flex items-center gap-1.5">
                       <BookOpen className="w-3.5 h-3.5" />
                       Nội dung bài toán
@@ -777,7 +777,7 @@ export const OnlineCodeEditor: React.FC<OnlineCodeEditorProps> = ({
               {problemTab === 'judge' && (
                 <div className="space-y-4">
                   {isJudging ? (
-                    <div className="p-8 rounded-2xl bg-slate-900/60 border border-slate-800 flex flex-col items-center justify-center text-center gap-3">
+                    <div className="p-8 rounded-lg bg-slate-900/60 border border-slate-800 flex flex-col items-center justify-center text-center gap-3">
                       <div className="w-8 h-8 border-2 border-emerald-400 border-t-transparent rounded-full animate-spin" />
                       <div className="text-sm font-bold text-white">
                         Hệ thống Online Judge đang chấm {problem.testCases?.length || 1} testcases...
@@ -787,7 +787,7 @@ export const OnlineCodeEditor: React.FC<OnlineCodeEditorProps> = ({
                       </p>
                     </div>
                   ) : !judgeResult ? (
-                    <div className="p-8 rounded-2xl bg-slate-900/50 border border-slate-800 text-center space-y-3">
+                    <div className="p-8 rounded-lg bg-slate-900/50 border border-slate-800 text-center space-y-3">
                       <Award className="w-10 h-10 text-emerald-400 mx-auto opacity-80" />
                       <div className="text-sm font-bold text-white">Chưa có lượt chấm bài nào</div>
                       <p className="text-xs text-slate-400 max-w-xs mx-auto">
@@ -804,7 +804,7 @@ export const OnlineCodeEditor: React.FC<OnlineCodeEditorProps> = ({
                     <>
                       {/* Verdict Summary Banner */}
                       <div
-                        className={`p-4 rounded-2xl border ${VERDICT_META[judgeResult.verdict].bg} ${
+                        className={`p-4 rounded-lg border ${VERDICT_META[judgeResult.verdict].bg} ${
                           VERDICT_META[judgeResult.verdict].border
                         } space-y-3`}
                       >
@@ -893,7 +893,7 @@ export const OnlineCodeEditor: React.FC<OnlineCodeEditorProps> = ({
 
                       {/* Selected Testcase I/O Diff Inspector */}
                       {selectedTestCase && (
-                        <div className="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-3">
+                        <div className="p-4 rounded-lg bg-slate-900/90 border border-slate-800 space-y-3">
                           <div className="flex items-center justify-between">
                             <span className="text-xs font-extrabold text-white">
                               Chi tiết {selectedTestCase.name} —{' '}
@@ -953,7 +953,7 @@ export const OnlineCodeEditor: React.FC<OnlineCodeEditorProps> = ({
                       )}
 
                       {/* Diagnostic Hint Card */}
-                      <div className="p-4 rounded-2xl bg-indigo-950/30 border border-indigo-500/30 space-y-2">
+                      <div className="p-4 rounded-lg bg-indigo-950/30 border border-indigo-500/30 space-y-2">
                         <div className="flex items-center gap-2 text-xs font-extrabold text-indigo-300">
                           <Sparkles className="w-4 h-4 text-indigo-400" />
                           Nhận xét & Chẩn đoán từ NTV-Judge AI
@@ -1213,7 +1213,7 @@ export const OnlineCodeEditor: React.FC<OnlineCodeEditorProps> = ({
                       </p>
                     </div>
                   ) : aiResponse ? (
-                    <div className="p-3.5 rounded-2xl bg-indigo-950/30 border border-indigo-500/30 text-slate-200 text-xs leading-relaxed whitespace-pre-wrap">
+                    <div className="p-3.5 rounded-lg bg-indigo-950/30 border border-indigo-500/30 text-slate-200 text-xs leading-relaxed whitespace-pre-wrap">
                       {aiResponse}
                     </div>
                   ) : (

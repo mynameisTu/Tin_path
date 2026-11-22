@@ -558,7 +558,7 @@ export default function App() {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-[#071626] text-white select-none">
         <div className="flex flex-col items-center gap-4">
-          <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-cyan-500 to-blue-600 animate-pulse flex items-center justify-center shadow-[0_0_30px_rgba(6,182,212,0.5)]">
+          <div className="w-16 h-16 rounded-lg bg-gradient-to-tr from-cyan-500 to-blue-600 animate-pulse flex items-center justify-center shadow-[0_0_30px_rgba(6,182,212,0.5)]">
             <img
               src="/images/logo/tinpath_logo.png"
               alt="TinPath Logo"
@@ -847,7 +847,7 @@ export default function App() {
       {/* 5. Detailed Ranking & Organization Modal */}
       {isLeaderboardOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4 md:p-6 overflow-y-auto">
-          <div className="bg-white dark:bg-[#1E1E1E] rounded-2xl w-full max-w-7xl 2xl:max-w-[95vw] p-4 sm:p-6 md:p-8 border border-gray-200 dark:border-[#333] shadow-2xl max-h-[94vh] overflow-y-auto">
+          <div className="bg-white dark:bg-[#1E1E1E] rounded-lg w-full max-w-7xl 2xl:max-w-[95vw] p-4 sm:p-6 md:p-8 border border-gray-200 dark:border-[#333] shadow-lg max-h-[94vh] overflow-y-auto">
             <Leaderboard
               currentUser={user}
               onClose={() => setIsLeaderboardOpen(false)}

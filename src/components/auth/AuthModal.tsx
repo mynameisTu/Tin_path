@@ -71,7 +71,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 flex items-center justify-center p-3 sm:p-5">
-      <div className="bg-white dark:bg-[#1E1E1E] rounded-2xl max-w-xl w-full border border-gray-200 dark:border-[#333333] shadow-2xl overflow-hidden">
+      <div className="bg-white dark:bg-[#1E1E1E] rounded-lg max-w-xl w-full border border-gray-200 dark:border-[#333333] shadow-lg overflow-hidden">
         {/* Header */}
         <div className="px-6 py-4 bg-[#202020] text-white flex items-center justify-between">
           <div className="flex items-center gap-3">

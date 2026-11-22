@@ -138,7 +138,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
       <div className="absolute -inset-2 bg-gradient-to-r from-blue-500/30 via-sky-400/20 to-indigo-500/30 rounded-[34px] blur-2xl opacity-60 -z-10" />
 
       {/* Thẻ đăng nhập chính */}
-      <div className="w-full bg-white/95 backdrop-blur-xl rounded-3xl shadow-[0_30px_80px_-10px_rgba(0,0,0,0.5),0_10px_30px_-5px_rgba(29,123,242,0.2)] border border-white/70 px-8 py-9 sm:px-10 sm:py-10 transition-all">
+      <div className="w-full bg-white/95 backdrop-blur-xl rounded-lg shadow-[0_30px_80px_-10px_rgba(0,0,0,0.5),0_10px_30px_-5px_rgba(29,123,242,0.2)] border border-white/70 px-8 py-9 sm:px-10 sm:py-10 transition-all">
 
         {/* Nút đóng / Về trang chủ (góc trên phải) */}
         <button
@@ -182,7 +182,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
           <label className="text-[11px] font-bold tracking-wider text-gray-500 uppercase block mb-2">
             ĐĂNG NHẬP VỚI TƯ CÁCH
           </label>
-          <div className="bg-[#f1f5f9] p-1 rounded-2xl grid grid-cols-2 gap-1">
+          <div className="bg-[#f1f5f9] p-1 rounded-lg grid grid-cols-2 gap-1">
             <button
               type="button"
               onClick={() => handleRoleChange('student')}

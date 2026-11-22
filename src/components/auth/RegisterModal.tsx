@@ -355,7 +355,7 @@ export const RegisterModal: React.FC<RegisterModalProps> = ({
         />
 
         {/* Modal Card chính */}
-        <div className="w-full bg-white/98 dark:bg-[#1E1E1E]/98 backdrop-blur-xl rounded-3xl shadow-[0_25px_60px_-15px_rgba(29,123,242,0.15),0_10px_30px_-5px_rgba(0,0,0,0.05)] border border-white/80 dark:border-white/10 overflow-hidden transition-all relative">
+        <div className="w-full bg-white/98 dark:bg-[#1E1E1E]/98 backdrop-blur-xl rounded-lg shadow-[0_25px_60px_-15px_rgba(29,123,242,0.15),0_10px_30px_-5px_rgba(0,0,0,0.05)] border border-white/80 dark:border-white/10 overflow-hidden transition-all relative">
           {/* Close button (ở mọi bước) */}
           <button
             type="button"
@@ -402,9 +402,9 @@ export const RegisterModal: React.FC<RegisterModalProps> = ({
                     setForm((f) => ({ ...f, role: 'student' }));
                     setStep('register');
                   }}
-                  className="group flex items-center gap-4 p-4 rounded-2xl border-2 border-gray-100 dark:border-gray-800 hover:border-blue-500 dark:hover:border-blue-500 hover:bg-blue-50/50 dark:hover:bg-blue-950/20 transition-all text-left cursor-pointer"
+                  className="group flex items-center gap-4 p-4 rounded-lg border-2 border-gray-100 dark:border-gray-800 hover:border-blue-500 dark:hover:border-blue-500 hover:bg-blue-50/50 dark:hover:bg-blue-950/20 transition-all text-left cursor-pointer"
                 >
-                  <div className="w-12 h-12 rounded-2xl bg-blue-100 dark:bg-blue-900/40 group-hover:bg-blue-600 flex items-center justify-center transition-colors shrink-0">
+                  <div className="w-12 h-12 rounded-lg bg-blue-100 dark:bg-blue-900/40 group-hover:bg-blue-600 flex items-center justify-center transition-colors shrink-0">
                     <GraduationCap className="w-6 h-6 text-blue-600 dark:text-blue-400 group-hover:text-white transition-colors" />
                   </div>
                   <div className="flex-1">
@@ -424,9 +424,9 @@ export const RegisterModal: React.FC<RegisterModalProps> = ({
                     setForm((f) => ({ ...f, role: 'teacher' }));
                     setStep('register');
                   }}
-                  className="group flex items-center gap-4 p-4 rounded-2xl border-2 border-gray-100 dark:border-gray-800 hover:border-emerald-500 dark:hover:border-emerald-500 hover:bg-emerald-50/50 dark:hover:bg-emerald-950/20 transition-all text-left cursor-pointer"
+                  className="group flex items-center gap-4 p-4 rounded-lg border-2 border-gray-100 dark:border-gray-800 hover:border-emerald-500 dark:hover:border-emerald-500 hover:bg-emerald-50/50 dark:hover:bg-emerald-950/20 transition-all text-left cursor-pointer"
                 >
-                  <div className="w-12 h-12 rounded-2xl bg-emerald-100 dark:bg-emerald-900/40 group-hover:bg-emerald-600 flex items-center justify-center transition-colors shrink-0">
+                  <div className="w-12 h-12 rounded-lg bg-emerald-100 dark:bg-emerald-900/40 group-hover:bg-emerald-600 flex items-center justify-center transition-colors shrink-0">
                     <BookOpen className="w-6 h-6 text-emerald-600 dark:text-emerald-400 group-hover:text-white transition-colors" />
                   </div>
                   <div className="flex-1">
@@ -480,7 +480,7 @@ export const RegisterModal: React.FC<RegisterModalProps> = ({
               {/* Header tiêu đề bước đăng ký */}
               <div className="flex items-center gap-3.5 mb-5">
                 <div
-                  className={`w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 border ${
+                  className={`w-12 h-12 rounded-lg flex items-center justify-center shrink-0 border ${
                     form.role === 'teacher'
                       ? 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-200 dark:border-emerald-800 text-emerald-600'
                       : 'bg-blue-50 dark:bg-blue-950/50 border-blue-200 dark:border-blue-800 text-blue-600'
@@ -681,7 +681,7 @@ export const RegisterModal: React.FC<RegisterModalProps> = ({
 
                   {/* Dropdown danh sách trường */}
                   {showSchoolDropdown && filteredSchools.length > 0 && (
-                    <div className="absolute left-0 right-0 top-full mt-1.5 bg-white dark:bg-[#222222] border border-gray-200 dark:border-gray-700 rounded-2xl shadow-xl z-50 max-h-48 overflow-y-auto p-1">
+                    <div className="absolute left-0 right-0 top-full mt-1.5 bg-white dark:bg-[#222222] border border-gray-200 dark:border-gray-700 rounded-lg shadow-xl z-50 max-h-48 overflow-y-auto p-1">
                       {filteredSchools.map((school) => (
                         <button
                           key={school}
@@ -782,7 +782,7 @@ export const RegisterModal: React.FC<RegisterModalProps> = ({
               </div>
 
               <div className="text-center mb-6">
-                <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-blue-50 dark:bg-blue-950/50 border border-blue-100 dark:border-blue-900 mb-3.5">
+                <div className="inline-flex items-center justify-center w-14 h-14 rounded-lg bg-blue-50 dark:bg-blue-950/50 border border-blue-100 dark:border-blue-900 mb-3.5">
                   <KeyRound className="w-7 h-7 text-blue-600 dark:text-blue-400" />
                 </div>
                 <h2 className="text-xl font-bold text-gray-900 dark:text-white">
@@ -809,7 +809,7 @@ export const RegisterModal: React.FC<RegisterModalProps> = ({
                     onChange={(e) =>
                       setField('otp', e.target.value.replace(/\D/g, '').slice(0, 6))
                     }
-                    className={`w-full py-3.5 text-center text-2xl font-bold tabular-nums tracking-[0.5em] rounded-2xl border-2 bg-white dark:bg-[#141414] text-gray-900 dark:text-white focus:outline-none focus:ring-2 transition-all ${
+                    className={`w-full py-3.5 text-center text-2xl font-bold tabular-nums tracking-[0.5em] rounded-lg border-2 bg-white dark:bg-[#141414] text-gray-900 dark:text-white focus:outline-none focus:ring-2 transition-all ${
                       errors.otp
                         ? 'border-red-400 bg-red-50 focus:ring-red-500/20'
                         : 'border-gray-200 dark:border-gray-700 focus:border-blue-500 focus:ring-blue-500/20'
@@ -826,7 +826,7 @@ export const RegisterModal: React.FC<RegisterModalProps> = ({
 
               {/* Gợi ý mã demo */}
               {mockOTP && (
-                <div className="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 mb-5 flex items-start gap-2.5 text-left">
+                <div className="p-3.5 rounded-md bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 mb-5 flex items-start gap-2.5 text-left">
                   <Shield className="w-4 h-4 text-amber-600 mt-0.5 shrink-0" />
                   <div>
                     <p className="text-[11px] font-bold text-amber-800 dark:text-amber-400 uppercase tracking-wider">
@@ -919,7 +919,7 @@ export const RegisterModal: React.FC<RegisterModalProps> = ({
                 <label className="text-[11px] font-bold tracking-wider text-gray-400 dark:text-gray-500 uppercase block mb-1.5">
                   ĐĂNG NHẬP VỚI TƯ CÁCH
                 </label>
-                <div className="bg-[#f1f5f9] dark:bg-[#2A2A2A] p-1 rounded-2xl grid grid-cols-2 gap-1">
+                <div className="bg-[#f1f5f9] dark:bg-[#2A2A2A] p-1 rounded-lg grid grid-cols-2 gap-1">
                   <button
                     type="button"
                     onClick={() => {
@@ -1047,7 +1047,7 @@ export const RegisterModal: React.FC<RegisterModalProps> = ({
           {/* ── BƯỚC 5: THÀNH CÔNG (SUCCESS) ── */}
           {step === 'success' && (
             <div className="p-9 text-center">
-              <div className="inline-flex items-center justify-center w-20 h-20 rounded-3xl bg-green-50 dark:bg-green-950/40 border border-green-200 dark:border-green-800 mb-5 text-green-500">
+              <div className="inline-flex items-center justify-center w-20 h-20 rounded-lg bg-green-50 dark:bg-green-950/40 border border-green-200 dark:border-green-800 mb-5 text-green-500">
                 <CheckCircle2 className="w-10 h-10" />
               </div>
               <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-1.5">

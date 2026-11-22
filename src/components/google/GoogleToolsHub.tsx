@@ -314,7 +314,7 @@ export const GoogleToolsHub: React.FC<GoogleToolsHubProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-black/70 flex items-center justify-center p-3 sm:p-5">
-      <div className="bg-white dark:bg-[#1E1E1E] rounded-2xl w-full max-w-6xl 2xl:max-w-7xl border border-gray-200 dark:border-[#333] shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+      <div className="bg-white dark:bg-[#1E1E1E] rounded-lg w-full max-w-6xl 2xl:max-w-7xl border border-gray-200 dark:border-[#333] shadow-lg overflow-hidden flex flex-col max-h-[92vh]">
         {/* Modal Header */}
         <div className="px-6 py-4 bg-[#202020] text-white flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">

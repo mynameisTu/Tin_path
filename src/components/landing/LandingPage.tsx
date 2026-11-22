@@ -309,7 +309,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               <div className="absolute w-[280px] h-[280px] rounded-full bg-blue-300/30 blur-[60px] pointer-events-none" />
 
               {/* Network Globe Background with smooth blend */}
-              <div className="absolute inset-0 rounded-3xl overflow-hidden opacity-40 pointer-events-none">
+              <div className="absolute inset-0 rounded-lg overflow-hidden opacity-40 pointer-events-none">
                 <img
                   src="/images/landing/network_globe_bg.png"
                   alt="Network Globe"
@@ -468,7 +468,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
             {/* 3 Core Values Cards */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-              <div className="p-5 sm:p-6 rounded-2xl bg-[#195b98]/75 hover:bg-[#1f6dae]/90 border border-cyan-300/25 hover:border-cyan-300/50 shadow-lg backdrop-blur-sm flex flex-col gap-4 group transition-all duration-300">
+              <div className="p-5 sm:p-6 rounded-lg bg-[#195b98]/75 hover:bg-[#1f6dae]/90 border border-cyan-300/25 hover:border-cyan-300/50 shadow-lg backdrop-blur-sm flex flex-col gap-4 group transition-all duration-300">
                 <div className="w-12 h-12 rounded-xl bg-cyan-400/20 border border-cyan-300/35 flex items-center justify-center text-cyan-200 shrink-0 group-hover:scale-105 transition-transform">
                   <span className="material-symbols-outlined text-[24px]">navigation</span>
                 </div>
@@ -483,7 +483,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 </div>
               </div>
 
-              <div className="p-5 sm:p-6 rounded-2xl bg-[#195b98]/75 hover:bg-[#1f6dae]/90 border border-cyan-300/25 hover:border-cyan-300/50 shadow-lg backdrop-blur-sm flex flex-col gap-4 group transition-all duration-300">
+              <div className="p-5 sm:p-6 rounded-lg bg-[#195b98]/75 hover:bg-[#1f6dae]/90 border border-cyan-300/25 hover:border-cyan-300/50 shadow-lg backdrop-blur-sm flex flex-col gap-4 group transition-all duration-300">
                 <div className="w-12 h-12 rounded-xl bg-cyan-400/20 border border-cyan-300/35 flex items-center justify-center text-cyan-200 shrink-0 group-hover:scale-105 transition-transform">
                   <span className="material-symbols-outlined text-[24px]">track_changes</span>
                 </div>
@@ -498,7 +498,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 </div>
               </div>
 
-              <div className="p-5 sm:p-6 rounded-2xl bg-[#195b98]/75 hover:bg-[#1f6dae]/90 border border-cyan-300/25 hover:border-cyan-300/50 shadow-lg backdrop-blur-sm flex flex-col gap-4 group transition-all duration-300">
+              <div className="p-5 sm:p-6 rounded-lg bg-[#195b98]/75 hover:bg-[#1f6dae]/90 border border-cyan-300/25 hover:border-cyan-300/50 shadow-lg backdrop-blur-sm flex flex-col gap-4 group transition-all duration-300">
                 <div className="w-12 h-12 rounded-xl bg-cyan-400/20 border border-cyan-300/35 flex items-center justify-center text-cyan-200 shrink-0 group-hover:scale-105 transition-transform">
                   <span className="material-symbols-outlined text-[24px]">monitoring</span>
                 </div>
@@ -527,7 +527,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              <div className="p-5 rounded-2xl bg-[#195b98]/75 hover:bg-[#1f6dae]/90 border border-cyan-300/25 hover:border-cyan-300/50 shadow-lg backdrop-blur-sm flex flex-col justify-between group transition-all duration-300">
+              <div className="p-5 rounded-lg bg-[#195b98]/75 hover:bg-[#1f6dae]/90 border border-cyan-300/25 hover:border-cyan-300/50 shadow-lg backdrop-blur-sm flex flex-col justify-between group transition-all duration-300">
                 <div className="w-10 h-10 rounded-xl bg-cyan-400/20 border border-cyan-300/35 flex items-center justify-center text-cyan-200 mb-3 group-hover:bg-cyan-400/30 transition-colors">
                   <span className="material-symbols-outlined text-[22px]">source</span>
                 </div>
@@ -541,7 +541,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 </div>
               </div>
 
-              <div className="p-5 rounded-2xl bg-[#195b98]/75 hover:bg-[#1f6dae]/90 border border-cyan-300/25 hover:border-cyan-300/50 shadow-lg backdrop-blur-sm flex flex-col justify-between group transition-all duration-300">
+              <div className="p-5 rounded-lg bg-[#195b98]/75 hover:bg-[#1f6dae]/90 border border-cyan-300/25 hover:border-cyan-300/50 shadow-lg backdrop-blur-sm flex flex-col justify-between group transition-all duration-300">
                 <div className="w-10 h-10 rounded-xl bg-cyan-400/20 border border-cyan-300/35 flex items-center justify-center text-cyan-200 mb-3 group-hover:bg-cyan-400/30 transition-colors">
                   <span className="material-symbols-outlined text-[22px]">category</span>
                 </div>
@@ -555,7 +555,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 </div>
               </div>
 
-              <div className="p-5 rounded-2xl bg-[#195b98]/75 hover:bg-[#1f6dae]/90 border border-cyan-300/25 hover:border-cyan-300/50 shadow-lg backdrop-blur-sm flex flex-col justify-between group transition-all duration-300">
+              <div className="p-5 rounded-lg bg-[#195b98]/75 hover:bg-[#1f6dae]/90 border border-cyan-300/25 hover:border-cyan-300/50 shadow-lg backdrop-blur-sm flex flex-col justify-between group transition-all duration-300">
                 <div className="w-10 h-10 rounded-xl bg-cyan-400/20 border border-cyan-300/35 flex items-center justify-center text-cyan-200 mb-3 group-hover:bg-cyan-400/30 transition-colors">
                   <span className="material-symbols-outlined text-[22px]">fact_check</span>
                 </div>
@@ -569,7 +569,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 </div>
               </div>
 
-              <div className="p-5 rounded-2xl bg-[#195b98]/75 hover:bg-[#1f6dae]/90 border border-cyan-300/25 hover:border-cyan-300/50 shadow-lg backdrop-blur-sm flex flex-col justify-between group transition-all duration-300">
+              <div className="p-5 rounded-lg bg-[#195b98]/75 hover:bg-[#1f6dae]/90 border border-cyan-300/25 hover:border-cyan-300/50 shadow-lg backdrop-blur-sm flex flex-col justify-between group transition-all duration-300">
                 <div className="w-10 h-10 rounded-xl bg-amber-400/20 border border-amber-300/35 flex items-center justify-center text-amber-200 mb-3 group-hover:bg-amber-400/30 transition-colors">
                   <span
                     className="material-symbols-outlined text-[22px]"
@@ -588,7 +588,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 </div>
               </div>
 
-              <div className="p-5 rounded-2xl bg-[#195b98]/75 hover:bg-[#1f6dae]/90 border border-cyan-300/25 hover:border-cyan-300/50 shadow-lg backdrop-blur-sm flex flex-col justify-between group transition-all duration-300">
+              <div className="p-5 rounded-lg bg-[#195b98]/75 hover:bg-[#1f6dae]/90 border border-cyan-300/25 hover:border-cyan-300/50 shadow-lg backdrop-blur-sm flex flex-col justify-between group transition-all duration-300">
                 <div className="w-10 h-10 rounded-xl bg-cyan-400/20 border border-cyan-300/35 flex items-center justify-center text-cyan-200 mb-3 group-hover:bg-cyan-400/30 transition-colors">
                   <span className="material-symbols-outlined text-[22px]">neurology</span>
                 </div>
@@ -602,7 +602,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 </div>
               </div>
 
-              <div className="p-5 rounded-2xl bg-[#195b98]/75 hover:bg-[#1f6dae]/90 border border-cyan-300/25 hover:border-cyan-300/50 shadow-lg backdrop-blur-sm flex flex-col justify-between group transition-all duration-300">
+              <div className="p-5 rounded-lg bg-[#195b98]/75 hover:bg-[#1f6dae]/90 border border-cyan-300/25 hover:border-cyan-300/50 shadow-lg backdrop-blur-sm flex flex-col justify-between group transition-all duration-300">
                 <div className="w-10 h-10 rounded-xl bg-cyan-400/20 border border-cyan-300/35 flex items-center justify-center text-cyan-200 mb-3 group-hover:bg-cyan-400/30 transition-colors">
                   <span className="material-symbols-outlined text-[22px]">leaderboard</span>
                 </div>
@@ -619,7 +619,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           </section>
 
           {/* 5. AI PERSONALIZED LEARNING */}
-          <section className="flex flex-col my-2 p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-[#2167a5] via-[#1b578c] to-[#164b7a] border border-cyan-300/40 shadow-2xl relative overflow-hidden">
+          <section className="flex flex-col my-2 p-6 sm:p-8 rounded-lg bg-gradient-to-br from-[#2167a5] via-[#1b578c] to-[#164b7a] border border-cyan-300/40 shadow-xl relative overflow-hidden">
             <div className="absolute -top-24 -right-24 w-80 h-80 bg-cyan-300/20 rounded-full blur-[80px] pointer-events-none" />
 
             <div className="inline-flex items-center gap-1.5 self-start px-3 py-1 rounded-full bg-cyan-400/20 border border-cyan-300/35 text-cyan-200 text-xs font-semibold mb-4">
@@ -709,7 +709,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             </p>
 
             <div className="flex flex-col gap-3.5">
-              <div className="p-4 sm:p-5 rounded-2xl bg-[#195b98]/75 hover:bg-[#1f6dae]/90 border border-cyan-300/25 hover:border-cyan-300/50 shadow-lg backdrop-blur-sm flex items-center gap-4 group transition-all duration-300">
+              <div className="p-4 sm:p-5 rounded-lg bg-[#195b98]/75 hover:bg-[#1f6dae]/90 border border-cyan-300/25 hover:border-cyan-300/50 shadow-lg backdrop-blur-sm flex items-center gap-4 group transition-all duration-300">
                 <div className="w-14 h-16 rounded-xl bg-cyan-400/20 border border-cyan-300/35 flex flex-col items-center justify-center shrink-0 p-1 text-center">
                   <span className="material-symbols-outlined text-cyan-200 text-[24px]">menu_book</span>
                   <span className="text-[10px] text-cyan-100 font-bold leading-tight mt-0.5">THPT 12</span>
@@ -732,7 +732,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 </button>
               </div>
 
-              <div className="p-4 sm:p-5 rounded-2xl bg-[#195b98]/75 hover:bg-[#1f6dae]/90 border border-cyan-300/25 hover:border-cyan-300/50 shadow-lg backdrop-blur-sm flex items-center gap-4 group transition-all duration-300">
+              <div className="p-4 sm:p-5 rounded-lg bg-[#195b98]/75 hover:bg-[#1f6dae]/90 border border-cyan-300/25 hover:border-cyan-300/50 shadow-lg backdrop-blur-sm flex items-center gap-4 group transition-all duration-300">
                 <div className="w-14 h-16 rounded-xl bg-cyan-400/20 border border-cyan-300/35 flex flex-col items-center justify-center shrink-0 p-1 text-center">
                   <span className="material-symbols-outlined text-cyan-200 text-[24px]">terminal</span>
                   <span className="text-[10px] text-cyan-100 font-bold leading-tight mt-0.5">ICT 12</span>
@@ -755,7 +755,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 </button>
               </div>
 
-              <div className="p-4 sm:p-5 rounded-2xl bg-[#195b98]/75 hover:bg-[#1f6dae]/90 border border-cyan-300/25 hover:border-cyan-300/50 shadow-lg backdrop-blur-sm flex items-center gap-4 group transition-all duration-300">
+              <div className="p-4 sm:p-5 rounded-lg bg-[#195b98]/75 hover:bg-[#1f6dae]/90 border border-cyan-300/25 hover:border-cyan-300/50 shadow-lg backdrop-blur-sm flex items-center gap-4 group transition-all duration-300">
                 <div className="w-14 h-16 rounded-xl bg-cyan-400/20 border border-cyan-300/35 flex flex-col items-center justify-center shrink-0 p-1 text-center">
                   <span className="material-symbols-outlined text-cyan-200 text-[24px]">code</span>
                   <span className="text-[10px] text-cyan-100 font-bold leading-tight mt-0.5">CS 12</span>
@@ -778,7 +778,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 </button>
               </div>
 
-              <div className="p-4 sm:p-5 rounded-2xl bg-[#195b98]/75 hover:bg-[#1f6dae]/90 border border-cyan-300/25 hover:border-cyan-300/50 shadow-lg backdrop-blur-sm flex items-center gap-4 group transition-all duration-300">
+              <div className="p-4 sm:p-5 rounded-lg bg-[#195b98]/75 hover:bg-[#1f6dae]/90 border border-cyan-300/25 hover:border-cyan-300/50 shadow-lg backdrop-blur-sm flex items-center gap-4 group transition-all duration-300">
                 <div className="w-14 h-16 rounded-xl bg-amber-400/20 border border-amber-300/35 flex flex-col items-center justify-center shrink-0 p-1 text-center">
                   <span
                     className="material-symbols-outlined text-amber-300 text-[24px]"
@@ -821,7 +821,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
               {/* Role 1 */}
-              <div className="p-5 sm:p-6 rounded-2xl bg-[#195b98]/75 hover:bg-[#1f6dae]/90 border border-cyan-300/25 hover:border-cyan-300/50 shadow-lg backdrop-blur-sm flex flex-col gap-3.5 group transition-all duration-300">
+              <div className="p-5 sm:p-6 rounded-lg bg-[#195b98]/75 hover:bg-[#1f6dae]/90 border border-cyan-300/25 hover:border-cyan-300/50 shadow-lg backdrop-blur-sm flex flex-col gap-3.5 group transition-all duration-300">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
                     <span className="w-9 h-9 rounded-xl bg-cyan-400/20 border border-cyan-300/35 flex items-center justify-center text-cyan-200">
@@ -852,7 +852,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               </div>
 
               {/* Role 2 */}
-              <div className="p-5 sm:p-6 rounded-2xl bg-[#195b98]/75 hover:bg-[#1f6dae]/90 border border-cyan-300/25 hover:border-cyan-300/50 shadow-lg backdrop-blur-sm flex flex-col gap-3.5 group transition-all duration-300">
+              <div className="p-5 sm:p-6 rounded-lg bg-[#195b98]/75 hover:bg-[#1f6dae]/90 border border-cyan-300/25 hover:border-cyan-300/50 shadow-lg backdrop-blur-sm flex flex-col gap-3.5 group transition-all duration-300">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
                     <span className="w-9 h-9 rounded-xl bg-cyan-400/20 border border-cyan-300/35 flex items-center justify-center text-cyan-200">
@@ -883,7 +883,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               </div>
 
               {/* Role 3 */}
-              <div className="p-5 sm:p-6 rounded-2xl bg-[#195b98]/75 hover:bg-[#1f6dae]/90 border border-cyan-300/25 hover:border-cyan-300/50 shadow-lg backdrop-blur-sm flex flex-col gap-3.5 group transition-all duration-300">
+              <div className="p-5 sm:p-6 rounded-lg bg-[#195b98]/75 hover:bg-[#1f6dae]/90 border border-cyan-300/25 hover:border-cyan-300/50 shadow-lg backdrop-blur-sm flex flex-col gap-3.5 group transition-all duration-300">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
                     <span className="w-9 h-9 rounded-xl bg-cyan-400/20 border border-cyan-300/35 flex items-center justify-center text-cyan-200">
@@ -1044,11 +1044,11 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           {/* 10. FINAL CTA & FOOTER */}
           <section className="flex flex-col py-2 scroll-mt-28" id="cta-footer">
             {/* Big CTA Card — deep sapphire navy */}
-            <div className="p-8 sm:p-12 rounded-3xl bg-gradient-to-br from-[#0e243f] via-[#0a1c33] to-[#071426] border border-blue-500/30 shadow-2xl text-center flex flex-col items-center gap-4 mb-12 relative overflow-hidden">
+            <div className="p-8 sm:p-12 rounded-lg bg-gradient-to-br from-[#0e243f] via-[#0a1c33] to-[#071426] border border-blue-500/30 shadow-xl text-center flex flex-col items-center gap-4 mb-12 relative overflow-hidden">
               <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 bg-blue-500/10 rounded-full blur-[100px] pointer-events-none" />
               <div className="absolute bottom-0 right-0 w-64 h-64 bg-cyan-500/8 rounded-full blur-[80px] pointer-events-none" />
 
-              <div className="w-14 h-14 rounded-2xl bg-blue-500/20 border border-blue-400/30 flex items-center justify-center text-blue-300 mb-1 shadow-lg">
+              <div className="w-14 h-14 rounded-lg bg-blue-500/20 border border-blue-400/30 flex items-center justify-center text-blue-300 mb-1 shadow-lg">
                 <span className="material-symbols-outlined text-[32px]">stars</span>
               </div>
               <h3 className="text-2xl sm:text-3xl lg:text-4xl text-white font-extrabold max-w-2xl">
@@ -1136,7 +1136,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#0b1424] border border-slate-800 flex flex-col gap-1.5">
+              <div className="p-4 rounded-lg bg-[#0b1424] border border-slate-800 flex flex-col gap-1.5">
                 <span className="text-slate-300 font-semibold text-xs">Ghi chú học thuật &amp; Bản quyền:</span>
                 <p className="text-[11px] text-slate-500 leading-relaxed">
                   Nội dung kiến thức, câu hỏi trắc nghiệm và đề luyện được biên soạn, chọn lọc phục vụ mục đích học tập phi

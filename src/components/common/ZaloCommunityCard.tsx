@@ -103,7 +103,7 @@ export const ZaloCommunityCard: React.FC<ZaloCommunityCardProps> = ({ compact = 
           onClick={() => setIsZoomOpen(false)}
         >
           <div
-            className="bg-white dark:bg-[#1E1E1E] rounded-2xl max-w-xs w-full p-6 border border-gray-200 dark:border-[#333] shadow-2xl space-y-4 text-center"
+            className="bg-white dark:bg-[#1E1E1E] rounded-lg max-w-xs w-full p-5 border border-gray-200 dark:border-[#333] shadow-lg space-y-4 text-center"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between pb-3 border-b border-gray-100 dark:border-[#2C2C2C]">

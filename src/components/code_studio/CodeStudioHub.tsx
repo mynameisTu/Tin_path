@@ -1,4 +1,4 @@
-﻿import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import {
   Code2,
   Search,
@@ -227,7 +227,7 @@ export const CodeStudioHub: React.FC<CodeStudioHubProps> = ({ onNavigateTab }) =
       {/* ================= SECTION 1: TOP HERO BANNER ================= */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
         {/* Left Hero Card */}
-        <div className="lg:col-span-7 bg-gradient-to-br from-[#1E40AF] via-[#2563EB] to-[#3B82F6] rounded-2xl p-6 sm:p-7 text-white shadow-lg flex flex-col justify-between relative overflow-hidden">
+        <div className="lg:col-span-7 bg-gradient-to-br from-[#1E40AF] via-[#2563EB] to-[#3B82F6] rounded-lg p-6 sm:p-7 text-white shadow-lg flex flex-col justify-between relative overflow-hidden">
           <div className="absolute -top-12 -right-12 w-48 h-48 bg-white/10 rounded-full blur-2xl pointer-events-none" />
 
           <div className="space-y-3 relative z-10">
@@ -269,7 +269,7 @@ export const CodeStudioHub: React.FC<CodeStudioHubProps> = ({ onNavigateTab }) =
         </div>
 
         {/* Right Code Studio Preview Card */}
-        <div className="lg:col-span-5 bg-[#0D131F] rounded-2xl border border-gray-800 p-5 text-white shadow-lg flex flex-col justify-between">
+        <div className="lg:col-span-5 bg-[#0D131F] rounded-lg border border-gray-800 p-5 text-white shadow-lg flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between pb-3 border-b border-gray-800">
               <div className="flex items-center gap-2">
@@ -339,7 +339,7 @@ int main() {
       </div>
 
       {/* ================= SECTION 2: CATEGORY FILTER TABS ================= */}
-      <div className="bg-white dark:bg-[#131B29] rounded-2xl border border-gray-200 dark:border-[#1E293B] p-2.5 shadow-xs flex flex-col md:flex-row items-center justify-between gap-3">
+      <div className="bg-white dark:bg-[#131B29] rounded-lg border border-gray-200 dark:border-[#1E293B] p-2.5 shadow-xs flex flex-col md:flex-row items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-1.5 w-full md:w-auto">
           <button
             onClick={() => setActiveCategoryTab('all')}
@@ -435,7 +435,7 @@ int main() {
       {/* ================= SECTION 3: MAIN 2-COLUMN LAYOUT ================= */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left Column: Problem Table (8 cols) */}
-        <div className="lg:col-span-8 bg-white dark:bg-[#131B29] rounded-2xl border border-gray-200 dark:border-[#1E293B] shadow-xs overflow-hidden">
+        <div className="lg:col-span-8 bg-white dark:bg-[#131B29] rounded-lg border border-gray-200 dark:border-[#1E293B] shadow-xs overflow-hidden">
           <div className="px-5 py-4 border-b border-gray-100 dark:border-[#1E293B] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               <span className="font-bold text-gray-900 dark:text-white text-sm sm:text-base">
@@ -656,7 +656,7 @@ int main() {
         {/* Right Column: Search Filters & Widgets (4 cols) */}
         <div className="lg:col-span-4 space-y-5">
           {/* Card: Bộ Lọc Tìm Kiếm */}
-          <div className="bg-white dark:bg-[#131B29] rounded-2xl border border-gray-200 dark:border-[#1E293B] p-5 shadow-xs space-y-4">
+          <div className="bg-white dark:bg-[#131B29] rounded-lg border border-gray-200 dark:border-[#1E293B] p-5 shadow-xs space-y-4">
             <div className="flex items-center gap-2 pb-2 border-b border-gray-100 dark:border-[#1E293B]">
               <Filter className="w-4 h-4 text-blue-600 dark:text-blue-400" />
               <h3 className="font-bold text-gray-900 dark:text-white text-sm uppercase tracking-wide">
@@ -749,7 +749,7 @@ int main() {
           </div>
 
           {/* Card: TIN HỌC TQT AI Widget */}
-          <div className="bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-950/30 dark:to-indigo-950/30 rounded-2xl border border-blue-200/80 dark:border-blue-900/40 p-4 shadow-xs flex items-center justify-between">
+          <div className="bg-blue-50/60 dark:bg-blue-950/30 rounded-lg border border-blue-200/80 dark:border-blue-900/40 p-4 shadow-xs flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold shadow-xs">
                 <Bot className="w-5 h-5" />
@@ -774,7 +774,7 @@ int main() {
           </div>
 
           {/* Card: TIẾN ĐỘ LUYỆN TẬP ONLINE JUDGE */}
-          <div className="bg-white dark:bg-[#131B29] rounded-2xl border border-gray-200 dark:border-[#1E293B] p-5 shadow-xs space-y-3">
+          <div className="bg-white dark:bg-[#131B29] rounded-lg border border-gray-200 dark:border-[#1E293B] p-5 shadow-xs space-y-3">
             <div className="flex items-center justify-between">
               <h4 className="font-bold text-xs uppercase text-gray-500 tracking-wider">
                 TIẾN ĐỘ CHẤM BÀI (AC)
