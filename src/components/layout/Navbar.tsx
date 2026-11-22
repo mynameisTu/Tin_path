@@ -111,7 +111,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 )
               }
               className="flex items-center gap-2.5 h-full focus:outline-none hover:opacity-95 transition-opacity pr-2"
-              title="TinPath - VNOI Online Judge Edition"
+              title="TinPath - Nền tảng Ôn thi Tin học THPT"
             >
               {/* TinPath Official Logo Emblem */}
               <img

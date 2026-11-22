@@ -257,11 +257,6 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                   <AlertCircle className="w-5 h-5 text-amber-500" />
                   Học sinh cần hỗ trợ bổ sung
                 </h3>
-                {isDemo && (
-                  <span className="text-[11px] px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 font-medium">
-                    Minh họa
-                  </span>
-                )}
               </div>
 
               {!isDemo && (classrooms.length === 0 || totalStudents === 0) ? (
@@ -454,11 +449,6 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
             <div className="p-5 rounded-xl border border-gray-200 dark:border-[#333] bg-gray-50 dark:bg-[#252525] text-sm space-y-3">
               <div className="flex items-center justify-between">
                 <h4 className="font-bold text-gray-900 dark:text-white text-base">Phân bố điểm thi thử gần nhất:</h4>
-                {isDemo && (
-                  <span className="text-[11px] px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 font-medium">
-                    Dữ liệu minh họa
-                  </span>
-                )}
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
                 <div className="p-3 rounded-lg bg-white dark:bg-[#1A1A1A] border border-gray-200 dark:border-[#333]">

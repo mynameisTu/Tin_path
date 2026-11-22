@@ -487,9 +487,6 @@ export const Leaderboard: React.FC<LeaderboardProps> = ({
               <h2 className="text-lg sm:text-xl font-bold tracking-tight text-gray-900 dark:text-white">
                 Bảng xếp hạng & Thi đua học tập
               </h2>
-              <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 font-semibold border border-amber-300 dark:border-amber-800">
-                Dữ liệu minh họa hệ thống VNOI
-              </span>
             </div>
             <p className="text-[13px] text-gray-600 dark:text-gray-400 mt-0.5">
               Phong trào thi đua học tập và ôn thi tốt nghiệp THPT môn Tin học tỉnh Quảng Ngãi
