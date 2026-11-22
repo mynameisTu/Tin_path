@@ -62,7 +62,7 @@ interface TopicLearningProps {
 const TopicIllustration: React.FC<{ topicId: SubjectTopicId }> = ({ topicId }) => {
   if (topicId === '12A') {
     return (
-      <div className="p-5 sm:p-7 rounded-2xl bg-gradient-to-br from-blue-50 via-sky-50 to-indigo-50 dark:from-[#1A2333] dark:via-[#151D2A] dark:to-[#1E1E2E] border border-blue-200/80 dark:border-blue-900/40 my-4 shadow-sm">
+      <div className="p-4 sm:p-5 rounded-md bg-blue-50/60 dark:bg-blue-950/20 border border-blue-200/80 dark:border-blue-900/40 my-4">
         <div className="flex items-center gap-2.5 mb-4 text-sm font-bold text-[#2878C8] dark:text-[#60A5FA] uppercase tracking-wider">
           <Cpu className="w-5 h-5" /> Sơ đồ minh hoạ: 5 Đặc trưng cốt lõi của Trí tuệ Nhân tạo (AI)
         </div>
@@ -86,7 +86,7 @@ const TopicIllustration: React.FC<{ topicId: SubjectTopicId }> = ({ topicId }) =
 
   if (topicId === '12B') {
     return (
-      <div className="p-5 sm:p-7 rounded-2xl bg-gradient-to-br from-blue-50/70 via-sky-50/50 to-indigo-50/70 dark:from-[#1A2333] dark:via-[#151D2A] dark:to-[#1E1E2E] border border-blue-200/80 dark:border-blue-900/40 shadow-sm space-y-4">
+      <div className="p-4 sm:p-5 rounded-md bg-blue-50/60 dark:bg-blue-950/20 border border-blue-200/80 dark:border-blue-900/40 space-y-4">
         <div className="flex items-center gap-2.5 text-sm font-bold text-[#2878C8] dark:text-[#60A5FA] uppercase tracking-wider">
           <Network className="w-5 h-5" /> Mô hình cấu trúc mạng LAN kết nối Internet qua Router & Switch
         </div>
@@ -118,7 +118,7 @@ const TopicIllustration: React.FC<{ topicId: SubjectTopicId }> = ({ topicId }) =
 
   if (topicId === '12D') {
     return (
-      <div className="p-5 sm:p-7 rounded-2xl bg-gradient-to-br from-blue-50 via-sky-50 to-indigo-50 dark:from-[#1A2333] dark:via-[#151D2A] dark:to-[#1E1E2E] border border-blue-200/80 dark:border-blue-900/40 my-4 shadow-sm">
+      <div className="p-4 sm:p-5 rounded-md bg-blue-50/60 dark:bg-blue-950/20 border border-blue-200/80 dark:border-blue-900/40 my-4">
         <div className="flex items-center gap-2.5 mb-4 text-sm font-bold text-[#2878C8] dark:text-[#60A5FA] uppercase tracking-wider">
           <ShieldCheck className="w-5 h-5" /> Nguyên tắc 5 KHÔNG ứng xử nhân văn & Tuân thủ Luật An ninh mạng
         </div>
@@ -150,7 +150,7 @@ const TopicIllustration: React.FC<{ topicId: SubjectTopicId }> = ({ topicId }) =
 
   if (topicId === '12F') {
     return (
-      <div className="p-5 sm:p-7 rounded-2xl bg-gradient-to-br from-blue-50 via-sky-50 to-indigo-50 dark:from-[#1A2333] dark:via-[#151D2A] dark:to-[#1E1E2E] border border-blue-200/80 dark:border-blue-900/40 my-4 shadow-sm">
+      <div className="p-4 sm:p-5 rounded-md bg-blue-50/60 dark:bg-blue-950/20 border border-blue-200/80 dark:border-blue-900/40 my-4">
         <div className="flex items-center gap-2.5 mb-4 text-sm font-bold text-[#2878C8] dark:text-[#60A5FA] uppercase tracking-wider">
           <Globe className="w-5 h-5" /> Mô hình hộp CSS Box Model (4 Lớp từ ngoài vào trong)
         </div>
@@ -172,7 +172,7 @@ const TopicIllustration: React.FC<{ topicId: SubjectTopicId }> = ({ topicId }) =
 
   if (topicId === '11F') {
     return (
-      <div className="p-5 sm:p-7 rounded-2xl bg-gradient-to-br from-blue-50 via-sky-50 to-indigo-50 dark:from-[#1A2333] dark:via-[#151D2A] dark:to-[#1E1E2E] border border-blue-200/80 dark:border-blue-900/40 my-4 shadow-sm">
+      <div className="p-4 sm:p-5 rounded-md bg-blue-50/60 dark:bg-blue-950/20 border border-blue-200/80 dark:border-blue-900/40 my-4">
         <div className="flex items-center gap-2.5 mb-4 text-sm font-bold text-[#2878C8] dark:text-[#60A5FA] uppercase tracking-wider">
           <Database className="w-5 h-5" /> Liên kết CSDL Quan hệ: Khoá chính (Primary Key) và Khoá ngoại (Foreign Key)
         </div>
@@ -204,7 +204,7 @@ const TopicIllustration: React.FC<{ topicId: SubjectTopicId }> = ({ topicId }) =
 
   if (topicId === '11F_CS') {
     return (
-      <div className="p-5 sm:p-7 rounded-2xl bg-gradient-to-br from-blue-50 via-sky-50 to-indigo-50 dark:from-[#1A2333] dark:via-[#151D2A] dark:to-[#1E1E2E] border border-blue-200/80 dark:border-blue-900/40 my-4 shadow-sm">
+      <div className="p-4 sm:p-5 rounded-md bg-blue-50/60 dark:bg-blue-950/20 border border-blue-200/80 dark:border-blue-900/40 my-4">
         <div className="flex items-center gap-2.5 mb-4 text-sm font-bold text-[#2878C8] dark:text-[#60A5FA] uppercase tracking-wider">
           <Binary className="w-5 h-5" /> So sánh độ phức tạp thuật toán tìm kiếm và sắp xếp
         </div>
@@ -232,7 +232,7 @@ const TopicIllustration: React.FC<{ topicId: SubjectTopicId }> = ({ topicId }) =
 
   if (topicId === '10_PYTHON') {
     return (
-      <div className="p-5 sm:p-7 rounded-2xl bg-gradient-to-br from-emerald-50 via-teal-50 to-blue-50 dark:from-[#0D1F1A] dark:via-[#0F1B2A] dark:to-[#111A24] border border-emerald-200/80 dark:border-emerald-900/40 my-4 shadow-sm">
+      <div className="p-4 sm:p-5 rounded-md bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-200/80 dark:border-emerald-900/40 my-4">
         <div className="flex items-center gap-2.5 mb-4 text-sm font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider">
           <Terminal className="w-5 h-5" /> Sơ đồ 6 Trụ cột Nền tảng của Lập trình Python (Lớp 10 & Note Ôn tập)
         </div>
@@ -585,7 +585,7 @@ export const TopicLearning: React.FC<TopicLearningProps> = ({
       {/* ========================================================================= */}
       {/* TOP HEADER: SWITCHER BETWEEN CATALOG VIEW & LESSON VIEW */}
       {/* ========================================================================= */}
-      <div className="bg-white dark:bg-[#1E1E1E] rounded-2xl border border-gray-200 dark:border-[#333] p-4 sm:p-5 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-white dark:bg-[#1E1E1E] rounded-lg border border-gray-200 dark:border-[#333] p-4 sm:p-5 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
           <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#2878C8] to-[#1D7BF2] text-white flex items-center justify-center shrink-0 shadow-xs">
             <BookOpen className="w-6 h-6" />
@@ -595,7 +595,7 @@ export const TopicLearning: React.FC<TopicLearningProps> = ({
               <h1 className="text-lg sm:text-xl font-black text-gray-900 dark:text-white tracking-tight">
                 Danh Sách Bài Học & Chuyên Đề
               </h1>
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-50 text-[#2878C8] dark:bg-blue-950/80 dark:text-[#60A5FA] border border-blue-200 dark:border-blue-900/60 uppercase">
+              <span className="px-2.5 py-0.5 rounded-[4px] text-[11px] font-bold bg-blue-50 text-[#2878C8] dark:bg-blue-950/80 dark:text-[#60A5FA] border border-blue-200 dark:border-blue-900/60 uppercase">
                 GDPT 2018 · THPT 2026
               </span>
             </div>
@@ -714,7 +714,7 @@ export const TopicLearning: React.FC<TopicLearningProps> = ({
           </div>
 
           {/* Filter & Search Bar */}
-          <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#1E1E1E] border border-gray-200 dark:border-[#333] shadow-xs space-y-4">
+          <div className="p-4 sm:p-5 rounded-lg bg-white dark:bg-[#1E1E1E] border border-gray-200 dark:border-[#333] shadow-xs space-y-4">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-3.5">
               {/* Search box */}
               <div className="relative flex-1">
@@ -811,7 +811,7 @@ export const TopicLearning: React.FC<TopicLearningProps> = ({
 
           {/* Empty search notice */}
           {filteredTopics.length === 0 && (
-            <div className="p-12 text-center rounded-2xl bg-white dark:bg-[#1E1E1E] border border-gray-200 dark:border-[#333] space-y-3">
+            <div className="p-12 text-center rounded-lg bg-white dark:bg-[#1E1E1E] border border-gray-200 dark:border-[#333] space-y-3">
               <BookOpen className="w-10 h-10 text-gray-300 dark:text-gray-600 mx-auto" />
               <h3 className="text-base font-bold text-gray-800 dark:text-gray-200">
                 Không tìm thấy bài học nào phù hợp với bộ lọc
@@ -845,7 +845,7 @@ export const TopicLearning: React.FC<TopicLearningProps> = ({
                     KHỐI LỚP 12 · TRỌNG TÂM THI TỐT NGHIỆP THPT (~85% ĐỀ THI)
                   </h2>
                 </div>
-                <span className="text-xs font-bold text-[#2878C8] bg-blue-50 dark:bg-blue-950/60 px-2.5 py-0.5 rounded-full">
+                <span className="text-xs font-bold text-[#2878C8] bg-blue-50 dark:bg-blue-950/60 px-2.5 py-0.5 rounded-[4px]">
                   {grade12Topics.length} chuyên đề
                 </span>
               </div>
@@ -856,7 +856,7 @@ export const TopicLearning: React.FC<TopicLearningProps> = ({
                   return (
                     <div
                       key={topic.id}
-                      className="bg-white dark:bg-[#1E1E1E] rounded-2xl border border-gray-200 dark:border-[#333] hover:border-[#2878C8]/60 dark:hover:border-[#2878C8]/60 transition-all duration-200 p-5 shadow-xs hover:shadow-md flex flex-col justify-between group space-y-4"
+                      className="bg-white dark:bg-[#1E1E1E] rounded-lg border border-gray-200 dark:border-[#333] hover:border-[#2878C8]/60 dark:hover:border-[#2878C8]/60 transition-all duration-200 p-4 sm:p-5 shadow-xs hover:shadow-md flex flex-col justify-between group space-y-4"
                     >
                       <div className="space-y-3">
                         {/* Badges row */}
@@ -945,7 +945,7 @@ export const TopicLearning: React.FC<TopicLearningProps> = ({
                     KHỐI LỚP 11 · CƠ SỞ NÂNG CAO (CSDL, HỆ ĐIỀU HÀNH & THUẬT TOÁN)
                   </h2>
                 </div>
-                <span className="text-xs font-bold text-purple-600 dark:text-purple-400 bg-purple-50 dark:bg-purple-950/60 px-2.5 py-0.5 rounded-full">
+                <span className="text-xs font-bold text-purple-600 dark:text-purple-400 bg-purple-50 dark:bg-purple-950/60 px-2.5 py-0.5 rounded-[4px]">
                   {grade11Topics.length} chuyên đề
                 </span>
               </div>
@@ -956,7 +956,7 @@ export const TopicLearning: React.FC<TopicLearningProps> = ({
                   return (
                     <div
                       key={topic.id}
-                      className="bg-white dark:bg-[#1E1E1E] rounded-2xl border border-gray-200 dark:border-[#333] hover:border-purple-500/60 transition-all duration-200 p-5 shadow-xs hover:shadow-md flex flex-col justify-between group space-y-4"
+                      className="bg-white dark:bg-[#1E1E1E] rounded-lg border border-gray-200 dark:border-[#333] hover:border-purple-500/60 transition-all duration-200 p-4 sm:p-5 shadow-xs hover:shadow-md flex flex-col justify-between group space-y-4"
                     >
                       <div className="space-y-3">
                         <div className="flex items-center justify-between gap-2">
@@ -1040,7 +1040,7 @@ export const TopicLearning: React.FC<TopicLearningProps> = ({
                     KHỐI LỚP 10 · NỀN TẢNG LẬP TRÌNH PYTHON & THUẬT TOÁN CƠ BẢN
                   </h2>
                 </div>
-                <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-0.5 rounded-full">
+                <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-0.5 rounded-[4px]">
                   {grade10Topics.length} chuyên đề
                 </span>
               </div>
@@ -1051,7 +1051,7 @@ export const TopicLearning: React.FC<TopicLearningProps> = ({
                   return (
                     <div
                       key={topic.id}
-                      className="bg-white dark:bg-[#1E1E1E] rounded-2xl border border-gray-200 dark:border-[#333] hover:border-emerald-500/60 transition-all duration-200 p-5 shadow-xs hover:shadow-md flex flex-col justify-between group space-y-4"
+                      className="bg-white dark:bg-[#1E1E1E] rounded-lg border border-gray-200 dark:border-[#333] hover:border-emerald-500/60 transition-all duration-200 p-4 sm:p-5 shadow-xs hover:shadow-md flex flex-col justify-between group space-y-4"
                     >
                       <div className="space-y-3">
                         <div className="flex items-center justify-between gap-2">
@@ -1124,7 +1124,7 @@ export const TopicLearning: React.FC<TopicLearningProps> = ({
       {viewLayout === 'lesson' && (
         <div className="space-y-5">
           {/* Top Sticky Breadcrumb & Topic Selector Bar */}
-          <div className="p-3.5 sm:p-4 rounded-2xl bg-white dark:bg-[#1E1E1E] border border-gray-200 dark:border-[#333] shadow-xs flex flex-wrap items-center justify-between gap-3 sticky top-18 z-20 backdrop-blur-md bg-white/95 dark:bg-[#1E1E1E]/95">
+          <div className="p-3.5 sm:p-4 rounded-lg bg-white dark:bg-[#1E1E1E] border border-gray-200 dark:border-[#333] shadow-xs flex flex-wrap items-center justify-between gap-3 sticky top-18 z-20 backdrop-blur-md bg-white/95 dark:bg-[#1E1E1E]/95">
             <div className="flex items-center gap-2.5 flex-wrap">
               <button
                 onClick={() => setViewLayout('catalog')}
@@ -1201,7 +1201,7 @@ export const TopicLearning: React.FC<TopicLearningProps> = ({
           </div>
 
           {/* Lesson Header Banner */}
-          <div className="bg-white dark:bg-[#1E1E1E] rounded-2xl border border-gray-200 dark:border-[#333] p-4 sm:p-5 shadow-xs space-y-3">
+          <div className="bg-white dark:bg-[#1E1E1E] rounded-lg border border-gray-200 dark:border-[#333] p-4 sm:p-5 shadow-xs space-y-3">
             <div className="flex items-center gap-2 flex-wrap">
               <span className="px-2.5 py-0.5 rounded-lg bg-blue-50 text-[#2878C8] dark:bg-blue-950/60 dark:text-[#60A5FA] font-bold text-xs">
                 {activeTopic.code}
@@ -1232,7 +1232,7 @@ export const TopicLearning: React.FC<TopicLearningProps> = ({
           {/* ========================================================================= */}
           {/* 4 SUB-TABS: CHIA NHỎ NỘI DUNG, LOẠI BỎ TRIỆT ĐỂ CHỮ DÀY ĐẶC */}
           {/* ========================================================================= */}
-          <div className="sticky top-32 z-10 bg-white/90 dark:bg-[#1E1E1E]/90 backdrop-blur-md p-1.5 rounded-2xl border border-gray-200 dark:border-[#333] shadow-xs flex items-center gap-1 overflow-x-auto">
+          <div className="sticky top-32 z-10 bg-white/90 dark:bg-[#1E1E1E]/90 backdrop-blur-md p-1.5 rounded-md border border-gray-200 dark:border-[#333] shadow-xs flex items-center gap-1 overflow-x-auto">
             <button
               onClick={() => setLessonSubTab('theory')}
               className={`flex-1 min-w-[130px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 ${
@@ -1291,7 +1291,7 @@ export const TopicLearning: React.FC<TopicLearningProps> = ({
               {activeTopic.mainSections?.map((sec) => (
                 <section
                   key={sec.id}
-                  className="bg-white dark:bg-[#1E1E1E] rounded-2xl border border-gray-200/90 dark:border-[#333] p-5 sm:p-6 shadow-xs space-y-4"
+                  className="bg-white dark:bg-[#1E1E1E] rounded-lg border border-gray-200/90 dark:border-[#333] p-5 sm:p-6 shadow-xs space-y-4"
                 >
                   <div className="border-b border-gray-100 dark:border-[#2C2C2C] pb-3 flex items-center gap-2.5">
                     <span className="w-7 h-7 rounded-lg bg-[#2878C8] text-white font-black text-xs flex items-center justify-center shrink-0">
@@ -1388,7 +1388,7 @@ export const TopicLearning: React.FC<TopicLearningProps> = ({
           {lessonSubTab === 'concepts' && (
             <div className="space-y-6">
               {/* Yêu cầu cần đạt chuẩn Bộ GD&ĐT */}
-              <section className="bg-white dark:bg-[#1E1E1E] rounded-2xl border border-gray-200/90 dark:border-[#333] p-6 sm:p-7 shadow-xs space-y-4">
+              <section className="bg-white dark:bg-[#1E1E1E] rounded-lg border border-gray-200/90 dark:border-[#333] p-5 sm:p-6 shadow-xs space-y-4">
                 <div className="flex items-center gap-2 pb-3.5 border-b border-gray-100 dark:border-[#2C2C2C]">
                   <Target className="w-5 h-5 text-[#2878C8]" />
                   <h2 className="text-base sm:text-lg font-bold text-gray-900 dark:text-white uppercase tracking-wider">
@@ -1426,7 +1426,7 @@ export const TopicLearning: React.FC<TopicLearningProps> = ({
 
               {/* Khái niệm trọng tâm */}
               {activeTopic.keyConcepts && activeTopic.keyConcepts.length > 0 && (
-                <section className="bg-white dark:bg-[#1E1E1E] rounded-2xl border border-gray-200/90 dark:border-[#333] p-6 sm:p-7 shadow-xs space-y-5">
+                <section className="bg-white dark:bg-[#1E1E1E] rounded-lg border border-gray-200/90 dark:border-[#333] p-5 sm:p-6 shadow-xs space-y-5">
                   <div className="flex items-center gap-2 pb-3.5 border-b border-gray-100 dark:border-[#2C2C2C]">
                     <Layers className="w-5 h-5 text-[#2878C8]" />
                     <h2 className="text-base sm:text-lg font-bold text-gray-900 dark:text-white uppercase tracking-wider">
@@ -1436,7 +1436,7 @@ export const TopicLearning: React.FC<TopicLearningProps> = ({
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
                     {activeTopic.keyConcepts.map((kc, i) => (
-                      <div key={i} className="p-5 sm:p-6 rounded-2xl border border-gray-150 dark:border-[#2C2C2C] bg-gray-50/60 dark:bg-[#252525] space-y-2.5">
+                      <div key={i} className="p-4 sm:p-5 rounded-md border border-gray-150 dark:border-[#2C2C2C] bg-gray-50/60 dark:bg-[#252525] space-y-2.5">
                         <h3 className="text-base sm:text-lg font-bold text-[#2878C8] dark:text-[#60A5FA]">
                           {kc.term}
                         </h3>
@@ -1456,7 +1456,7 @@ export const TopicLearning: React.FC<TopicLearningProps> = ({
 
               {/* Tình huống khởi động */}
               {activeTopic.warmUp && (
-                <section className="p-5 sm:p-6 rounded-2xl border border-amber-200 dark:border-amber-900/40 bg-amber-50/40 dark:bg-amber-950/20 space-y-3">
+                <section className="p-4 sm:p-5 rounded-md border border-amber-200 dark:border-amber-900/40 bg-amber-50/40 dark:bg-amber-950/20 space-y-3">
                   <div className="flex items-center gap-2 text-amber-800 dark:text-amber-300 font-bold text-sm">
                     <Compass className="w-4.5 h-4.5" />
                     <span>Tình huống khởi động liên hệ thực tế</span>
@@ -1476,7 +1476,7 @@ export const TopicLearning: React.FC<TopicLearningProps> = ({
           {lessonSubTab === 'notes' && (
             <div className="space-y-6">
               {/* Ghi nhớ cốt lõi */}
-              <section className="bg-white dark:bg-[#1E1E1E] rounded-2xl border border-gray-200/90 dark:border-[#333] p-6 sm:p-7 shadow-xs space-y-4">
+              <section className="bg-white dark:bg-[#1E1E1E] rounded-lg border border-gray-200/90 dark:border-[#333] p-5 sm:p-6 shadow-xs space-y-4">
                 <div className="flex items-center gap-2 pb-3.5 border-b border-gray-100 dark:border-[#2C2C2C]">
                   <Bookmark className="w-5 h-5 text-[#2878C8]" />
                   <h2 className="text-base sm:text-lg font-bold text-gray-900 dark:text-white uppercase tracking-wider">
@@ -1501,7 +1501,7 @@ export const TopicLearning: React.FC<TopicLearningProps> = ({
 
               {/* Bẫy đề thi & Mẹo làm bài */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                <section className="p-5 sm:p-6 rounded-2xl bg-amber-50/60 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/40 space-y-3.5 shadow-2xs">
+                <section className="p-4 sm:p-5 rounded-md bg-amber-50/60 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/40 space-y-3.5 shadow-2xs">
                   <div className="flex items-center gap-2 text-amber-900 dark:text-amber-300 font-bold text-base border-b border-amber-200/60 pb-2.5">
                     <AlertTriangle className="w-5 h-5 text-amber-600" />
                     <span>Bẫy đề thi hay nhầm lẫn</span>
@@ -1516,7 +1516,7 @@ export const TopicLearning: React.FC<TopicLearningProps> = ({
                   </ul>
                 </section>
 
-                <section className="p-5 sm:p-6 rounded-2xl bg-blue-50/60 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900/40 space-y-3.5 shadow-2xs">
+                <section className="p-4 sm:p-5 rounded-md bg-blue-50/60 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900/40 space-y-3.5 shadow-2xs">
                   <div className="flex items-center gap-2 text-[#2878C8] dark:text-[#60A5FA] font-bold text-base border-b border-blue-200/60 pb-2.5">
                     <Lightbulb className="w-5 h-5 text-[#2878C8]" />
                     <span>Kinh nghiệm & Mẹo điểm cao</span>
@@ -1534,7 +1534,7 @@ export const TopicLearning: React.FC<TopicLearningProps> = ({
 
               {/* Tình huống thực tế */}
               {activeTopic.application?.realLife && (
-                <section className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#1E1E1E] border border-gray-200 dark:border-[#333] shadow-xs space-y-3">
+                <section className="p-4 sm:p-5 rounded-md bg-white dark:bg-[#1E1E1E] border border-gray-200 dark:border-[#333] shadow-xs space-y-3">
                   <div className="flex items-center gap-2 text-gray-900 dark:text-white font-bold text-sm">
                     <Globe className="w-4.5 h-4.5 text-[#2878C8]" />
                     <span>Ứng dụng thực tế đời sống</span>
@@ -1547,10 +1547,10 @@ export const TopicLearning: React.FC<TopicLearningProps> = ({
 
           {/* SUB-TAB 4: LUYỆN TẬP TRẮC NGHIỆM */}
           {lessonSubTab === 'quiz' && (
-            <div className="bg-white dark:bg-[#1E1E1E] rounded-2xl border border-gray-200 dark:border-[#333] p-6 sm:p-7 shadow-xs space-y-6">
+            <div className="bg-white dark:bg-[#1E1E1E] rounded-lg border border-gray-200 dark:border-[#333] p-5 sm:p-6 shadow-xs space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-4 border-b border-gray-200 dark:border-[#333] pb-5">
                 <div>
-                  <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-blue-50 text-[#2878C8] dark:bg-blue-950/60 dark:text-[#60A5FA]">
+                  <span className="px-2.5 py-1 rounded-[4px] text-xs font-bold bg-blue-50 text-[#2878C8] dark:bg-blue-950/60 dark:text-[#60A5FA]">
                     Đề Chuẩn Trích 100% Sách Ôn Thi Tốt Nghiệp (Bộ GD&ĐT)
                   </span>
                   <h2 className="text-xl sm:text-2xl font-black text-gray-900 dark:text-white mt-2">
@@ -1570,7 +1570,7 @@ export const TopicLearning: React.FC<TopicLearningProps> = ({
 
               {/* Score result banner */}
               {submittedQuiz && (
-                <div className="p-5 rounded-2xl bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-950/40 dark:to-indigo-950/40 border border-blue-200 dark:border-blue-800 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xs">
+                <div className="p-4 sm:p-5 rounded-lg bg-blue-50/60 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xs">
                   <div className="flex items-center gap-3.5">
                     <div className="w-12 h-12 rounded-xl bg-[#2878C8] text-white flex items-center justify-center font-black text-xl shadow-xs">
                       {Math.round((quizScore / (activeTopic.practiceQuestions?.length || 1)) * 10)}
@@ -1602,7 +1602,7 @@ export const TopicLearning: React.FC<TopicLearningProps> = ({
                   return (
                     <div
                       key={q.id}
-                      className={`p-5 sm:p-6 rounded-2xl border transition-all ${
+                      className={`p-4 sm:p-5 rounded-lg border transition-all ${
                         submittedQuiz
                           ? isCorrect
                             ? 'border-emerald-300 bg-emerald-50/30 dark:border-emerald-800 dark:bg-emerald-950/20'
@@ -1711,7 +1711,7 @@ export const TopicLearning: React.FC<TopicLearningProps> = ({
           )}
 
           {/* Bottom Next/Prev Topic Navigation Footer */}
-          <div className="p-4 rounded-2xl bg-white dark:bg-[#1E1E1E] border border-gray-200 dark:border-[#333] flex items-center justify-between gap-3 shadow-xs">
+          <div className="p-4 rounded-lg bg-white dark:bg-[#1E1E1E] border border-gray-200 dark:border-[#333] flex items-center justify-between gap-3 shadow-xs">
             <button
               disabled={!prevTopicId}
               onClick={() => {
@@ -1765,7 +1765,7 @@ export const TopicLearning: React.FC<TopicLearningProps> = ({
           onClick={() => setPreviewImage(null)}
         >
           <div
-            className="relative max-w-4xl max-h-[92vh] w-full bg-white dark:bg-[#1E1E1E] rounded-2xl overflow-hidden shadow-2xl flex flex-col border border-gray-700/30"
+            className="relative max-w-4xl max-h-[92vh] w-full bg-white dark:bg-[#1E1E1E] rounded-lg overflow-hidden shadow-lg flex flex-col border border-gray-700/30"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between px-4 py-3 border-b border-gray-200 dark:border-[#333] bg-gray-50 dark:bg-[#252525]">

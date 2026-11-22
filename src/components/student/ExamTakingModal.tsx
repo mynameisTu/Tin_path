@@ -429,7 +429,7 @@ export const ExamTakingModal: React.FC<ExamTakingModalProps> = ({
       {/* ── PRE-EXAM INSTRUCTION & ANTI-CHEAT WARNING MODAL (Image 1) ── */}
       {examPhase === 'warning' && (
         <div className="fixed inset-0 z-[100] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-[#121620] border border-gray-800/80 rounded-2xl p-6 sm:p-8 max-w-lg w-full shadow-2xl space-y-6 text-white my-auto animate-in fade-in zoom-in-95 duration-200">
+          <div className="bg-[#121620] border border-gray-800/80 rounded-lg p-6 sm:p-8 max-w-lg w-full shadow-xl space-y-6 text-white my-auto animate-in fade-in zoom-in-95 duration-200">
             {/* Header Title */}
             <div className="text-center space-y-1.5 border-b border-gray-800/60 pb-5">
               <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
@@ -526,7 +526,7 @@ export const ExamTakingModal: React.FC<ExamTakingModalProps> = ({
       {/* ── FULLSCREEN EXIT WARNING OVERLAY (Image 3) ── */}
       {showFullscreenWarning && !isSubmitted && examPhase === 'taking' && (
         <div className="fixed inset-0 z-[200] bg-black/90 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="bg-[#121620] border border-red-900/60 rounded-2xl p-7 max-w-sm w-full shadow-2xl text-center space-y-4 animate-in fade-in zoom-in-95 duration-200">
+          <div className="bg-[#121620] border border-red-900/60 rounded-lg p-6 max-w-sm w-full shadow-xl text-center space-y-4 animate-in fade-in zoom-in-95 duration-200">
             <div className="w-16 h-16 rounded-full bg-amber-500/10 border border-amber-500/30 flex items-center justify-center mx-auto">
               <AlertTriangle className="w-9 h-9 text-amber-500" />
             </div>

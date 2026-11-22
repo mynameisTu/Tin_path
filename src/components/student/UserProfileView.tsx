@@ -644,7 +644,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
         {/* ======================================================== */}
         {/* LEFT COLUMN: Profile Identity Card */}
         {/* ======================================================== */}
-        <div className="lg:col-span-4 bg-white dark:bg-[#1E1E1E] rounded-2xl border border-gray-200 dark:border-[#333] p-6 shadow-xs space-y-6">
+        <div className="lg:col-span-4 bg-white dark:bg-[#1E1E1E] rounded-lg border border-gray-200 dark:border-[#333] p-5 shadow-xs space-y-6">
           {/* Hidden Direct File Input for fast device upload */}
           <input
             ref={directFileInputRef}
@@ -863,7 +863,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
               </div>
 
               {/* INTRODUCTION BLOCK */}
-              <div className="bg-white dark:bg-[#1E1E1E] rounded-2xl border border-gray-200 dark:border-[#333] p-6 shadow-xs space-y-3">
+              <div className="bg-white dark:bg-[#1E1E1E] rounded-lg border border-gray-200 dark:border-[#333] p-5 shadow-xs space-y-3">
                 <div className="flex items-center justify-between">
                   <h3 className="text-base font-bold text-gray-900 dark:text-white flex items-center gap-2">
                     <Info className="w-4 h-4 text-[#2878C8]" />
@@ -884,7 +884,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
               </div>
 
               {/* ACTIVITY HEATMAP: LƯỢT HOẠT ĐỘNG CHUYÊN CẦN TRONG 12 THÁNG QUA */}
-              <div className="bg-white dark:bg-[#1E1E1E] rounded-2xl border border-gray-200 dark:border-[#333] p-6 shadow-xs space-y-4">
+              <div className="bg-white dark:bg-[#1E1E1E] rounded-lg border border-gray-200 dark:border-[#333] p-5 shadow-xs space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-gray-100 dark:border-[#2C2C2C]">
                   <div>
                     <h3 className="text-base font-bold text-gray-900 dark:text-white flex items-center gap-2">
@@ -959,7 +959,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
 
           {/* TAB 2: SETTINGS VIEW */}
           {activeTab === 'settings' && (
-            <div className="bg-white dark:bg-[#1E1E1E] rounded-2xl border border-gray-200 dark:border-[#333] p-6 shadow-xs space-y-6">
+            <div className="bg-white dark:bg-[#1E1E1E] rounded-lg border border-gray-200 dark:border-[#333] p-5 shadow-xs space-y-6">
               <div className="pb-4 border-b border-gray-100 dark:border-[#2C2C2C] flex items-center justify-between">
                 <div>
                   <h3 className="text-lg font-bold text-gray-900 dark:text-white flex items-center gap-2">
@@ -979,7 +979,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
 
               <form onSubmit={handleSaveSettings} className="space-y-5 text-sm">
                 {/* Avatar Settings Section */}
-                <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-blue-50/70 via-sky-50/40 to-transparent dark:from-blue-950/20 dark:via-transparent border border-blue-100 dark:border-blue-900/40 flex flex-col sm:flex-row items-center sm:items-start gap-4 sm:gap-5">
+                <div className="p-4 sm:p-5 rounded-md bg-blue-50/60 dark:bg-blue-950/20 border border-blue-100 dark:border-blue-900/40 flex flex-col sm:flex-row items-center sm:items-start gap-4 sm:gap-5">
                   <div className="relative group shrink-0">
                     <div
                       onClick={() => handleOpenAvatarModal('presets')}
@@ -1220,7 +1220,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
       {isAvatarModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-150">
           <div
-            className="w-full max-w-xl bg-white dark:bg-[#1E1E1E] rounded-2xl shadow-2xl border border-gray-200 dark:border-[#333] overflow-hidden flex flex-col max-h-[90vh]"
+            className="w-full max-w-xl bg-white dark:bg-[#1E1E1E] rounded-lg shadow-lg border border-gray-200 dark:border-[#333] overflow-hidden flex flex-col max-h-[90vh]"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
@@ -1365,7 +1365,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                       if (f) handleModalFileSelect(f);
                     }}
                     onClick={() => modalFileInputRef.current?.click()}
-                    className="border-2 border-dashed border-gray-300 dark:border-[#444] hover:border-[#2878C8] dark:hover:border-[#2878C8] rounded-2xl p-7 text-center cursor-pointer transition-colors bg-gray-50/50 dark:bg-[#252525]/50 group"
+                    className="border-2 border-dashed border-gray-300 dark:border-[#444] hover:border-[#2878C8] dark:hover:border-[#2878C8] rounded-lg p-6 text-center cursor-pointer transition-colors bg-gray-50/50 dark:bg-[#252525]/50 group"
                   >
                     <div className="w-12 h-12 rounded-full bg-blue-50 dark:bg-blue-950/50 text-[#2878C8] flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform">
                       <Upload className="w-6 h-6" />
