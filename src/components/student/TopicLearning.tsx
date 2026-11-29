@@ -53,6 +53,7 @@ interface TopicLearningProps {
   onToggleCompleteTopic: (topicId: SubjectTopicId) => void;
   onPracticeTopicQuiz: (topicId: SubjectTopicId) => void;
   onOpenLeaderboard?: () => void;
+  onSelectTopic?: (topicId: SubjectTopicId | null) => void;
 }
 
 /**
@@ -437,6 +438,7 @@ export const TopicLearning: React.FC<TopicLearningProps> = ({
   onToggleCompleteTopic,
   onPracticeTopicQuiz,
   onOpenLeaderboard,
+  onSelectTopic,
 }) => {
   // Mode: 'catalog' (Danh sách bài học dạng thẻ trực quan) OR 'lesson' (Đọc chi tiết bài học đã chọn)
   // Mặc định luôn luôn hiển thị 'catalog' (tất cả các danh mục thẻ) khi vào tab Danh sách bài
@@ -534,12 +536,19 @@ export const TopicLearning: React.FC<TopicLearningProps> = ({
   const prevTopicId = currentIndex > 0 ? allTopicKeys[currentIndex - 1] : null;
   const nextTopicId = currentIndex < allTopicKeys.length - 1 ? allTopicKeys[currentIndex + 1] : null;
 
+  // Back to catalog view
+  const handleBackToCatalog = () => {
+    setViewLayout('catalog');
+    onSelectTopic?.(null);
+  };
+
   // Open a topic from catalog
   const handleOpenTopic = (topicId: SubjectTopicId, tab: 'theory' | 'quiz' = 'theory') => {
     setSelectedTopicId(topicId);
     setLessonSubTab(tab);
     setViewLayout('lesson');
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    onSelectTopic?.(topicId);
   };
 
   // Quiz submission handler
@@ -627,7 +636,7 @@ export const TopicLearning: React.FC<TopicLearningProps> = ({
 
           <div className="inline-flex rounded-lg p-1 bg-gray-100 dark:bg-[#262626] border border-gray-200 dark:border-[#3A3A3A]">
             <button
-              onClick={() => setViewLayout('catalog')}
+              onClick={handleBackToCatalog}
               className={`flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all ${
                 viewLayout === 'catalog'
                   ? 'bg-white dark:bg-[#1E1E1E] text-[#2878C8] dark:text-[#60A5FA] shadow-xs'
@@ -1128,7 +1137,7 @@ export const TopicLearning: React.FC<TopicLearningProps> = ({
           <div className="p-3.5 sm:p-4 rounded-lg bg-white dark:bg-[#1E1E1E] border border-gray-200 dark:border-[#333] shadow-xs flex flex-wrap items-center justify-between gap-3 sticky top-18 z-20 backdrop-blur-md bg-white/95 dark:bg-[#1E1E1E]/95">
             <div className="flex items-center gap-2.5 flex-wrap">
               <button
-                onClick={() => setViewLayout('catalog')}
+                onClick={handleBackToCatalog}
                 className="px-3.5 py-1.5 rounded-md border border-gray-300 dark:border-[#444] text-xs sm:text-sm font-bold text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-[#282828] flex items-center gap-1.5 transition-colors shadow-2xs"
                 title="Quay lại danh sách thẻ"
               >
@@ -1142,7 +1151,11 @@ export const TopicLearning: React.FC<TopicLearningProps> = ({
               <div className="relative inline-flex items-center">
                 <select
                   value={selectedTopicId}
-                  onChange={(e) => setSelectedTopicId(e.target.value as SubjectTopicId)}
+                  onChange={(e) => {
+                    const nextId = e.target.value as SubjectTopicId;
+                    setSelectedTopicId(nextId);
+                    onSelectTopic?.(nextId);
+                  }}
                   className="pl-3 pr-8 py-1.5 rounded-md border border-gray-300 dark:border-[#444] bg-gray-50 dark:bg-[#252525] text-xs sm:text-sm font-bold text-gray-800 dark:text-gray-200 appearance-none focus:outline-none focus:border-[#2878C8] cursor-pointer"
                 >
                   {topicsList.map((t) => (
@@ -1718,6 +1731,7 @@ export const TopicLearning: React.FC<TopicLearningProps> = ({
               onClick={() => {
                 if (prevTopicId) {
                   setSelectedTopicId(prevTopicId);
+                  onSelectTopic?.(prevTopicId);
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }
               }}
@@ -1732,7 +1746,7 @@ export const TopicLearning: React.FC<TopicLearningProps> = ({
             </button>
 
             <button
-              onClick={() => setViewLayout('catalog')}
+              onClick={handleBackToCatalog}
               className="px-4 py-2 rounded-md bg-blue-50 text-[#2878C8] dark:bg-blue-950/60 dark:text-[#60A5FA] font-bold text-xs sm:text-sm hover:bg-blue-100 transition-colors"
             >
               Xem tất cả bài học
@@ -1743,6 +1757,7 @@ export const TopicLearning: React.FC<TopicLearningProps> = ({
               onClick={() => {
                 if (nextTopicId) {
                   setSelectedTopicId(nextTopicId);
+                  onSelectTopic?.(nextTopicId);
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }
               }}

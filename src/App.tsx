@@ -43,6 +43,97 @@ import {
 import { onAuthStateChange, getInitialSession, signOut } from './services/supabaseAuthService';
 import { isSupabaseConfigured } from './services/supabaseClient';
 
+const TAB_ROUTE_MAP: Record<string, string> = {
+  home: '/',
+  learning: '/learning',
+  practice: '/practice',
+  leaderboard: '/leaderboard',
+  personalized_ai: '/ai',
+  code_studio: '/code',
+  profile: '/profile',
+  teacher_overview: '/teacher',
+  teacher_classes: '/teacher/classes',
+  teacher_assignments: '/teacher/assignments',
+  teacher_tests: '/teacher/tests',
+  teacher_materials: '/teacher/materials',
+  teacher_analytics: '/teacher/analytics',
+};
+
+function parseRouteFromLocation(): {
+  tab: string;
+  topicId: SubjectTopicId | null;
+  examId: string | null;
+} {
+  if (typeof window === 'undefined') {
+    return { tab: 'home', topicId: null, examId: null };
+  }
+
+  const pathname = window.location.pathname.replace(/\/$/, '') || '/';
+  const params = new URLSearchParams(window.location.search);
+
+  const tabParam = params.get('tab');
+  const topicParam = params.get('topic') as SubjectTopicId | null;
+  const examParam = params.get('exam');
+
+  if (tabParam && ['home', 'learning', 'practice', 'leaderboard', 'personalized_ai', 'code_studio', 'profile', 'teacher_overview', 'teacher_classes', 'teacher_assignments', 'teacher_tests', 'teacher_materials', 'teacher_analytics'].includes(tabParam)) {
+    return { tab: tabParam, topicId: topicParam, examId: examParam };
+  }
+
+  if (pathname === '/learning') {
+    return { tab: 'learning', topicId: topicParam, examId: null };
+  }
+  if (pathname === '/practice') {
+    return { tab: 'practice', topicId: null, examId: examParam };
+  }
+  if (pathname === '/leaderboard') {
+    return { tab: 'leaderboard', topicId: null, examId: null };
+  }
+  if (pathname === '/ai' || pathname === '/personalized_ai') {
+    return { tab: 'personalized_ai', topicId: null, examId: null };
+  }
+  if (pathname === '/code' || pathname === '/code_studio') {
+    return { tab: 'code_studio', topicId: null, examId: null };
+  }
+  if (pathname === '/profile') {
+    return { tab: 'profile', topicId: null, examId: null };
+  }
+  if (pathname === '/teacher' || pathname === '/teacher/overview') {
+    return { tab: 'teacher_overview', topicId: null, examId: null };
+  }
+  if (pathname === '/teacher/classes') {
+    return { tab: 'teacher_classes', topicId: null, examId: null };
+  }
+  if (pathname === '/teacher/assignments') {
+    return { tab: 'teacher_assignments', topicId: null, examId: null };
+  }
+  if (pathname === '/teacher/tests') {
+    return { tab: 'teacher_tests', topicId: null, examId: null };
+  }
+  if (pathname === '/teacher/materials') {
+    return { tab: 'teacher_materials', topicId: null, examId: null };
+  }
+  if (pathname === '/teacher/analytics') {
+    return { tab: 'teacher_analytics', topicId: null, examId: null };
+  }
+
+  return { tab: 'home', topicId: null, examId: null };
+}
+
+function buildUrlForRoute(tab: string, topicId?: SubjectTopicId | null, examId?: string | null): string {
+  const basePath = TAB_ROUTE_MAP[tab] || '/';
+  const params = new URLSearchParams();
+
+  if (tab === 'learning' && topicId) {
+    params.set('topic', topicId);
+  }
+  if (tab === 'practice' && examId) {
+    params.set('exam', examId);
+  }
+
+  const queryString = params.toString();
+  return queryString ? `${basePath}?${queryString}` : basePath;
+}
+
 export default function App() {
   // Theme state (mặc định giao diện sáng)
   const [themeMode, setThemeMode] = useState<'light' | 'dark'>(() => storageService.getThemeMode());
@@ -91,17 +182,10 @@ export default function App() {
     }
   };
 
-  // Navigation state (Hỗ trợ mở trực tiếp tab ?tab=code_studio trong tab mới)
-  const [currentTab, setCurrentTab] = useState<string>(() => {
-    if (typeof window !== 'undefined') {
-      const params = new URLSearchParams(window.location.search);
-      if (params.get('tab') === 'code_studio' || window.location.pathname === '/code') {
-        return 'code_studio';
-      }
-    }
-    return 'home';
-  });
-  const [activeTopicId, setActiveTopicId] = useState<SubjectTopicId | null>(null);
+  // Navigation & route state from URL
+  const initialRoute = typeof window !== 'undefined' ? parseRouteFromLocation() : { tab: 'home', topicId: null, examId: null };
+  const [currentTab, setCurrentTab] = useState<string>(initialRoute.tab);
+  const [activeTopicId, setActiveTopicId] = useState<SubjectTopicId | null>(initialRoute.topicId);
 
   // Completed topics record
   const [completedTopics, setCompletedTopics] = useState<Record<SubjectTopicId, boolean>>(() =>
@@ -116,7 +200,12 @@ export default function App() {
   );
 
   // Modals state
-  const [activeExam, setActiveExam] = useState<Exam | null>(null);
+  const [activeExam, setActiveExam] = useState<Exam | null>(() => {
+    if (initialRoute.examId) {
+      return OFFICIAL_EXAMS.find((e) => e.id === initialRoute.examId) || null;
+    }
+    return null;
+  });
   const [isExamPracticeMode, setIsExamPracticeMode] = useState<boolean>(false);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [isGoogleHubOpen, setIsGoogleHubOpen] = useState(false);
@@ -127,24 +216,99 @@ export default function App() {
   const [isGoogleLoggedIn, setIsGoogleLoggedIn] = useState(false);
   const [isSigningIn, setIsSigningIn] = useState(false);
 
+  // Centralized Navigation helper with Browser History (Push/Replace)
+  const navigateTo = (
+    tab: string,
+    options?: {
+      topicId?: SubjectTopicId | null;
+      examId?: string | null;
+      replace?: boolean;
+      skipHistory?: boolean;
+    }
+  ) => {
+    const nextTopicId = options?.topicId !== undefined ? options.topicId : null;
+    const nextExamId = options?.examId !== undefined ? options.examId : null;
+
+    setCurrentTab(tab);
+    setActiveTopicId(nextTopicId);
+
+    if (nextExamId) {
+      const found = OFFICIAL_EXAMS.find((e) => e.id === nextExamId);
+      if (found) {
+        setActiveExam(found);
+      }
+    } else if (options?.examId === null) {
+      setActiveExam(null);
+    }
+
+    if (tab !== 'leaderboard') {
+      setIsLeaderboardOpen(false);
+    }
+
+    if (typeof window !== 'undefined' && !options?.skipHistory) {
+      const targetUrl = buildUrlForRoute(tab, nextTopicId, nextExamId);
+      const currentUrl = window.location.pathname + window.location.search;
+      if (targetUrl !== currentUrl) {
+        if (options?.replace) {
+          window.history.replaceState({ tab, topicId: nextTopicId, examId: nextExamId }, '', targetUrl);
+        } else {
+          window.history.pushState({ tab, topicId: nextTopicId, examId: nextExamId }, '', targetUrl);
+        }
+      }
+    }
+  };
+
   // Initialize theme
   useEffect(() => {
     storageService.setThemeMode(themeMode);
   }, [themeMode]);
 
-  // Synchronize browser history / URL path
+  // Synchronize browser history / URL path (Backward & Forward browser arrows)
   useEffect(() => {
     const handlePopState = () => {
-      const path = window.location.pathname;
-      if (path === '/login') {
-        setAuthView('login');
-      } else {
-        setAuthView('landing');
+      // 1. Nếu chưa đăng nhập: đồng bộ authView theo URL
+      if (!isLoggedIn) {
+        if (window.location.pathname === '/login') {
+          setAuthView('login');
+        } else {
+          setAuthView('landing');
+        }
+        return;
       }
+
+      // 2. Nếu đã đăng nhập: Nếu lùi trúng /login từ lịch sử cũ, replace ngay về URL hợp lệ
+      if (window.location.pathname === '/login') {
+        const targetUrl = buildUrlForRoute(currentTab, activeTopicId, activeExam?.id);
+        window.history.replaceState(null, '', targetUrl);
+        return;
+      }
+
+      // Đọc URL sau khi người dùng bấm Backward hoặc Forward
+      const route = parseRouteFromLocation();
+      setCurrentTab(route.tab);
+      setActiveTopicId(route.topicId);
+
+      if (route.examId) {
+        const found = OFFICIAL_EXAMS.find((e) => e.id === route.examId);
+        if (found) {
+          setActiveExam(found);
+        } else {
+          setActiveExam(null);
+        }
+      } else {
+        setActiveExam(null);
+      }
+
+      if (route.tab !== 'leaderboard') {
+        setIsLeaderboardOpen(false);
+      }
+      setIsGoogleHubOpen(false);
+      setIsPrivacyOpen(false);
     };
+
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
-  }, []);
+  }, [isLoggedIn, currentTab, activeTopicId, activeExam]);
 
   // Khôi phục session Supabase và kiểm tra trạng thái xác thực
   useEffect(() => {
@@ -208,6 +372,12 @@ export default function App() {
             setIsLoggedIn(true);
             setIsDemoMode(false);
             setIsAuthChecking(false);
+
+            // Nếu người dùng đang ở /login mà đã đăng nhập, thay thế URL ngay bằng URL tab hiện tại
+            if (typeof window !== 'undefined' && window.location.pathname === '/login') {
+              const targetUrl = buildUrlForRoute(initialRoute.tab, initialRoute.topicId, initialRoute.examId);
+              window.history.replaceState(null, '', targetUrl);
+            }
             return;
           }
         }
@@ -220,6 +390,10 @@ export default function App() {
             setIsLoggedIn(true);
             setIsDemoMode(true);
             setIsAuthChecking(false);
+            if (typeof window !== 'undefined' && window.location.pathname === '/login') {
+              const targetUrl = buildUrlForRoute(initialRoute.tab, initialRoute.topicId, initialRoute.examId);
+              window.history.replaceState(null, '', targetUrl);
+            }
             return;
           } else {
             storageService.clearUserProfile();
@@ -299,6 +473,9 @@ export default function App() {
           setUser(profile);
           setIsLoggedIn(true);
           setIsDemoMode(false);
+          if (typeof window !== 'undefined' && window.location.pathname === '/login') {
+            window.history.replaceState(null, '', '/');
+          }
         } else {
           // Người dùng đăng xuất Supabase
           if (!storageService.isDemoMode()) {
@@ -388,11 +565,8 @@ export default function App() {
     setIsDemoMode(true);
     setIsLoggedIn(true);
     setAuthView('landing');
-    if (typeof window !== 'undefined' && window.location.pathname !== '/') {
-      window.history.pushState(null, '', '/');
-    }
-    if (role === 'student') setCurrentTab('home');
-    else setCurrentTab('teacher_overview');
+    const defaultTab = role === 'teacher' ? 'teacher_overview' : 'home';
+    navigateTo(defaultTab, { topicId: null, examId: null, replace: true });
   };
 
   // Handle successful login/registration from RegisterModal or LoginPage
@@ -402,11 +576,8 @@ export default function App() {
     setUser(loggedInUser);
     setIsLoggedIn(true);
     setAuthView('landing');
-    if (typeof window !== 'undefined' && window.location.pathname !== '/') {
-      window.history.pushState(null, '', '/');
-    }
-    if (loggedInUser.role === 'student') setCurrentTab('home');
-    else if (loggedInUser.role === 'teacher') setCurrentTab('teacher_overview');
+    const defaultTab = loggedInUser.role === 'teacher' ? 'teacher_overview' : 'home';
+    navigateTo(defaultTab, { topicId: null, examId: null, replace: true });
   };
 
   // Handle logout - return to landing
@@ -425,6 +596,9 @@ export default function App() {
     storageService.clearUserProfile();
     setUser(INITIAL_EMPTY_PROFILE);
     setAuthView('landing');
+    setCurrentTab('home');
+    setActiveTopicId(null);
+    setActiveExam(null);
     if (typeof window !== 'undefined' && window.location.pathname !== '/') {
       window.history.pushState(null, '', '/');
     }
@@ -459,12 +633,14 @@ export default function App() {
     const found = OFFICIAL_EXAMS.find((e) => e.id === examId) || OFFICIAL_EXAMS[0];
     setIsExamPracticeMode(Boolean(isRetake));
     setActiveExam(found);
+    navigateTo('practice', { examId: found.id });
   };
 
   // Start Custom Generated Exam (AI Remedial / Topic)
   const handleStartCustomExam = (customExam: Exam) => {
     setIsExamPracticeMode(true);
     setActiveExam(customExam);
+    navigateTo('practice', { examId: customExam.id });
   };
 
   // Start Daily 10 Challenge
@@ -484,6 +660,7 @@ export default function App() {
     };
     setIsExamPracticeMode(true);
     setActiveExam(dailyExam);
+    navigateTo('practice', { examId: dailyExam.id });
   };
 
   // Start Topic Custom Quiz
@@ -507,6 +684,7 @@ export default function App() {
     };
     setIsExamPracticeMode(true);
     setActiveExam(topicQuiz);
+    navigateTo('practice', { examId: topicQuiz.id });
   };
 
   // Submit Exam Attempt — ghi vào Supabase nếu là tài khoản thật
@@ -549,16 +727,12 @@ export default function App() {
 
   // Continue topic from dashboard (direct lesson entry)
   const handleContinueTopic = (topicId: string) => {
-    setActiveTopicId(topicId as SubjectTopicId);
-    setCurrentTab('learning');
+    navigateTo('learning', { topicId: topicId as SubjectTopicId });
   };
 
   // Switch tab from Navbar or other navigation
-  const handleSelectTab = (tab: NavTab) => {
-    if (tab === 'learning') {
-      setActiveTopicId(null);
-    }
-    setCurrentTab(tab);
+  const handleSelectTab = (tab: string) => {
+    navigateTo(tab, { topicId: null, examId: null });
   };
 
   // Màn hình chờ trong lúc kiểm tra session Supabase ban đầu
@@ -586,7 +760,7 @@ export default function App() {
 
   // Nếu người dùng mở trực tiếp link editor trong tab mới, hiển thị thẳng Editor
   if (isDirectEditorMode) {
-    return <CodeStudioHub onNavigateTab={setCurrentTab} />;
+    return <CodeStudioHub onNavigateTab={handleSelectTab} />;
   }
 
   return (
@@ -597,7 +771,7 @@ export default function App() {
           {/* Landing Page always visible underneath */}
           <LandingPage
             user={user}
-            onNavigateTab={setCurrentTab}
+            onNavigateTab={handleSelectTab}
             onOpenAuth={handleOpenAuth}
             onStartDailyChallenge={() => handleOpenAuth('register')}
             onTakeExam={() => handleOpenAuth('register')}
@@ -699,6 +873,7 @@ export default function App() {
                 onToggleCompleteTopic={handleToggleCompleteTopic}
                 onPracticeTopicQuiz={(tId) => handleStartTopicQuiz(tId, 10, 'all')}
                 onOpenLeaderboard={() => setIsLeaderboardOpen(true)}
+                onSelectTopic={(tId) => navigateTo('learning', { topicId: tId })}
               />
             )}
 
@@ -723,12 +898,12 @@ export default function App() {
                 onStartExam={handleStartExam}
                 onStartTopicQuiz={handleStartTopicQuiz}
                 onStartDailyChallenge={handleStartDailyChallenge}
-                onNavigateTab={setCurrentTab}
+                onNavigateTab={handleSelectTab}
               />
             )}
 
             {currentTab === 'leaderboard' && (
-              <Leaderboard currentUser={user} onClose={() => setCurrentTab('home')} />
+              <Leaderboard currentUser={user} onClose={() => handleSelectTab('home')} />
             )}
 
             {currentTab === 'profile' && (
@@ -737,12 +912,12 @@ export default function App() {
                 examAttempts={examAttempts}
                 completedTopics={completedTopics}
                 onUpdateUser={handleSaveProfile}
-                onNavigateTab={setCurrentTab}
+                onNavigateTab={handleSelectTab}
               />
             )}
 
             {currentTab === 'code_studio' && (
-              <CodeStudioHub onNavigateTab={setCurrentTab} />
+              <CodeStudioHub onNavigateTab={handleSelectTab} />
             )}
           </>
         )}
@@ -788,6 +963,7 @@ export default function App() {
             onClose={() => {
               setActiveExam(null);
               setIsExamPracticeMode(false);
+              navigateTo('practice', { examId: null, replace: true });
             }}
             exam={activeExam}
             track={user.track}
