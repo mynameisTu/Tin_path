@@ -1,4 +1,5 @@
 import { CodeProblem, SupportedLanguage } from './codeProblemsData';
+import { storageService } from '../../services/storageService';
 
 export interface ExecutionResult {
   output: string;
@@ -61,8 +62,10 @@ const PROGRESS_STORAGE_KEY = 'tinpath_code_judge_progress_v1';
 
 export function getProblemProgressMap(): Record<string, ProblemUserProgress> {
   if (typeof window === 'undefined') return {};
+  const scopedKey = storageService.getUserScopedStorageKey(PROGRESS_STORAGE_KEY);
+  if (!scopedKey) return {};
   try {
-    const raw = localStorage.getItem(PROGRESS_STORAGE_KEY);
+    const raw = localStorage.getItem(scopedKey);
     return raw ? JSON.parse(raw) : {};
   } catch {
     return {};
@@ -92,8 +95,10 @@ export function saveProblemVerdict(
   };
 
   if (typeof window !== 'undefined') {
+    const scopedKey = storageService.getUserScopedStorageKey(PROGRESS_STORAGE_KEY);
+    if (!scopedKey) return map;
     try {
-      localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify(map));
+      localStorage.setItem(scopedKey, JSON.stringify(map));
     } catch {
       // ignore storage quota errors
     }

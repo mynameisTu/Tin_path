@@ -62,6 +62,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
       setIsLoading(true);
       await new Promise((r) => setTimeout(r, 450));
       const demoProfile = isDemoTeacher ? DEMO_TEACHER_PROFILE : DEMO_STUDENT_PROFILE;
+      storageService.setActiveUserId(demoProfile.id);
       storageService.setDemoMode(true);
       storageService.saveUserProfile(demoProfile);
       setIsLoading(false);
@@ -88,6 +89,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
           return;
         }
 
+        storageService.setActiveUserId(authUser.id);
         storageService.setDemoMode(false);
         const remoteProfile = await getProfile(authUser.id);
         const loginUser: UserProfile = remoteProfile || {

@@ -32,6 +32,38 @@ const STORAGE_KEYS = {
   COMMENTS: 'tinpath_exam_comments',
 };
 
+const USER_DATA_PREFIX = 'tinpath_user_data_v1';
+let activeUserId: string | null = null;
+
+function getUserStorageKey(key: string, userId = activeUserId): string | null {
+  if (!userId) return null;
+  return `${USER_DATA_PREFIX}:${encodeURIComponent(userId)}:${key}`;
+}
+
+function getStoredValue<T>(key: string, fallback: T): T {
+  const scopedKey = getUserStorageKey(key);
+  if (!scopedKey) return fallback;
+  try {
+    const data = localStorage.getItem(scopedKey);
+    return data ? JSON.parse(data) : fallback;
+  } catch (error) {
+    console.error(`Không thể đọc dữ liệu cục bộ (${key}):`, error);
+    return fallback;
+  }
+}
+
+function setStoredValue<T>(key: string, value: T): boolean {
+  const scopedKey = getUserStorageKey(key);
+  if (!scopedKey) return false;
+  try {
+    localStorage.setItem(scopedKey, JSON.stringify(value));
+    return true;
+  } catch (error) {
+    console.error(`Không thể lưu dữ liệu cục bộ (${key}):`, error);
+    return false;
+  }
+}
+
 export const INITIAL_EMPTY_PROFILE: UserProfile = {
   id: '',
   email: '',
@@ -73,48 +105,70 @@ export const INITIAL_CLASSROOMS: Classroom[] = [];
 export const INITIAL_ASSIGNMENTS: Assignment[] = [];
 
 export const storageService = {
+  setActiveUserId(userId: string | null): void {
+    activeUserId = userId || null;
+  },
+
+  getActiveUserId(): string | null {
+    return activeUserId;
+  },
+
+  getUserScopedStorageKey(key: string, userId?: string): string | null {
+    return getUserStorageKey(key, userId === undefined ? activeUserId : userId);
+  },
+
   getUserProfile(): UserProfile {
+    const profileKey = getUserStorageKey(STORAGE_KEYS.USER_PROFILE);
+    if (!profileKey) return INITIAL_EMPTY_PROFILE;
     try {
-      const data = localStorage.getItem(STORAGE_KEYS.USER_PROFILE);
+      const data = localStorage.getItem(profileKey);
       if (data) {
         const parsed = JSON.parse(data);
-        // Tự động dọn dẹp profile giả lập cũ tồn đọng trong localStorage của trình duyệt
-        if (
-          parsed &&
-          (parsed.id === 'student_qn_01' ||
-            parsed.id === 'student_01' ||
-            parsed.email === 'fightingalone0408@gmail.com')
-        ) {
-          localStorage.removeItem(STORAGE_KEYS.USER_PROFILE);
-          return INITIAL_EMPTY_PROFILE;
-        }
-        return parsed;
+        return parsed?.id === activeUserId
+          ? { ...INITIAL_EMPTY_PROFILE, ...parsed }
+          : { ...INITIAL_EMPTY_PROFILE };
       }
     } catch (e) {
       console.error(e);
     }
-    return INITIAL_EMPTY_PROFILE;
+    return { ...INITIAL_EMPTY_PROFILE };
   },
 
   isDemoMode(): boolean {
+    const demoKey = getUserStorageKey(STORAGE_KEYS.DEMO_MODE);
+    if (demoKey) {
+      try {
+        return sessionStorage.getItem(demoKey) === 'true';
+      } catch (error) {
+        console.error('Không thể đọc trạng thái demo:', error);
+        return false;
+      }
+    }
+
     try {
-      return (
-        sessionStorage.getItem(STORAGE_KEYS.DEMO_MODE) === 'true' ||
-        localStorage.getItem(STORAGE_KEYS.DEMO_MODE) === 'true'
-      );
-    } catch {
+      for (const id of ['demo_student_qn', 'demo_teacher_qn']) {
+        const key = getUserStorageKey(STORAGE_KEYS.DEMO_MODE, id);
+        if (key && sessionStorage.getItem(key) === 'true') {
+          activeUserId = id;
+          return true;
+        }
+      }
+      return false;
+    } catch (error) {
+      console.error('Không thể đọc trạng thái demo:', error);
       return false;
     }
   },
 
   setDemoMode(enabled: boolean): void {
     try {
-      if (enabled) {
-        sessionStorage.setItem(STORAGE_KEYS.DEMO_MODE, 'true');
-        localStorage.setItem(STORAGE_KEYS.DEMO_MODE, 'true');
-      } else {
-        sessionStorage.removeItem(STORAGE_KEYS.DEMO_MODE);
-        localStorage.removeItem(STORAGE_KEYS.DEMO_MODE);
+      for (const id of ['demo_student_qn', 'demo_teacher_qn']) {
+        const key = getUserStorageKey(STORAGE_KEYS.DEMO_MODE, id);
+        if (key) sessionStorage.removeItem(key);
+      }
+      if (enabled && activeUserId && ['demo_student_qn', 'demo_teacher_qn'].includes(activeUserId)) {
+        const demoKey = getUserStorageKey(STORAGE_KEYS.DEMO_MODE);
+        if (demoKey) sessionStorage.setItem(demoKey, 'true');
       }
     } catch (e) {
       console.error(e);
@@ -122,20 +176,17 @@ export const storageService = {
   },
 
   clearUserProfile(): void {
-    try {
-      localStorage.removeItem(STORAGE_KEYS.USER_PROFILE);
-      sessionStorage.removeItem(STORAGE_KEYS.DEMO_MODE);
-      localStorage.removeItem(STORAGE_KEYS.DEMO_MODE);
-    } catch (e) {
-      console.error(e);
-    }
+    this.setDemoMode(false);
+    activeUserId = null;
   },
 
   saveUserProfile(profile: UserProfile): void {
-    localStorage.setItem(STORAGE_KEYS.USER_PROFILE, JSON.stringify(profile));
+    if (!profile.id || profile.id !== activeUserId) return;
+    setStoredValue(STORAGE_KEYS.USER_PROFILE, profile);
   },
 
   updateRole(role: UserRole): UserProfile {
+    if (!activeUserId) return INITIAL_EMPTY_PROFILE;
     const user = this.getUserProfile();
     const updated = { ...user, role };
     this.saveUserProfile(updated);
@@ -143,20 +194,14 @@ export const storageService = {
   },
 
   getExamAttempts(userId?: string): ExamAttempt[] {
-    try {
-      const data = localStorage.getItem(STORAGE_KEYS.EXAM_ATTEMPTS);
-      if (data) {
-        const attempts: ExamAttempt[] = JSON.parse(data);
-        return userId ? attempts.filter((attempt) => attempt.userId === userId) : [];
-      }
-    } catch (e) {
-      console.error(e);
-    }
-    return [];
+    if (!activeUserId || (userId && userId !== activeUserId)) return [];
+    return getStoredValue<ExamAttempt[]>(STORAGE_KEYS.EXAM_ATTEMPTS, [])
+      .filter((attempt) => attempt.userId === activeUserId);
   },
 
   saveExamAttempt(attempt: ExamAttempt): void {
-    const allAttempts = this.getExamAttemptsFromStorage();
+    if (!activeUserId || attempt.userId !== activeUserId) return;
+    const allAttempts = this.getExamAttempts();
     if (
       allAttempts.some(
         (savedAttempt) =>
@@ -165,7 +210,7 @@ export const storageService = {
     ) return;
     const attempts = allAttempts;
     attempts.unshift(attempt);
-    localStorage.setItem(STORAGE_KEYS.EXAM_ATTEMPTS, JSON.stringify(attempts));
+    setStoredValue(STORAGE_KEYS.EXAM_ATTEMPTS, attempts);
 
     // Update user profile XP and statistics
     const user = this.getUserProfile();
@@ -183,29 +228,20 @@ export const storageService = {
   },
 
   getExamAttemptsFromStorage(): ExamAttempt[] {
-    try {
-      const data = localStorage.getItem(STORAGE_KEYS.EXAM_ATTEMPTS);
-      if (data) return JSON.parse(data);
-    } catch (e) {
-      console.error(e);
-    }
-    return [];
+    return this.getExamAttempts();
   },
 
   getXPTransactions(): XPTransaction[] {
-    try {
-      const data = localStorage.getItem(STORAGE_KEYS.XP_TRANSACTIONS);
-      if (data) return JSON.parse(data);
-    } catch (e) {
-      console.error(e);
-    }
-    return [];
+    if (!activeUserId) return [];
+    return getStoredValue<XPTransaction[]>(STORAGE_KEYS.XP_TRANSACTIONS, [])
+      .filter((transaction) => transaction.userId === activeUserId);
   },
 
   addXPTransaction(tx: XPTransaction): void {
+    if (!activeUserId || tx.userId !== activeUserId) return;
     const list = this.getXPTransactions();
     list.unshift(tx);
-    localStorage.setItem(STORAGE_KEYS.XP_TRANSACTIONS, JSON.stringify(list));
+    setStoredValue(STORAGE_KEYS.XP_TRANSACTIONS, list);
   },
 
   isDailyChallengeCompletedToday(): boolean {
@@ -215,18 +251,16 @@ export const storageService = {
   },
 
   getDailyCompletedDates(): Record<string, boolean> {
-    try {
-      const data = localStorage.getItem(STORAGE_KEYS.DAILY_CHALLENGES);
-      if (data) return JSON.parse(data);
-    } catch (e) {}
-    return {};
+    return getStoredValue<Record<string, boolean>>(STORAGE_KEYS.DAILY_CHALLENGES, {});
   },
 
   recordDailyChallengeCompleted(correctCount: number, xpEarned: number): void {
+    if (!activeUserId) return;
     const today = new Date().toISOString().split('T')[0];
     const map = this.getDailyCompletedDates();
     map[today] = true;
-    localStorage.setItem(STORAGE_KEYS.DAILY_CHALLENGES, JSON.stringify(map));
+    if (!activeUserId) return;
+    setStoredValue(STORAGE_KEYS.DAILY_CHALLENGES, map);
 
     const user = this.getUserProfile();
     user.completedDailyToday = true;
@@ -246,11 +280,7 @@ export const storageService = {
   },
 
   getCompletedTopics(): Record<SubjectTopicId, boolean> {
-    try {
-      const data = localStorage.getItem(STORAGE_KEYS.COMPLETED_TOPICS);
-      if (data) return JSON.parse(data);
-    } catch (e) {}
-    return {
+    return getStoredValue<Record<SubjectTopicId, boolean>>(STORAGE_KEYS.COMPLETED_TOPICS, {
       '12A': false,
       '12B': false,
       '12D': false,
@@ -262,14 +292,16 @@ export const storageService = {
       '11E_ICT': false,
       '11F_CS': false,
       '10_PYTHON': false,
-    };
+    });
   },
 
   toggleTopicCompleted(topicId: SubjectTopicId): boolean {
+    if (!activeUserId) return false;
     const map = this.getCompletedTopics();
     const newState = !map[topicId];
     map[topicId] = newState;
-    localStorage.setItem(STORAGE_KEYS.COMPLETED_TOPICS, JSON.stringify(map));
+    if (!activeUserId) return false;
+    setStoredValue(STORAGE_KEYS.COMPLETED_TOPICS, map);
 
     if (newState) {
       const user = this.getUserProfile();
@@ -288,31 +320,30 @@ export const storageService = {
   },
 
   getClassrooms(): Classroom[] {
-    try {
-      const data = localStorage.getItem(STORAGE_KEYS.CLASSROOMS);
-      if (data) return JSON.parse(data);
-    } catch (e) {}
-    return INITIAL_CLASSROOMS;
+    if (!activeUserId) return INITIAL_CLASSROOMS;
+    return getStoredValue<Classroom[]>(STORAGE_KEYS.CLASSROOMS, [])
+      .filter((classroom) => classroom.teacherId === activeUserId);
   },
 
   addClassroom(cls: Classroom): void {
+    if (!activeUserId || cls.teacherId !== activeUserId) return;
     const list = this.getClassrooms();
     list.unshift(cls);
-    localStorage.setItem(STORAGE_KEYS.CLASSROOMS, JSON.stringify(list));
+    setStoredValue(STORAGE_KEYS.CLASSROOMS, list);
   },
 
   getAssignments(): Assignment[] {
-    try {
-      const data = localStorage.getItem(STORAGE_KEYS.ASSIGNMENTS);
-      if (data) return JSON.parse(data);
-    } catch (e) {}
-    return INITIAL_ASSIGNMENTS;
+    if (!activeUserId) return INITIAL_ASSIGNMENTS;
+    const classrooms = new Set(this.getClassrooms().map((classroom) => classroom.id));
+    return getStoredValue<Assignment[]>(STORAGE_KEYS.ASSIGNMENTS, [])
+      .filter((assignment) => classrooms.has(assignment.classroomId));
   },
 
   addAssignment(assign: Assignment): void {
+    if (!activeUserId || !this.getClassrooms().some((classroom) => classroom.id === assign.classroomId)) return;
     const list = this.getAssignments();
     list.unshift(assign);
-    localStorage.setItem(STORAGE_KEYS.ASSIGNMENTS, JSON.stringify(list));
+    setStoredValue(STORAGE_KEYS.ASSIGNMENTS, list);
   },
 
   getThemeMode(): 'light' | 'dark' {
@@ -368,17 +399,12 @@ export const storageService = {
   },
 
   getDiagnosticReport(): DiagnosticReport | null {
-    try {
-      const data = localStorage.getItem(STORAGE_KEYS.DIAGNOSTIC_REPORT);
-      if (data) return JSON.parse(data);
-    } catch (e) {
-      console.error('Error reading diagnostic report:', e);
-    }
-    return null;
+    return getStoredValue<DiagnosticReport | null>(STORAGE_KEYS.DIAGNOSTIC_REPORT, null);
   },
 
   saveDiagnosticReport(report: DiagnosticReport): void {
-    localStorage.setItem(STORAGE_KEYS.DIAGNOSTIC_REPORT, JSON.stringify(report));
+    if (!activeUserId) return;
+    setStoredValue(STORAGE_KEYS.DIAGNOSTIC_REPORT, report);
 
     const user = this.getUserProfile();
     user.diagnosticScore = report.score;
@@ -396,20 +422,16 @@ export const storageService = {
   },
 
   getRoadmapPlan(): AiRoadmapPlan | null {
-    try {
-      const data = localStorage.getItem(STORAGE_KEYS.ROADMAP_PLAN);
-      if (data) return JSON.parse(data);
-    } catch (e) {
-      console.error('Error reading roadmap plan:', e);
-    }
-    return null;
+    return getStoredValue<AiRoadmapPlan | null>(STORAGE_KEYS.ROADMAP_PLAN, null);
   },
 
   saveRoadmapPlan(plan: AiRoadmapPlan): void {
-    localStorage.setItem(STORAGE_KEYS.ROADMAP_PLAN, JSON.stringify(plan));
+    if (!activeUserId) return;
+    setStoredValue(STORAGE_KEYS.ROADMAP_PLAN, plan);
   },
 
   updateRoadmapDayStatus(dayNumber: number, status: 'todo' | 'in_progress' | 'completed'): AiRoadmapPlan | null {
+    if (!activeUserId) return null;
     const plan = this.getRoadmapPlan();
     if (!plan || !Array.isArray(plan.dailyRoadmap)) return null;
 

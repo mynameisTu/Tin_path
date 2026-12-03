@@ -27,6 +27,7 @@ import {
   PanelLeftOpen,
 } from 'lucide-react';
 import { SupportedLanguage, CodeProblem } from './codeProblemsData';
+import { storageService } from '../../services/storageService';
 import {
   runCodeAsync,
   judgeProblemSubmission,
@@ -313,7 +314,10 @@ export const OnlineCodeEditor: React.FC<OnlineCodeEditorProps> = ({
 
   const handleSaveCode = () => {
     try {
-      const key = `tinpath_saved_code_${problem?.id || 'sandbox'}_${language}`;
+      const key = storageService.getUserScopedStorageKey(
+        `tinpath_saved_code_${problem?.id || 'sandbox'}_${language}`
+      );
+      if (!key) return;
       const payload =
         language === 'web' ? JSON.stringify({ htmlCode, cssCode, jsCode }) : activeCode;
       localStorage.setItem(key, payload);

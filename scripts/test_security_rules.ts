@@ -7,6 +7,8 @@
  */
 import fs from 'fs';
 import path from 'path';
+import { INITIAL_EMPTY_PROFILE, storageService } from '../src/services/storageService';
+import type { AiRoadmapPlan, DiagnosticReport, ExamAttempt, UserProfile } from '../src/types';
 
 let passCount = 0;
 let failCount = 0;
@@ -19,6 +21,156 @@ function assert(condition: boolean, testName: string, detail?: string) {
     console.error(`  ❌ FAIL: ${testName}${detail ? ` -> ${detail}` : ''}`);
     failCount++;
   }
+}
+
+function runUserStorageIsolationTests() {
+  class MemoryStorage implements Storage {
+    private values = new Map<string, string>();
+    get length() { return this.values.size; }
+    clear() { this.values.clear(); }
+    getItem(key: string) { return this.values.get(key) ?? null; }
+    key(index: number) { return [...this.values.keys()][index] ?? null; }
+    removeItem(key: string) { this.values.delete(key); }
+    setItem(key: string, value: string) { this.values.set(key, String(value)); }
+  }
+
+  const localStorage = new MemoryStorage();
+  const sessionStorage = new MemoryStorage();
+  Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: localStorage });
+  Object.defineProperty(globalThis, 'sessionStorage', { configurable: true, value: sessionStorage });
+
+  const userAId = 'user-a-uuid';
+  const userBId = 'user-b-uuid';
+  const legacyTopics = JSON.stringify({ '12A': true });
+  localStorage.setItem('tinpath_completed_topics', legacyTopics);
+  localStorage.setItem('tinpath_user_profile', JSON.stringify({ id: userAId, email: 'legacy@example.test' }));
+
+  storageService.setActiveUserId(userAId);
+  const profileA: UserProfile = {
+    ...INITIAL_EMPTY_PROFILE,
+    id: userAId,
+    email: 'a@example.test',
+    displayName: 'Account A',
+    role: 'teacher',
+  };
+  storageService.saveUserProfile(profileA);
+  storageService.toggleTopicCompleted('12A');
+  storageService.addXPTransaction({
+    id: 'a-xp',
+    userId: userAId,
+    amount: 7,
+    source: 'lesson_complete',
+    description: 'A transaction',
+    timestamp: new Date().toISOString(),
+  });
+  const attemptA: ExamAttempt = {
+    id: 'attempt-a',
+    examId: 'exam-1',
+    examTitle: 'Exam A',
+    userId: userAId,
+    track: 'CS',
+    startedAt: '2026-01-01T10:00:00.000Z',
+    submittedAt: '2026-01-01T11:00:00.000Z',
+    durationSeconds: 3600,
+    totalScore: 8,
+    part1Score: 8,
+    part2Score: 0,
+    correctPart1Count: 8,
+    part2Breakdown: [],
+    answers: {},
+    xpEarned: 10,
+  };
+  storageService.saveExamAttempt(attemptA);
+  storageService.saveDiagnosticReport({
+    id: 'diagnostic-a',
+    score: 8,
+    examTitle: 'Diagnostic A',
+  } as DiagnosticReport);
+  storageService.saveRoadmapPlan({
+    id: 'roadmap-a',
+    createdAt: new Date().toISOString(),
+    targetScore: 8,
+    dailyStudyMinutes: 45,
+    track: 'CS',
+    daysRemaining: 30,
+    examDate: '2026-06-01',
+    assessmentSummary: 'A summary',
+    targetStrategy: 'A strategy',
+    dailyRoadmap: [],
+  } satisfies AiRoadmapPlan);
+  storageService.addClassroom({
+    id: 'class-a',
+    name: 'Class A',
+    code: 'A001',
+    grade: '12',
+    schoolName: 'School A',
+    teacherId: userAId,
+    teacherName: 'Account A',
+    studentCount: 0,
+    createdAt: new Date().toISOString(),
+  });
+  storageService.addAssignment({
+    id: 'assignment-a',
+    classroomId: 'class-a',
+    title: 'Assignment A',
+    dueDate: '2026-01-02T00:00:00.000Z',
+    questionCount: 1,
+    allowRetake: false,
+    status: 'active',
+    submissionsCount: 0,
+  });
+
+  storageService.clearUserProfile();
+  storageService.setActiveUserId(userBId);
+  const profileB: UserProfile = { ...INITIAL_EMPTY_PROFILE, id: userBId, email: 'b@example.test' };
+  storageService.saveUserProfile(profileB);
+  assert(
+    storageService.getUserProfile().id === userBId &&
+      storageService.getCompletedTopics()['12A'] === false &&
+      storageService.getXPTransactions().length === 0 &&
+      storageService.getExamAttempts(userBId).length === 0 &&
+      storageService.getDiagnosticReport() === null &&
+      storageService.getRoadmapPlan() === null &&
+      storageService.getClassrooms().length === 0 &&
+      storageService.getAssignments().length === 0,
+    'Account B cannot read account A profile, progress, XP, reports, roadmap, exams, classes, or assignments'
+  );
+  storageService.toggleTopicCompleted('12B');
+
+  storageService.clearUserProfile();
+  storageService.setActiveUserId(userAId);
+  assert(
+    storageService.getUserProfile().xp === 80 &&
+      storageService.getCompletedTopics()['12A'] === true &&
+      storageService.getCompletedTopics()['12B'] === false &&
+      storageService.getXPTransactions().some((tx) => tx.id === 'a-xp') &&
+      storageService.getExamAttempts(userAId).some((attempt) => attempt.id === 'attempt-a') &&
+      storageService.getDiagnosticReport()?.id === 'diagnostic-a' &&
+      storageService.getRoadmapPlan()?.id === 'roadmap-a' &&
+      storageService.getClassrooms().some((classroom) => classroom.id === 'class-a') &&
+      storageService.getAssignments().some((assignment) => assignment.id === 'assignment-a'),
+    'Account A data survives logout, account switching, and storage-service reinitialization'
+  );
+  assert(
+    localStorage.getItem('tinpath_completed_topics') === legacyTopics &&
+      JSON.parse(localStorage.getItem('tinpath_user_profile') || '{}').id === userAId,
+    'Unattributed legacy global data remains unchanged and is not imported'
+  );
+
+  storageService.setActiveUserId('demo_student_qn');
+  storageService.setDemoMode(true);
+  storageService.toggleTopicCompleted('12D');
+  storageService.setActiveUserId(userAId);
+  assert(
+    storageService.getCompletedTopics()['12D'] === false &&
+      sessionStorage.getItem(
+        storageService.getUserScopedStorageKey('tinpath_demo_mode', 'demo_student_qn') || ''
+      ) === 'true',
+    'Demo progress remains isolated from a real account and demo state is session-scoped'
+  );
+  storageService.setDemoMode(false);
+  storageService.setActiveUserId(null);
+  assert(!storageService.isDemoMode(), 'Signing into a real account clears stale demo-session markers');
 }
 
 async function runTests() {
@@ -202,11 +354,18 @@ async function runTests() {
   const examModalCode = fs.readFileSync(examModalPath, 'utf8');
   assert(examModalCode.includes('tinpath_exam_draft:'), 'Bài thi lưu bản nháp theo tài khoản và đề thi');
   assert(examModalCode.includes('deadlineRef.current - Date.now()'), 'Đồng hồ tính theo deadline thực');
-  assert(examModalCode.includes('if (submitLockRef.current || isSubmitted) return;'), 'Chặn nộp bài nhiều lần');
+  assert(
+    /submitLockRef\.current\s*\|\|\s*isSubmitted/.test(examModalCode) &&
+      examModalCode.includes('storageService.getActiveUserId() !== userId'),
+    'Chặn nộp bài lặp và chặn nộp dưới sai tài khoản'
+  );
 
   const examPracticePath = path.resolve(process.cwd(), 'src/components/student/ExamPractice.tsx');
   const examPracticeCode = fs.readFileSync(examPracticePath, 'utf8');
   assert(!examPracticeCode.includes('seedTakers'), 'Lượt thi hiển thị không cộng số liệu giả định');
+
+  console.log('\n--- Nhóm 10: Kiểm thử phân vùng dữ liệu người dùng ---');
+  runUserStorageIsolationTests();
 
   console.log('\n============================================================');
   console.log(`KẾT QUẢ KIỂM THỬ: ${passCount} PASSED, ${failCount} FAILED`);

@@ -195,6 +195,7 @@ export const RegisterModal: React.FC<RegisterModalProps> = ({
 
       // Tạo profile local và báo thành công
       const newUser = buildUserProfile(authUser.id);
+      storageService.setActiveUserId(newUser.id);
       storageService.saveUserProfile(newUser);
       setIsLoading(false);
       setStep('success');
@@ -217,6 +218,7 @@ export const RegisterModal: React.FC<RegisterModalProps> = ({
     setIsLoading(true);
     await new Promise((r) => setTimeout(r, 800));
     const newUser = buildUserProfile();
+    storageService.setActiveUserId(newUser.id);
     storageService.saveUserProfile(newUser);
     setIsLoading(false);
     setStep('success');
@@ -243,6 +245,7 @@ export const RegisterModal: React.FC<RegisterModalProps> = ({
         return;
       }
 
+      storageService.setActiveUserId(authUser.id);
       const existingUser = storageService.getUserProfile();
       const loginUser: UserProfile = {
         ...existingUser,
@@ -273,6 +276,7 @@ export const RegisterModal: React.FC<RegisterModalProps> = ({
         return;
       }
       const demoProfile = roleToUse === 'teacher' ? DEMO_TEACHER_PROFILE : DEMO_STUDENT_PROFILE;
+      storageService.setActiveUserId(demoProfile.id);
       storageService.setDemoMode(true);
       storageService.saveUserProfile(demoProfile);
       setIsLoading(false);

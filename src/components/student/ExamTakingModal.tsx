@@ -73,7 +73,7 @@ export const ExamTakingModal: React.FC<ExamTakingModalProps> = ({
   const deadlineRef = useRef<number | null>(null);
   const answersRef = useRef(answers);
   answersRef.current = answers;
-  const draftStorageKey = `tinpath_exam_draft:${encodeURIComponent(userId)}:${encodeURIComponent(exam.id)}`;
+  const draftStorageKey = storageService.getUserScopedStorageKey(`tinpath_exam_draft:${encodeURIComponent(exam.id)}`, userId);
   const currentUser = storageService.getUserProfile();
 
   // Reset states whenever modal opens or exam changes
@@ -86,7 +86,10 @@ export const ExamTakingModal: React.FC<ExamTakingModalProps> = ({
         deadline: number;
       } | null = null;
       try {
-        const rawDraft = localStorage.getItem(draftStorageKey);
+        const rawDraft =
+          draftStorageKey && storageService.getActiveUserId() === userId
+            ? localStorage.getItem(draftStorageKey)
+            : null;
         const parsedDraft = rawDraft ? JSON.parse(rawDraft) : null;
         if (
           parsedDraft &&
@@ -319,6 +322,7 @@ export const ExamTakingModal: React.FC<ExamTakingModalProps> = ({
   useEffect(() => {
     if (!isOpen || isSubmitted || examPhase !== 'taking' || deadlineRef.current === null) return;
     try {
+      if (!draftStorageKey || storageService.getActiveUserId() !== userId) return;
       localStorage.setItem(
         draftStorageKey,
         JSON.stringify({
@@ -457,7 +461,11 @@ export const ExamTakingModal: React.FC<ExamTakingModalProps> = ({
   };
 
   const handleFinalSubmit = () => {
-    if (submitLockRef.current || isSubmitted) return;
+    if (
+      submitLockRef.current ||
+      isSubmitted ||
+      storageService.getActiveUserId() !== userId
+    ) return;
     submitLockRef.current = true;
     const scores = calculateFinalScore();
     const durationSeconds = exam.durationMinutes * 60 - secondsRemaining;
@@ -476,7 +484,9 @@ export const ExamTakingModal: React.FC<ExamTakingModalProps> = ({
     };
 
     try {
-      localStorage.removeItem(draftStorageKey);
+      if (draftStorageKey && storageService.getActiveUserId() === userId) {
+        localStorage.removeItem(draftStorageKey);
+      }
     } catch (err) {
       console.warn('Không thể xóa bản nháp sau khi nộp bài:', err);
     }

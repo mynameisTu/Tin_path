@@ -141,6 +141,8 @@ export default function App() {
 
   // User & role state
   const [user, setUser] = useState<UserProfile>(() => storageService.getUserProfile());
+  const userRef = useRef(user);
+  userRef.current = user;
 
   // Trạng thái kiểm tra session lúc khởi động ứng dụng
   const [isAuthChecking, setIsAuthChecking] = useState<boolean>(true);
@@ -202,7 +204,9 @@ export default function App() {
   const attemptsRequestRef = useRef(0);
 
   const loadExamAttempts = async (profile: UserProfile) => {
+    if (profile.id !== storageService.getActiveUserId()) return;
     const requestId = ++attemptsRequestRef.current;
+    setCompletedTopics(storageService.getCompletedTopics());
     if (isDemoUser(profile) || !isSupabaseConfigured()) {
       setExamAttempts(storageService.getExamAttempts(profile.id));
       return;
@@ -210,9 +214,22 @@ export default function App() {
 
     setExamAttempts([]);
     try {
-      const attempts = await getRemoteExamAttempts(profile.id);
-      if (requestId === attemptsRequestRef.current) {
-        setExamAttempts(attempts);
+      const remoteAttempts = await getRemoteExamAttempts(profile.id);
+      if (
+        requestId === attemptsRequestRef.current &&
+        storageService.getActiveUserId() === profile.id
+      ) {
+        const mergedAttempts = new Map<string, ExamAttempt>();
+        for (const attempt of remoteAttempts) {
+          mergedAttempts.set(`${attempt.examId}:${attempt.startedAt}`, attempt);
+        }
+        for (const attempt of storageService.getExamAttempts(profile.id)) {
+          const key = `${attempt.examId}:${attempt.startedAt}`;
+          if (!mergedAttempts.has(key)) mergedAttempts.set(key, attempt);
+        }
+        setExamAttempts([...mergedAttempts.values()].sort(
+          (a, b) => Date.parse(b.submittedAt) - Date.parse(a.submittedAt)
+        ));
       }
     } catch (err) {
       console.warn('Không thể tải lịch sử làm bài:', err);
@@ -352,18 +369,29 @@ export default function App() {
   // Khôi phục session Supabase và kiểm tra trạng thái xác thực
   useEffect(() => {
     let isMounted = true;
+    let authRequestId = 0;
 
     async function initializeAuthSession() {
+      const initializationRequestId = authRequestId;
+      let currentRequestId = initializationRequestId;
       try {
         if (isSupabaseConfigured()) {
           const authUser = await getInitialSession();
-          if (!isMounted) return;
+          if (!isMounted || authRequestId !== initializationRequestId) return;
 
           if (authUser) {
+            const requestId = ++authRequestId;
+            currentRequestId = requestId;
+            storageService.setActiveUserId(authUser.id);
+            setCompletedTopics(storageService.getCompletedTopics());
+            setExamAttempts([]);
+            setClassrooms([]);
+            setAssignments([]);
             // Đã có phiên đăng nhập Supabase hợp lệ từ trước
             const storedProfile = storageService.getUserProfile();
             const saved = storedProfile.id === authUser.id ? storedProfile : INITIAL_EMPTY_PROFILE;
             let profile = await getProfile(authUser.id);
+            if (!isMounted || authRequestId !== requestId) return;
             if (!profile) {
               // Bảo toàn displayName đã được cập nhật trước đó (không reset về email prefix)
               const preservedDisplayName = saved.displayName && saved.displayName !== 'Học sinh TinPath'
@@ -445,24 +473,29 @@ export default function App() {
         }
 
         // Mặc định: Người dùng chưa đăng nhập -> Hiển thị Landing Page, KHÔNG tự động vào demo
+        storageService.setActiveUserId(null);
         storageService.setDemoMode(false);
         setUser(INITIAL_EMPTY_PROFILE);
         setIsLoggedIn(false);
         setIsDemoMode(false);
+        setCompletedTopics(storageService.getCompletedTopics());
         setExamAttempts([]);
         setClassrooms([]);
         setAssignments([]);
       } catch (err) {
+        if (!isMounted || authRequestId !== currentRequestId) return;
         console.error('Lỗi khi khôi phục session:', err);
+        storageService.setActiveUserId(null);
         storageService.setDemoMode(false);
         setUser(INITIAL_EMPTY_PROFILE);
         setIsLoggedIn(false);
         setIsDemoMode(false);
         setExamAttempts([]);
+        setCompletedTopics(storageService.getCompletedTopics());
         setClassrooms([]);
         setAssignments([]);
       } finally {
-        if (isMounted) {
+        if (isMounted && authRequestId === currentRequestId) {
           setIsAuthChecking(false);
         }
       }
@@ -474,10 +507,22 @@ export default function App() {
     if (isSupabaseConfigured()) {
       const cleanup = onAuthStateChange(async (authUser) => {
         if (!isMounted) return;
+        const requestId = ++authRequestId;
         if (authUser) {
+          if (userRef.current.id && userRef.current.id !== authUser.id) {
+            setIsAuthChecking(true);
+            setUser(INITIAL_EMPTY_PROFILE);
+            setIsLoggedIn(false);
+          }
+          storageService.setActiveUserId(authUser.id);
+          setCompletedTopics(storageService.getCompletedTopics());
+          setExamAttempts([]);
+          setClassrooms([]);
+          setAssignments([]);
           const storedProfile = storageService.getUserProfile();
           const saved = storedProfile.id === authUser.id ? storedProfile : INITIAL_EMPTY_PROFILE;
           let profile = await getProfile(authUser.id);
+          if (!isMounted || authRequestId !== requestId || storageService.getActiveUserId() !== authUser.id) return;
           if (!profile) {
             // Bảo toàn displayName đã được cập nhật trước đó (không reset về email prefix)
             const preservedDisplayName = saved.displayName && saved.displayName !== 'Học sinh TinPath'
@@ -526,19 +571,33 @@ export default function App() {
           setIsDemoMode(false);
           void loadExamAttempts(profile);
           loadLocalTeacherData(profile);
+          setIsAuthChecking(false);
           if (typeof window !== 'undefined' && window.location.pathname === '/login') {
             window.history.replaceState(null, '', '/');
           }
         } else {
           // Người dùng đăng xuất Supabase
-          if (!storageService.isDemoMode()) {
-            setUser(INITIAL_EMPTY_PROFILE);
-            setIsLoggedIn(false);
-            setIsDemoMode(false);
-            setExamAttempts([]);
-            setClassrooms([]);
-            setAssignments([]);
+          if (storageService.isDemoMode()) {
+            const demoProfile = storageService.getUserProfile();
+            if (isDemoUser(demoProfile)) {
+              setUser(demoProfile);
+              setIsLoggedIn(true);
+              setIsDemoMode(true);
+              void loadExamAttempts(demoProfile);
+              loadLocalTeacherData(demoProfile);
+              setIsAuthChecking(false);
+              return;
+            }
           }
+          storageService.setActiveUserId(null);
+          setUser(INITIAL_EMPTY_PROFILE);
+          setIsLoggedIn(false);
+          setIsDemoMode(false);
+          setExamAttempts([]);
+          setCompletedTopics(storageService.getCompletedTopics());
+          setClassrooms([]);
+          setAssignments([]);
+          setIsAuthChecking(false);
         }
       });
       return () => {
@@ -615,6 +674,7 @@ export default function App() {
   // Kích hoạt chế độ Dùng thử (Chỉ khi người dùng chủ động chọn)
   const handleStartDemo = (role: UserRole = 'student') => {
     const demoProfile = role === 'teacher' ? DEMO_TEACHER_PROFILE : DEMO_STUDENT_PROFILE;
+    storageService.setActiveUserId(demoProfile.id);
     storageService.setDemoMode(true);
     storageService.saveUserProfile(demoProfile);
     setUser(demoProfile);
@@ -629,8 +689,10 @@ export default function App() {
 
   // Handle successful login/registration from RegisterModal or LoginPage
   const handleLoginSuccess = (loggedInUser: UserProfile) => {
-    setIsDemoMode(false);
-    storageService.setDemoMode(false);
+    storageService.setActiveUserId(loggedInUser.id);
+    const demoLogin = isDemoUser(loggedInUser);
+    setIsDemoMode(demoLogin);
+    storageService.setDemoMode(demoLogin);
     setUser(loggedInUser);
     setIsLoggedIn(true);
     void loadExamAttempts(loggedInUser);
@@ -643,9 +705,11 @@ export default function App() {
   // Handle logout - return to landing
   const handleLogout = async () => {
     attemptsRequestRef.current += 1;
+    storageService.clearUserProfile();
     setExamAttempts([]);
     setClassrooms([]);
     setAssignments([]);
+    setCompletedTopics(storageService.getCompletedTopics());
     try {
       if (isSupabaseConfigured()) {
         await signOut();
@@ -657,7 +721,6 @@ export default function App() {
     setIsGoogleLoggedIn(false);
     setIsLoggedIn(false);
     setIsDemoMode(false);
-    storageService.clearUserProfile();
     setUser(INITIAL_EMPTY_PROFILE);
     setAuthView('landing');
     setCurrentTab('home');
@@ -754,6 +817,11 @@ export default function App() {
 
   // Submit Exam Attempt — ghi vào Supabase nếu là tài khoản thật
   const handleSubmitAttempt = async (attempt: ExamAttempt) => {
+    if (
+      attempt.userId !== user.id ||
+      attempt.userId !== storageService.getActiveUserId()
+    ) return;
+
     if (attempt.examId.startsWith('daily_')) {
       try {
         const verifyRes = await verifyServerXP({
@@ -761,6 +829,7 @@ export default function App() {
           correctCount: attempt.correctPart1Count,
           totalQuestions: 10,
         });
+        if (attempt.userId !== storageService.getActiveUserId()) return;
         const awardedXP = verifyRes.awardedXP || 80;
         storageService.recordDailyChallengeCompleted(attempt.correctPart1Count, awardedXP);
         if (isSupabaseConfigured() && !isDemoMode && !isDemoUser(user)) {
@@ -773,7 +842,9 @@ export default function App() {
           }).catch(console.error);
         }
       } catch {
-        storageService.recordDailyChallengeCompleted(attempt.correctPart1Count, 80);
+        if (attempt.userId === storageService.getActiveUserId()) {
+          storageService.recordDailyChallengeCompleted(attempt.correctPart1Count, 80);
+        }
       }
     } else {
       // Ghi vào Supabase nếu là tài khoản thật
@@ -786,8 +857,10 @@ export default function App() {
       }
     }
 
-    setExamAttempts(storageService.getExamAttempts(user.id));
-    setUser(storageService.getUserProfile());
+    if (attempt.userId === storageService.getActiveUserId()) {
+      setExamAttempts(storageService.getExamAttempts(attempt.userId));
+      setUser(storageService.getUserProfile());
+    }
   };
 
   // Continue topic from dashboard (direct lesson entry)
@@ -1024,6 +1097,7 @@ export default function App() {
       {activeExam && (
         <Suspense fallback={null}>
           <ExamTakingModal
+            key={user.id}
             isOpen={Boolean(activeExam)}
             onClose={() => {
               setActiveExam(null);

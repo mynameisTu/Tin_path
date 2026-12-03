@@ -15,18 +15,21 @@ import {
   Exam,
 } from '../types';
 import { OFFICIAL_EXAMS } from '../data/officialExamsData';
-import { INITIAL_EMPTY_PROFILE } from './storageService';
+import { INITIAL_EMPTY_PROFILE, storageService } from './storageService';
 
 // ---------------------------------------------------------------------------
 // FALLBACK: Đọc/Ghi localStorage (dùng khi chưa cấu hình Supabase)
 // ---------------------------------------------------------------------------
 const LS = {
   get: <T>(key: string): T | null => {
-    try { return JSON.parse(localStorage.getItem(key) || 'null'); }
+    const scopedKey = storageService.getUserScopedStorageKey(key);
+    if (!scopedKey) return null;
+    try { return JSON.parse(localStorage.getItem(scopedKey) || 'null'); }
     catch { return null; }
   },
   set: <T>(key: string, val: T) => {
-    localStorage.setItem(key, JSON.stringify(val));
+    const scopedKey = storageService.getUserScopedStorageKey(key);
+    if (scopedKey) localStorage.setItem(scopedKey, JSON.stringify(val));
   },
 };
 
@@ -43,6 +46,7 @@ const STORAGE_KEYS = {
 // PROFILE — Lấy hồ sơ người dùng hiện tại
 // ---------------------------------------------------------------------------
 export async function getProfile(userId: string): Promise<UserProfile | null> {
+  if (!userId || storageService.getActiveUserId() !== userId) return null;
   const storedProfile = LS.get<UserProfile>(STORAGE_KEYS.USER_PROFILE);
   const localSaved = storedProfile?.id === userId ? storedProfile : null;
 
@@ -60,17 +64,15 @@ export async function getProfile(userId: string): Promise<UserProfile | null> {
   let authEmail = '';
   let effectiveUserId = userId;
   try {
-    const { data: authData } = await supabase.auth.getUser();
-    if (authData?.user) {
-      effectiveUserId = authData.user.id || userId;
-      authEmail = authData.user.email || '';
-      if (authData.user.user_metadata) {
-        authMetadata = authData.user.user_metadata;
-      }
-    }
+    const { data: authData, error: authError } = await supabase.auth.getUser();
+    if (authError || authData.user?.id !== userId) return null;
+    effectiveUserId = authData.user.id;
+    authEmail = authData.user.email || '';
+    authMetadata = authData.user.user_metadata || {};
   } catch (err) {
-    // ignore
+    return null;
   }
+  if (storageService.getActiveUserId() !== userId) return null;
 
   const { data, error } = await supabase
     .from('profiles')
@@ -78,6 +80,7 @@ export async function getProfile(userId: string): Promise<UserProfile | null> {
     .eq('id', effectiveUserId)
     .maybeSingle();
 
+  if (storageService.getActiveUserId() !== userId) return null;
   const mapped: UserProfile = data ? mapDbProfileToLocal(data) : baseProfile;
 
   // Phân giải thông tin trường học: Bỏ qua placeholder 'Chưa cập nhật trường' nếu có giá trị thật
@@ -128,6 +131,7 @@ export async function updateProfile(
   userId: string,
   updates: Partial<UserProfile>
 ): Promise<boolean> {
+  if (!userId || storageService.getActiveUserId() !== userId) return false;
   // Luôn đồng bộ ngay vào LocalStorage để UI luôn có dữ liệu mới nhất
   const currentLocal = LS.get<UserProfile>(STORAGE_KEYS.USER_PROFILE);
   if (currentLocal?.id === userId) {
@@ -141,13 +145,17 @@ export async function updateProfile(
   // Lấy chính xác user id đang đăng nhập nếu userId truyền vào rỗng
   let effectiveUserId = userId;
   try {
-    const { data: authData } = await supabase.auth.getUser();
-    if (authData?.user?.id) {
-      effectiveUserId = authData.user.id;
-    }
+    const { data: authData, error: authError } = await supabase.auth.getUser();
+    if (
+      authError ||
+      authData.user?.id !== userId ||
+      storageService.getActiveUserId() !== userId
+    ) return false;
+    effectiveUserId = authData.user.id;
   } catch (err) {
-    // ignore
+    return false;
   }
+  if (storageService.getActiveUserId() !== userId) return false;
 
   // 1. Cập nhật user_metadata trong Supabase Auth (lưu trữ an toàn cả username, bio, trường học)
   try {
@@ -162,6 +170,7 @@ export async function updateProfile(
     if (updates.track !== undefined) metaPayload.track = updates.track;
     if (Object.keys(metaPayload).length > 0) {
       await supabase.auth.updateUser({ data: metaPayload });
+      if (storageService.getActiveUserId() !== userId) return false;
     }
   } catch (err) {
     console.warn('Không thể cập nhật auth user_metadata:', err);
@@ -189,6 +198,7 @@ export async function updateProfile(
   if (updates.diagnosticScore !== undefined) safePayload.diagnostic_score = updates.diagnosticScore;
 
   if (effectiveUserId) {
+    if (storageService.getActiveUserId() !== userId || effectiveUserId !== userId) return false;
     const { error } = await supabase
       .from('profiles')
       .update(safePayload)
@@ -211,23 +221,25 @@ function isUuid(str?: string): boolean {
 }
 
 export async function saveExamAttempt(attempt: ExamAttempt): Promise<boolean> {
+  if (!attempt.userId || storageService.getActiveUserId() !== attempt.userId) return false;
   if (!isSupabaseConfigured()) {
     const existing = LS.get<ExamAttempt[]>(STORAGE_KEYS.EXAM_ATTEMPTS) || [];
-    LS.set(STORAGE_KEYS.EXAM_ATTEMPTS, [...existing, attempt]);
+    if (!existing.some((saved) => saved.id === attempt.id)) {
+      LS.set(STORAGE_KEYS.EXAM_ATTEMPTS, [...existing, attempt]);
+    }
     return true;
   }
 
   try {
     let effectiveUserId = attempt.userId;
-    if (!isUuid(effectiveUserId)) {
-      const { data: { user } } = await supabase.auth.getUser();
-      if (user?.id) {
-        effectiveUserId = user.id;
-      } else {
-        console.warn('Không thể lưu exam_attempt vào Supabase: Người dùng chưa đăng nhập tài khoản Supabase thật.');
-        return false;
-      }
-    }
+    const { data: { user }, error: authError } = await supabase.auth.getUser();
+    if (
+        authError ||
+        !user ||
+        user.id !== attempt.userId ||
+        storageService.getActiveUserId() !== attempt.userId
+    ) return false;
+    effectiveUserId = user.id;
 
     const payload: any = {
       exam_id: attempt.examId,
@@ -294,6 +306,7 @@ export async function submitExamAttemptSecure(params: {
 }
 
 export async function getExamAttempts(userId: string): Promise<ExamAttempt[]> {
+  if (!userId || storageService.getActiveUserId() !== userId) return [];
   if (!isSupabaseConfigured()) {
     return (LS.get<ExamAttempt[]>(STORAGE_KEYS.EXAM_ATTEMPTS) || [])
       .filter(a => a.userId === userId);
@@ -305,7 +318,7 @@ export async function getExamAttempts(userId: string): Promise<ExamAttempt[]> {
     .eq('user_id', userId)
     .order('submitted_at', { ascending: false });
 
-  if (error || !data) return [];
+  if (storageService.getActiveUserId() !== userId || error || !data) return [];
 
   return data.map(mapDbAttemptToLocal);
 }
@@ -314,6 +327,7 @@ export async function getExamAttempts(userId: string): Promise<ExamAttempt[]> {
 // XP TRANSACTIONS — Ghi điểm thưởng
 // ---------------------------------------------------------------------------
 export async function addXPTransaction(tx: XPTransaction): Promise<boolean> {
+  if (!tx.userId || storageService.getActiveUserId() !== tx.userId) return false;
   if (!isSupabaseConfigured()) {
     const existing = LS.get<XPTransaction[]>(STORAGE_KEYS.XP_TRANSACTIONS) || [];
     LS.set(STORAGE_KEYS.XP_TRANSACTIONS, [...existing, tx]);
@@ -426,6 +440,7 @@ export async function addExamComment(comment: ExamComment): Promise<boolean> {
 // CLASSROOMS — Lớp học giáo viên
 // ---------------------------------------------------------------------------
 export async function getTeacherClassrooms(teacherId: string): Promise<Classroom[]> {
+  if (!teacherId || storageService.getActiveUserId() !== teacherId) return [];
   if (!isSupabaseConfigured()) {
     return (LS.get<Classroom[]>(STORAGE_KEYS.CLASSROOMS) || [])
       .filter(c => c.teacherId === teacherId);
@@ -437,7 +452,7 @@ export async function getTeacherClassrooms(teacherId: string): Promise<Classroom
     .eq('teacher_id', teacherId)
     .order('created_at', { ascending: false });
 
-  if (error || !data) return [];
+  if (storageService.getActiveUserId() !== teacherId || error || !data) return [];
 
   return data.map(row => ({
     id: row.id,
@@ -453,6 +468,7 @@ export async function getTeacherClassrooms(teacherId: string): Promise<Classroom
 }
 
 export async function saveClassroom(cls: Classroom): Promise<boolean> {
+  if (!cls.teacherId || storageService.getActiveUserId() !== cls.teacherId) return false;
   if (!isSupabaseConfigured()) {
     return true;
   }
@@ -462,6 +478,7 @@ export async function saveClassroom(cls: Classroom): Promise<boolean> {
       const { data: { user } } = await supabase.auth.getUser();
       teacherId = user?.id || '';
     }
+    if (teacherId !== cls.teacherId || storageService.getActiveUserId() !== cls.teacherId) return false;
 
     const payload: any = {
       id: cls.id,
@@ -522,7 +539,11 @@ export async function recordDailyChallengeAttempt(params: {
   xpAwarded?: number;
 }): Promise<boolean> {
   if (!isSupabaseConfigured()) return true;
+  if (!params.userId || storageService.getActiveUserId() !== params.userId) return false;
   try {
+    const { data: { user }, error: authError } = await supabase.auth.getUser();
+    if (authError || !user || user.id !== params.userId) return false;
+
     // 1. Ưu tiên gọi RPC submit_daily_challenge_secure để tính điểm & cấp XP chuẩn phía server
     const { data: rpcData, error: rpcError } = await supabase.rpc('submit_daily_challenge_secure', {
       p_correct_count: params.correctCount,
