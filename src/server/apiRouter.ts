@@ -12,26 +12,90 @@ import {
   generateRagTutorResponse,
   generateRemedialExamFromMistakes,
 } from './gemini.ts';
+import {
+  executeOnJudge0,
+  isJudge0Configured,
+  SandboxProviderError,
+  type SandboxLanguage,
+} from './codeSandbox.ts';
+import {
+  createCodeExecutionRateLimiter,
+  getSupabaseServerConfig,
+  resolveClientAddress,
+  verifySupabaseAccessToken,
+  type CodeExecutionLimiter,
+} from './codeExecutionSecurity.ts';
+
+let codeExecutionRateLimiter: CodeExecutionLimiter | undefined;
+const MAX_CODE_REQUEST_BYTES = 640 * 1024;
+
+class ApiRequestError extends Error {
+  constructor(message: string, readonly statusCode: number) {
+    super(message);
+  }
+}
 
 // Helper to parse JSON body from incoming stream
-async function parseJsonBody(req: IncomingMessage): Promise<any> {
+async function parseJsonBody(
+  req: IncomingMessage,
+  maxBytes = Number.POSITIVE_INFINITY,
+  timeoutMs = 0,
+  signal?: AbortSignal,
+): Promise<any> {
   return new Promise((resolve, reject) => {
     let body = '';
-    req.on('data', chunk => {
+    let bodyBytes = 0;
+    let settled = false;
+    const cleanup = () => {
+      if (timeout) clearTimeout(timeout);
+      req.off('data', onData);
+      req.off('end', onEnd);
+      req.off('error', onError);
+      signal?.removeEventListener('abort', onAbort);
+    };
+    const fail = (error: Error) => {
+      if (settled) return;
+      settled = true;
+      cleanup();
+      if (!req.destroyed) req.resume();
+      reject(error);
+    };
+    const onData = (chunk: Buffer | string) => {
+      bodyBytes += Buffer.byteLength(chunk);
+      if (bodyBytes > maxBytes) {
+        fail(new ApiRequestError('Yêu cầu vượt giới hạn kích thước.', 413));
+        return;
+      }
       body += chunk.toString();
-    });
-    req.on('end', () => {
+    };
+    const onEnd = () => {
+      if (settled) return;
+      settled = true;
+      cleanup();
       try {
         resolve(body ? JSON.parse(body) : {});
-      } catch (err) {
-        reject(err);
+      } catch {
+        reject(new ApiRequestError('Nội dung JSON không hợp lệ.', 400));
       }
-    });
-    req.on('error', err => reject(err));
+    };
+    const onError = (error: Error) => fail(error);
+    const onAbort = () => fail(new ApiRequestError('Yêu cầu đã bị hủy do client disconnect.', 499));
+    const timeout = timeoutMs > 0
+      ? setTimeout(
+          () => fail(new ApiRequestError('Hết thời gian chờ nội dung request.', 408)),
+          timeoutMs,
+        )
+      : null;
+    req.on('data', onData);
+    req.on('end', onEnd);
+    req.on('error', onError);
+    if (signal?.aborted) onAbort();
+    else signal?.addEventListener('abort', onAbort, { once: true });
   });
 }
 
 function sendJson(res: ServerResponse, statusCode: number, data: any) {
+  if (res.destroyed || res.writableEnded) return;
   res.writeHead(statusCode, {
     'Content-Type': 'application/json; charset=utf-8',
   });
@@ -40,6 +104,12 @@ function sendJson(res: ServerResponse, statusCode: number, data: any) {
 
 export async function handleApiRoute(req: IncomingMessage, res: ServerResponse): Promise<boolean> {
   const url = req.url || '';
+  let pathname = url;
+  try {
+    pathname = new URL(url, 'http://localhost').pathname;
+  } catch {
+    // Keep the raw URL so malformed paths return the regular not-found response.
+  }
 
   if (req.method === 'OPTIONS') {
     res.writeHead(204);
@@ -53,7 +123,7 @@ export async function handleApiRoute(req: IncomingMessage, res: ServerResponse):
 
   try {
     // 1. Health check
-    if (url === '/api/health') {
+    if (pathname === '/api/health') {
       sendJson(res, 200, {
         status: 'ok',
         appName: 'TinPath',
@@ -63,12 +133,110 @@ export async function handleApiRoute(req: IncomingMessage, res: ServerResponse):
       return true;
     }
 
-    // Native execution is disabled until an isolated sandbox is configured.
-    if (url === '/api/code/run' && req.method === 'POST') {
-      sendJson(res, 503, {
-        success: false,
-        error: 'Native code execution is unavailable until an isolated sandbox is configured.',
-      });
+    if (pathname === '/api/code/run') {
+      if (req.method !== 'POST') {
+        sendJson(res, 405, { success: false, error: 'Phương thức không được hỗ trợ.' });
+        return true;
+      }
+
+      const supabaseConfig = getSupabaseServerConfig();
+      if (!supabaseConfig) {
+        sendJson(res, 503, {
+          success: false,
+          error: 'Máy chủ chưa cấu hình xác thực Supabase cho dịch vụ chạy code.',
+        });
+        return true;
+      }
+
+      const authorization = req.headers.authorization || '';
+      const bearerMatch = authorization.match(/^Bearer\s+([^\s]+)$/i);
+      if (!bearerMatch) {
+        sendJson(res, 401, { success: false, error: 'Vui lòng đăng nhập để chạy code.' });
+        return true;
+      }
+
+      const userId = await verifySupabaseAccessToken(bearerMatch[1]);
+      if (!userId) {
+        sendJson(res, 401, { success: false, error: 'Phiên đăng nhập không hợp lệ hoặc đã hết hạn.' });
+        return true;
+      }
+
+      if (!isJudge0Configured()) {
+        sendJson(res, 503, {
+          success: false,
+          error: 'Judge0 chưa cấu hình API endpoint/key hoặc chưa xác nhận network isolation.',
+        });
+        return true;
+      }
+
+      let releaseRateSlot: (() => Promise<void>) | null;
+      try {
+        codeExecutionRateLimiter ||= createCodeExecutionRateLimiter();
+        releaseRateSlot = await codeExecutionRateLimiter.acquire(
+          userId,
+          resolveClientAddress(
+            req.socket.remoteAddress,
+            typeof req.headers['x-forwarded-for'] === 'string'
+              ? req.headers['x-forwarded-for']
+              : undefined,
+          ),
+        );
+      } catch {
+        sendJson(res, 503, { success: false, error: 'Bộ giới hạn truy cập hiện không khả dụng.' });
+        return true;
+      }
+      if (!releaseRateSlot) {
+        sendJson(res, 429, { success: false, error: 'Bạn đã gửi quá nhiều yêu cầu chạy code. Vui lòng thử lại sau.' });
+        return true;
+      }
+
+      const executionAbort = new AbortController();
+      const onRequestAborted = () => executionAbort.abort();
+      const onResponseClosed = () => {
+        if (!res.writableEnded) executionAbort.abort();
+      };
+      req.on('aborted', onRequestAborted);
+      res.on('close', onResponseClosed);
+      if (req.aborted || res.destroyed) executionAbort.abort();
+      try {
+        const body = await parseJsonBody(req, MAX_CODE_REQUEST_BYTES, 5000, executionAbort.signal);
+        const language = body?.language;
+        const code = body?.code;
+        const inputs = body?.inputs;
+        if (language !== 'cpp' && language !== 'python') {
+          sendJson(res, 400, { success: false, error: 'Chỉ hỗ trợ C++ và Python.' });
+          return true;
+        }
+        if (
+          typeof code !== 'string' ||
+          !Array.isArray(inputs) ||
+          inputs.length < 1 ||
+          inputs.some((input: unknown) => typeof input !== 'string')
+        ) {
+          sendJson(res, 400, { success: false, error: 'Yêu cầu phải có code và danh sách stdin hợp lệ.' });
+          return true;
+        }
+
+        const results = await executeOnJudge0(
+          language as SandboxLanguage,
+          code,
+          inputs as string[],
+          process.env,
+          fetch,
+          executionAbort.signal,
+        );
+        const compileError = results.find((result) => result.compileError)?.compileError;
+        sendJson(res, 200, {
+          success: true,
+          supported: true,
+          results,
+          ...(compileError ? { compileError } : {}),
+        });
+      } finally {
+        req.off('aborted', onRequestAborted);
+        res.off('close', onResponseClosed);
+        await releaseRateSlot();
+      }
       return true;
     }
 
@@ -255,6 +423,10 @@ export async function handleApiRoute(req: IncomingMessage, res: ServerResponse):
     sendJson(res, 404, { error: 'Không tìm thấy API endpoint' });
     return true;
   } catch (error: any) {
+    if (error instanceof ApiRequestError || error instanceof SandboxProviderError) {
+      sendJson(res, error.statusCode, { success: false, error: error.message });
+      return true;
+    }
     console.error('API Error:', error);
     sendJson(res, 500, {
       success: false,

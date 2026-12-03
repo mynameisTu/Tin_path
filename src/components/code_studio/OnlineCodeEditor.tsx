@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   Play,
   RotateCcw,
@@ -50,7 +50,7 @@ interface OnlineCodeEditorProps {
 
 const DEFAULT_STARTER: Record<SupportedLanguage, { code?: string; html?: string; css?: string; js?: string }> = {
   python: {
-    code: `# TinPath Python 3.11 Sandbox
+    code: `# TinPath Python 3 Sandbox
 a, b = map(int, input().split())
 print(a + b)`,
   },
@@ -206,7 +206,9 @@ export const OnlineCodeEditor: React.FC<OnlineCodeEditorProps> = ({
   const [isRunning, setIsRunning] = useState<boolean>(false);
   const [isJudging, setIsJudging] = useState<boolean>(false);
   const [execResult, setExecResult] = useState<ExecutionResult | null>(null);
+  const runAbortController = useRef<AbortController | null>(null);
   const [judgeResult, setJudgeResult] = useState<JudgeSubmissionResult | null>(null);
+  const [operationError, setOperationError] = useState<string | null>(null);
   const [selectedTestCase, setSelectedTestCase] = useState<TestCaseJudgeResult | null>(null);
   const [savedToast, setSavedToast] = useState<boolean>(false);
 
@@ -227,6 +229,7 @@ export const OnlineCodeEditor: React.FC<OnlineCodeEditorProps> = ({
       setStdin(problem.sampleInput || '');
       setExecResult(null);
       setJudgeResult(null);
+      setOperationError(null);
       setSelectedTestCase(null);
       setProblemTab('statement');
       setShowProblemPane(true);
@@ -251,18 +254,29 @@ export const OnlineCodeEditor: React.FC<OnlineCodeEditorProps> = ({
       setStdin(overrideStdin);
     }
     setIsRunning(true);
+    const controller = new AbortController();
+    runAbortController.current = controller;
+    setOperationError(null);
     setRightBottomTab('console');
     try {
       const res = await runCodeAsync(
         language,
         language === 'python' ? pythonCode : cppCode,
-        inputToUse
+        inputToUse,
+        controller.signal,
       );
       setExecResult(res);
     } finally {
+      if (runAbortController.current === controller) runAbortController.current = null;
       setIsRunning(false);
     }
   };
+
+  const handleCancelRun = () => {
+    runAbortController.current?.abort();
+  };
+
+  useEffect(() => () => runAbortController.current?.abort(), []);
 
   const handleJudgeProblem = async () => {
     if (!problem) {
@@ -270,6 +284,7 @@ export const OnlineCodeEditor: React.FC<OnlineCodeEditorProps> = ({
       return;
     }
     setIsJudging(true);
+    setOperationError(null);
     setShowProblemPane(true);
     setProblemTab('judge');
     try {
@@ -285,6 +300,8 @@ export const OnlineCodeEditor: React.FC<OnlineCodeEditorProps> = ({
       if (onVerdictUpdate) {
         onVerdictUpdate(problem.id, res.verdict, res.score);
       }
+    } catch (error) {
+      setOperationError(error instanceof Error ? error.message : 'Không thể kết nối Sandbox.');
     } finally {
       setIsJudging(false);
     }
@@ -451,7 +468,7 @@ export const OnlineCodeEditor: React.FC<OnlineCodeEditorProps> = ({
           <div className="flex items-center bg-slate-900 p-1 rounded-lg border border-slate-800">
             {(
               [
-                { id: 'python', label: 'Python 3.11' },
+                { id: 'python', label: 'Python 3' },
                 { id: 'cpp', label: 'C++ (GCC 13)' },
                 { id: 'web', label: 'HTML / CSS / JS' },
               ] as { id: SupportedLanguage; label: string }[]
@@ -490,12 +507,14 @@ export const OnlineCodeEditor: React.FC<OnlineCodeEditorProps> = ({
           </button>
 
           <button
-            onClick={() => handleRunCode()}
-            disabled={isRunning || isJudging}
+            onClick={isRunning ? handleCancelRun : () => handleRunCode()}
+            disabled={isJudging}
             className="flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white text-xs font-bold transition-all cursor-pointer disabled:opacity-50"
           >
-            <Play className="w-3.5 h-3.5 text-emerald-400 fill-emerald-400" />
-            {isRunning ? 'Đang chạy...' : 'Chạy thử'}
+            {isRunning
+              ? <XCircle className="w-3.5 h-3.5 text-rose-400" />
+              : <Play className="w-3.5 h-3.5 text-emerald-400 fill-emerald-400" />}
+            {isRunning ? 'Hủy chạy' : 'Chạy thử'}
           </button>
 
           {problem && (
@@ -792,16 +811,31 @@ export const OnlineCodeEditor: React.FC<OnlineCodeEditorProps> = ({
                     </div>
                   ) : !judgeResult ? (
                     <div className="p-8 rounded-lg bg-slate-900/50 border border-slate-800 text-center space-y-3">
-                      <Award className="w-10 h-10 text-emerald-400 mx-auto opacity-80" />
-                      <div className="text-sm font-bold text-white">Chưa có lượt chấm bài nào</div>
-                      <p className="text-xs text-slate-400 max-w-xs mx-auto">
-                        Nhấn nút <strong>"Chấm bài"</strong> trên thanh công cụ để chạy thử nghiệm mã nguồn của bạn qua toàn bộ {problem.testCases?.length || 1} bộ test chuẩn.
+                      {operationError ? (
+                        <>
+                          <AlertTriangle className="w-10 h-10 text-amber-400 mx-auto" />
+                          <div className="text-sm font-bold text-white">Không thể chấm bài</div>
+                          <p className="text-xs text-rose-300 max-w-md mx-auto">{operationError}</p>
+                        </>
+                      ) : (
+                        <>
+                          <Award className="w-10 h-10 text-emerald-400 mx-auto opacity-80" />
+                          <div className="text-sm font-bold text-white">Chưa có lượt chấm bài nào</div>
+                          <p className="text-xs text-slate-400 max-w-xs mx-auto">
+                            Nhấn nút <strong>"Chấm bài"</strong> để chạy code trên Sandbox và so sánh với {problem.testCases?.length || 1} testcase.
+                          </p>
+                        </>
+                      )}
+                      {!operationError && (
+                        <p className="text-xs text-slate-400 max-w-xs mx-auto">
+                          Chạy C++/Python cần đăng nhập Supabase và Sandbox provider đang hoạt động.
                       </p>
+                      )}
                       <button
                         onClick={handleJudgeProblem}
                         className="px-4 py-2 rounded-md bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer"
                       >
-                        Chấm bài ngay
+                        {operationError ? 'Thử lại' : 'Chấm bài ngay'}
                       </button>
                     </div>
                   ) : (
@@ -1118,12 +1152,22 @@ export const OnlineCodeEditor: React.FC<OnlineCodeEditorProps> = ({
                 <div className="flex items-center gap-3 text-xs">
                   <span className="flex items-center gap-1 text-slate-400">
                     <Cpu className="w-3 h-3" />
-                    {execResult.engine === 'native-server' ? 'Native Compiler' : 'Browser Sandbox'}
+                    {execResult.engine === 'judge0-sandbox'
+                      ? 'Judge0 Sandbox'
+                      : execResult.engine === 'browser-sandbox'
+                        ? 'Browser Preview'
+                        : 'Sandbox không khả dụng'}
                   </span>
                   {execResult.error ? (
                     <span className="flex items-center gap-1 text-rose-400 font-bold">
                       <AlertTriangle className="w-3.5 h-3.5" />
-                      Lỗi thực thi
+                      {execResult.errorType === 'compile'
+                        ? 'Lỗi biên dịch'
+                        : execResult.errorType === 'timeout'
+                          ? 'Quá thời gian'
+                          : execResult.errorType === 'unavailable'
+                            ? 'Sandbox không khả dụng'
+                            : 'Lỗi runtime'}
                     </span>
                   ) : (
                     <span className="flex items-center gap-1 text-emerald-400 font-bold">

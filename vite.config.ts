@@ -1,8 +1,7 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
-import { defineConfig, Plugin } from 'vite';
-import 'dotenv/config';
+import { defineConfig, loadEnv, Plugin } from 'vite';
 import { handleApiRoute } from './src/server/apiRouter.ts';
 
 function apiServerPlugin(): Plugin {
@@ -20,7 +19,23 @@ function apiServerPlugin(): Plugin {
   };
 }
 
-export default defineConfig(() => {
+export default defineConfig(({ mode }) => {
+  const fileEnv = loadEnv(mode, process.cwd(), '');
+  const backendEnvKeys = [
+    'SUPABASE_URL',
+    'SUPABASE_ANON_KEY',
+    'JUDGE0_API_URL',
+    'JUDGE0_API_KEY',
+    'JUDGE0_NETWORK_ISOLATION_CONFIRMED',
+    'JUDGE0_CANCEL_SUBMISSIONS',
+    'CODE_EXECUTION_REDIS_REST_URL',
+    'CODE_EXECUTION_REDIS_REST_TOKEN',
+    'CODE_EXECUTION_TRUSTED_PROXY_IPS',
+  ];
+  for (const key of backendEnvKeys) {
+    if (!process.env[key] && fileEnv[key]) process.env[key] = fileEnv[key];
+  }
+
   return {
     plugins: [react(), tailwindcss(), apiServerPlugin()],
     resolve: {
@@ -63,4 +78,3 @@ export default defineConfig(() => {
     },
   };
 });
-

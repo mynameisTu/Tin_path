@@ -1,8 +1,11 @@
 import express from 'express';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import 'dotenv/config';
+import { config as loadDotEnv } from 'dotenv';
 import { handleApiRoute } from './src/server/apiRouter';
+
+loadDotEnv({ path: '.env.local' });
+loadDotEnv({ path: '.env' });
 
 const app = express();
 const PORT = process.env.PORT || 3000;
