@@ -1,5 +1,6 @@
 import express from 'express';
 import path from 'path';
+import { fileURLToPath } from 'url';
 import 'dotenv/config';
 import { handleApiRoute } from './src/server/apiRouter';
 
@@ -16,7 +17,7 @@ app.use(async (req, res, next) => {
 });
 
 // Serve static assets from built Vite client in production
-const distPath = path.resolve(__dirname, 'dist');
+const distPath = path.resolve(path.dirname(fileURLToPath(import.meta.url)), 'dist');
 app.use(express.static(distPath));
 
 app.get('*', (req, res) => {

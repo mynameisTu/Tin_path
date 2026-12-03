@@ -142,10 +142,13 @@ export const storageService = {
     return updated;
   },
 
-  getExamAttempts(): ExamAttempt[] {
+  getExamAttempts(userId?: string): ExamAttempt[] {
     try {
       const data = localStorage.getItem(STORAGE_KEYS.EXAM_ATTEMPTS);
-      if (data) return JSON.parse(data);
+      if (data) {
+        const attempts: ExamAttempt[] = JSON.parse(data);
+        return userId ? attempts.filter((attempt) => attempt.userId === userId) : [];
+      }
     } catch (e) {
       console.error(e);
     }
@@ -153,7 +156,14 @@ export const storageService = {
   },
 
   saveExamAttempt(attempt: ExamAttempt): void {
-    const attempts = this.getExamAttempts();
+    const allAttempts = this.getExamAttemptsFromStorage();
+    if (
+      allAttempts.some(
+        (savedAttempt) =>
+          savedAttempt.id === attempt.id && savedAttempt.userId === attempt.userId
+      )
+    ) return;
+    const attempts = allAttempts;
     attempts.unshift(attempt);
     localStorage.setItem(STORAGE_KEYS.EXAM_ATTEMPTS, JSON.stringify(attempts));
 
@@ -170,6 +180,16 @@ export const storageService = {
       description: `Hoàn thành bài thi ${attempt.examTitle} (${attempt.totalScore.toFixed(2)}đ)`,
       timestamp: new Date().toISOString(),
     });
+  },
+
+  getExamAttemptsFromStorage(): ExamAttempt[] {
+    try {
+      const data = localStorage.getItem(STORAGE_KEYS.EXAM_ATTEMPTS);
+      if (data) return JSON.parse(data);
+    } catch (e) {
+      console.error(e);
+    }
+    return [];
   },
 
   getXPTransactions(): XPTransaction[] {
@@ -611,4 +631,3 @@ export const INITIAL_COMMENTS: ExamComment[] = [
     likes: 7,
   },
 ];
-

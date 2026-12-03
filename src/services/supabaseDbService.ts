@@ -43,7 +43,8 @@ const STORAGE_KEYS = {
 // PROFILE — Lấy hồ sơ người dùng hiện tại
 // ---------------------------------------------------------------------------
 export async function getProfile(userId: string): Promise<UserProfile | null> {
-  const localSaved = LS.get<UserProfile>(STORAGE_KEYS.USER_PROFILE);
+  const storedProfile = LS.get<UserProfile>(STORAGE_KEYS.USER_PROFILE);
+  const localSaved = storedProfile?.id === userId ? storedProfile : null;
 
   const baseProfile: UserProfile = {
     ...INITIAL_EMPTY_PROFILE,
@@ -129,7 +130,7 @@ export async function updateProfile(
 ): Promise<boolean> {
   // Luôn đồng bộ ngay vào LocalStorage để UI luôn có dữ liệu mới nhất
   const currentLocal = LS.get<UserProfile>(STORAGE_KEYS.USER_PROFILE);
-  if (currentLocal) {
+  if (currentLocal?.id === userId) {
     LS.set(STORAGE_KEYS.USER_PROFILE, { ...currentLocal, ...updates });
   }
 

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, Suspense } from 'react';
+import React, { useState, useEffect, useRef, Suspense } from 'react';
 import { Loader2 } from 'lucide-react';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
@@ -34,6 +34,7 @@ import { initAuth, googleSignIn, logout } from './services/firebaseAuth';
 import { verifyServerXP } from './services/geminiClient';
 import {
   getProfile,
+  getExamAttempts as getRemoteExamAttempts,
   saveExamAttempt,
   updateProfile,
   saveClassroom,
@@ -196,8 +197,46 @@ export default function App() {
   const [classrooms, setClassrooms] = useState(() => storageService.getClassrooms());
   const [assignments, setAssignments] = useState(() => storageService.getAssignments());
   const [examAttempts, setExamAttempts] = useState<ExamAttempt[]>(() =>
-    storageService.getExamAttempts()
+    storageService.getExamAttempts(storageService.getUserProfile().id)
   );
+  const attemptsRequestRef = useRef(0);
+
+  const loadExamAttempts = async (profile: UserProfile) => {
+    const requestId = ++attemptsRequestRef.current;
+    if (isDemoUser(profile) || !isSupabaseConfigured()) {
+      setExamAttempts(storageService.getExamAttempts(profile.id));
+      return;
+    }
+
+    setExamAttempts([]);
+    try {
+      const attempts = await getRemoteExamAttempts(profile.id);
+      if (requestId === attemptsRequestRef.current) {
+        setExamAttempts(attempts);
+      }
+    } catch (err) {
+      console.warn('Không thể tải lịch sử làm bài:', err);
+    }
+  };
+
+  const loadLocalTeacherData = (profile: UserProfile) => {
+    if (profile.role !== 'teacher') {
+      setClassrooms([]);
+      setAssignments([]);
+      return;
+    }
+
+    const ownedClassrooms = storageService
+      .getClassrooms()
+      .filter((classroom) => classroom.teacherId === profile.id);
+    const ownedClassroomIds = new Set(ownedClassrooms.map((classroom) => classroom.id));
+    setClassrooms(ownedClassrooms);
+    setAssignments(
+      storageService
+        .getAssignments()
+        .filter((assignment) => ownedClassroomIds.has(assignment.classroomId))
+    );
+  };
 
   // Modals state
   const [activeExam, setActiveExam] = useState<Exam | null>(() => {
@@ -322,7 +361,8 @@ export default function App() {
 
           if (authUser) {
             // Đã có phiên đăng nhập Supabase hợp lệ từ trước
-            const saved = storageService.getUserProfile();
+            const storedProfile = storageService.getUserProfile();
+            const saved = storedProfile.id === authUser.id ? storedProfile : INITIAL_EMPTY_PROFILE;
             let profile = await getProfile(authUser.id);
             if (!profile) {
               // Bảo toàn displayName đã được cập nhật trước đó (không reset về email prefix)
@@ -371,6 +411,8 @@ export default function App() {
             setUser(profile);
             setIsLoggedIn(true);
             setIsDemoMode(false);
+            void loadExamAttempts(profile);
+            loadLocalTeacherData(profile);
             setIsAuthChecking(false);
 
             // Nếu người dùng đang ở /login mà đã đăng nhập, thay thế URL ngay bằng URL tab hiện tại
@@ -389,6 +431,8 @@ export default function App() {
             setUser(saved);
             setIsLoggedIn(true);
             setIsDemoMode(true);
+            void loadExamAttempts(saved);
+            loadLocalTeacherData(saved);
             setIsAuthChecking(false);
             if (typeof window !== 'undefined' && window.location.pathname === '/login') {
               const targetUrl = buildUrlForRoute(initialRoute.tab, initialRoute.topicId, initialRoute.examId);
@@ -405,12 +449,18 @@ export default function App() {
         setUser(INITIAL_EMPTY_PROFILE);
         setIsLoggedIn(false);
         setIsDemoMode(false);
+        setExamAttempts([]);
+        setClassrooms([]);
+        setAssignments([]);
       } catch (err) {
         console.error('Lỗi khi khôi phục session:', err);
         storageService.setDemoMode(false);
         setUser(INITIAL_EMPTY_PROFILE);
         setIsLoggedIn(false);
         setIsDemoMode(false);
+        setExamAttempts([]);
+        setClassrooms([]);
+        setAssignments([]);
       } finally {
         if (isMounted) {
           setIsAuthChecking(false);
@@ -425,7 +475,8 @@ export default function App() {
       const cleanup = onAuthStateChange(async (authUser) => {
         if (!isMounted) return;
         if (authUser) {
-          const saved = storageService.getUserProfile();
+          const storedProfile = storageService.getUserProfile();
+          const saved = storedProfile.id === authUser.id ? storedProfile : INITIAL_EMPTY_PROFILE;
           let profile = await getProfile(authUser.id);
           if (!profile) {
             // Bảo toàn displayName đã được cập nhật trước đó (không reset về email prefix)
@@ -473,6 +524,8 @@ export default function App() {
           setUser(profile);
           setIsLoggedIn(true);
           setIsDemoMode(false);
+          void loadExamAttempts(profile);
+          loadLocalTeacherData(profile);
           if (typeof window !== 'undefined' && window.location.pathname === '/login') {
             window.history.replaceState(null, '', '/');
           }
@@ -482,6 +535,9 @@ export default function App() {
             setUser(INITIAL_EMPTY_PROFILE);
             setIsLoggedIn(false);
             setIsDemoMode(false);
+            setExamAttempts([]);
+            setClassrooms([]);
+            setAssignments([]);
           }
         }
       });
@@ -564,6 +620,8 @@ export default function App() {
     setUser(demoProfile);
     setIsDemoMode(true);
     setIsLoggedIn(true);
+    void loadExamAttempts(demoProfile);
+    loadLocalTeacherData(demoProfile);
     setAuthView('landing');
     const defaultTab = role === 'teacher' ? 'teacher_overview' : 'home';
     navigateTo(defaultTab, { topicId: null, examId: null, replace: true });
@@ -575,6 +633,8 @@ export default function App() {
     storageService.setDemoMode(false);
     setUser(loggedInUser);
     setIsLoggedIn(true);
+    void loadExamAttempts(loggedInUser);
+    loadLocalTeacherData(loggedInUser);
     setAuthView('landing');
     const defaultTab = loggedInUser.role === 'teacher' ? 'teacher_overview' : 'home';
     navigateTo(defaultTab, { topicId: null, examId: null, replace: true });
@@ -582,6 +642,10 @@ export default function App() {
 
   // Handle logout - return to landing
   const handleLogout = async () => {
+    attemptsRequestRef.current += 1;
+    setExamAttempts([]);
+    setClassrooms([]);
+    setAssignments([]);
     try {
       if (isSupabaseConfigured()) {
         await signOut();
@@ -608,6 +672,7 @@ export default function App() {
   const handleSwitchRole = (newRole: UserRole) => {
     const updated = storageService.updateRole(newRole);
     setUser(updated);
+    loadLocalTeacherData(updated);
     if (newRole === 'student') setCurrentTab('home');
     else if (newRole === 'teacher') setCurrentTab('teacher_overview');
   };
@@ -721,7 +786,7 @@ export default function App() {
       }
     }
 
-    setExamAttempts(storageService.getExamAttempts());
+    setExamAttempts(storageService.getExamAttempts(user.id));
     setUser(storageService.getUserProfile());
   };
 
@@ -931,14 +996,14 @@ export default function App() {
             assignments={assignments}
             onAddClassroom={(cls) => {
               storageService.addClassroom(cls);
-              setClassrooms(storageService.getClassrooms());
+              loadLocalTeacherData(user);
               if (isSupabaseConfigured() && !isDemoMode && !isDemoUser(user)) {
                 saveClassroom(cls).catch(console.error);
               }
             }}
             onAddAssignment={(assign) => {
               storageService.addAssignment(assign);
-              setAssignments(storageService.getAssignments());
+              loadLocalTeacherData(user);
               if (isSupabaseConfigured() && !isDemoMode && !isDemoUser(user)) {
                 saveAssignment(assign).catch(console.error);
               }

@@ -184,6 +184,30 @@ async function runTests() {
     assert(hasDemoCheck, 'demoData.ts định nghĩa đầy đủ demo credentials và helper isDemoUser');
   }
 
+  console.log('\n--- Nhóm 9: Kiểm tra ổn định sau audit ---');
+  const apiRouterPath = path.resolve(process.cwd(), 'src/server/apiRouter.ts');
+  const apiRouterCode = fs.readFileSync(apiRouterPath, 'utf8');
+  assert(!apiRouterCode.includes('spawnSync'), 'API không chạy mã người dùng trực tiếp trên máy chủ');
+  assert(!apiRouterCode.includes('Access-Control-Allow-Origin'), 'API không bật CORS wildcard');
+  assert(
+    apiRouterCode.includes('Native code execution is unavailable until an isolated sandbox is configured.'),
+    'API từ chối chạy mã native khi chưa có sandbox'
+  );
+
+  const serverPath = path.resolve(process.cwd(), 'server.ts');
+  const serverCode = fs.readFileSync(serverPath, 'utf8');
+  assert(serverCode.includes('fileURLToPath(import.meta.url)'), 'Server dùng đường dẫn tương thích ES module');
+
+  const examModalPath = path.resolve(process.cwd(), 'src/components/student/ExamTakingModal.tsx');
+  const examModalCode = fs.readFileSync(examModalPath, 'utf8');
+  assert(examModalCode.includes('tinpath_exam_draft:'), 'Bài thi lưu bản nháp theo tài khoản và đề thi');
+  assert(examModalCode.includes('deadlineRef.current - Date.now()'), 'Đồng hồ tính theo deadline thực');
+  assert(examModalCode.includes('if (submitLockRef.current || isSubmitted) return;'), 'Chặn nộp bài nhiều lần');
+
+  const examPracticePath = path.resolve(process.cwd(), 'src/components/student/ExamPractice.tsx');
+  const examPracticeCode = fs.readFileSync(examPracticePath, 'utf8');
+  assert(!examPracticeCode.includes('seedTakers'), 'Lượt thi hiển thị không cộng số liệu giả định');
+
   console.log('\n============================================================');
   console.log(`KẾT QUẢ KIỂM THỬ: ${passCount} PASSED, ${failCount} FAILED`);
   console.log('============================================================\n');

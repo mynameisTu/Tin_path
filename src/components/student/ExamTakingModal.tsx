@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   Clock,
   CheckCircle2,
@@ -69,23 +69,63 @@ export const ExamTakingModal: React.FC<ExamTakingModalProps> = ({
   const [showConfirmSubmit, setShowConfirmSubmit] = useState(false);
   const [isCommentModalOpen, setIsCommentModalOpen] = useState(false);
   const [isMobilePaletteOpen, setIsMobilePaletteOpen] = useState(false);
+  const submitLockRef = useRef(false);
+  const deadlineRef = useRef<number | null>(null);
+  const answersRef = useRef(answers);
+  answersRef.current = answers;
+  const draftStorageKey = `tinpath_exam_draft:${encodeURIComponent(userId)}:${encodeURIComponent(exam.id)}`;
   const currentUser = storageService.getUserProfile();
 
   // Reset states whenever modal opens or exam changes
   useEffect(() => {
     if (isOpen) {
+      let savedDraft: {
+        answers: Record<string, StudentExamAnswer>;
+        flaggedQuestions: Record<string, boolean>;
+        currentQuestionIndex: number;
+        deadline: number;
+      } | null = null;
+      try {
+        const rawDraft = localStorage.getItem(draftStorageKey);
+        const parsedDraft = rawDraft ? JSON.parse(rawDraft) : null;
+        if (
+          parsedDraft &&
+          typeof parsedDraft === 'object' &&
+          parsedDraft.answers &&
+          typeof parsedDraft.answers === 'object' &&
+          Number.isFinite(parsedDraft.deadline)
+        ) {
+          savedDraft = parsedDraft;
+        }
+      } catch (err) {
+        console.warn('Không thể khôi phục bản nháp bài thi:', err);
+      }
+
       setExamPhase(isPracticeMode ? 'taking' : 'warning');
       setFullscreenRequired(!isPracticeMode);
       setShowFullscreenWarning(false);
       setViolationsCount(0);
-      setSecondsRemaining(exam.durationMinutes * 60);
+      deadlineRef.current =
+        savedDraft?.deadline ??
+        (isPracticeMode ? Date.now() + exam.durationMinutes * 60_000 : null);
+      setSecondsRemaining(
+        deadlineRef.current
+          ? Math.max(0, Math.ceil((deadlineRef.current - Date.now()) / 1000))
+          : exam.durationMinutes * 60
+      );
       setIsSubmitted(false);
+      submitLockRef.current = false;
       setCompletedAttempt(null);
-      setAnswers({});
-      setFlaggedQuestions({});
-      setCurrentQuestionIndex(0);
+      setAnswers(savedDraft?.answers || {});
+      setFlaggedQuestions(savedDraft?.flaggedQuestions || {});
+      setCurrentQuestionIndex(
+        Math.min(
+          Math.max(0, savedDraft?.currentQuestionIndex || 0),
+          Math.max(allQuestions.length - 1, 0)
+        )
+      );
     }
-  }, [isOpen, exam.id, isPracticeMode]);
+  }, [isOpen, exam.id, exam.durationMinutes, isPracticeMode, draftStorageKey]);
 
   // Format exam display title
   const getExamDisplayCode = (ex: Exam): string => {
@@ -114,12 +154,18 @@ export const ExamTakingModal: React.FC<ExamTakingModalProps> = ({
     } catch (err) {
       console.warn('Fullscreen request failed:', err);
     }
+    if (deadlineRef.current === null) {
+      deadlineRef.current = Date.now() + exam.durationMinutes * 60_000;
+    }
     setFullscreenRequired(true);
     setExamPhase('taking');
   };
 
   // Start practice exam (retake/review, no fullscreen needed)
   const handleStartPracticeExam = () => {
+    if (deadlineRef.current === null) {
+      deadlineRef.current = Date.now() + exam.durationMinutes * 60_000;
+    }
     setFullscreenRequired(false);
     setExamPhase('taking');
   };
@@ -248,18 +294,44 @@ export const ExamTakingModal: React.FC<ExamTakingModalProps> = ({
   // Timer countdown: only active during taking phase
   useEffect(() => {
     if (!isOpen || isSubmitted || examPhase !== 'taking') return;
-    const interval = setInterval(() => {
-      setSecondsRemaining((prev) => {
-        if (prev <= 1) {
-          clearInterval(interval);
-          handleFinalSubmit(); // Auto submit on 0
-          return 0;
-        }
-        return prev - 1;
-      });
-    }, 1000);
-    return () => clearInterval(interval);
+    if (deadlineRef.current === null) {
+      deadlineRef.current = Date.now() + secondsRemaining * 1000;
+    }
+
+    const updateRemainingTime = () => {
+      const remaining = Math.max(
+        0,
+        Math.ceil((deadlineRef.current! - Date.now()) / 1000)
+      );
+      setSecondsRemaining(remaining);
+      if (remaining === 0) {
+        window.clearInterval(interval);
+        handleFinalSubmit();
+      }
+    };
+
+    let interval = 0;
+    interval = window.setInterval(updateRemainingTime, 250);
+    updateRemainingTime();
+    return () => window.clearInterval(interval);
   }, [isOpen, isSubmitted, examPhase]);
+
+  useEffect(() => {
+    if (!isOpen || isSubmitted || examPhase !== 'taking' || deadlineRef.current === null) return;
+    try {
+      localStorage.setItem(
+        draftStorageKey,
+        JSON.stringify({
+          answers,
+          flaggedQuestions,
+          currentQuestionIndex,
+          deadline: deadlineRef.current,
+        })
+      );
+    } catch (err) {
+      console.warn('Không thể lưu bản nháp bài thi:', err);
+    }
+  }, [isOpen, isSubmitted, examPhase, answers, flaggedQuestions, currentQuestionIndex, draftStorageKey]);
 
   if (!isOpen) return null;
 
@@ -325,12 +397,13 @@ export const ExamTakingModal: React.FC<ExamTakingModalProps> = ({
 
   // Calculate official Ministry of Education scoring
   const calculateFinalScore = () => {
+    const finalAnswers = answersRef.current;
     let part1Score = 0;
     let correctPart1Count = 0;
 
     // Part 1: 0.25 pt per correct answer
     for (const q of exam.part1Questions) {
-      const studentAns = answers[q.id]?.selectedOption;
+      const studentAns = finalAnswers[q.id]?.selectedOption;
       if (studentAns === q.correctAnswer) {
         part1Score += 0.25;
         correctPart1Count += 1;
@@ -345,7 +418,7 @@ export const ExamTakingModal: React.FC<ExamTakingModalProps> = ({
     // 4 statements correct = 1.00 pt
     let part2Score = 0;
     const part2Breakdown = part2Filtered.map((q) => {
-      const selections = answers[q.id]?.trueFalseSelections || {};
+      const selections = finalAnswers[q.id]?.trueFalseSelections || {};
       let correctCount = 0;
       for (const stmt of q.statements) {
         if (selections[stmt.id] === stmt.isCorrect) {
@@ -384,6 +457,8 @@ export const ExamTakingModal: React.FC<ExamTakingModalProps> = ({
   };
 
   const handleFinalSubmit = () => {
+    if (submitLockRef.current || isSubmitted) return;
+    submitLockRef.current = true;
     const scores = calculateFinalScore();
     const durationSeconds = exam.durationMinutes * 60 - secondsRemaining;
 
@@ -397,9 +472,14 @@ export const ExamTakingModal: React.FC<ExamTakingModalProps> = ({
       submittedAt: new Date().toISOString(),
       durationSeconds,
       ...scores,
-      answers,
+      answers: answersRef.current,
     };
 
+    try {
+      localStorage.removeItem(draftStorageKey);
+    } catch (err) {
+      console.warn('Không thể xóa bản nháp sau khi nộp bài:', err);
+    }
     setCompletedAttempt(attempt);
     setIsSubmitted(true);
     setShowFullscreenWarning(false);
@@ -565,7 +645,7 @@ export const ExamTakingModal: React.FC<ExamTakingModalProps> = ({
           <button
             onClick={() => {
               if (!isSubmitted) {
-                if (window.confirm('Bạn có chắc muốn thoát bài thi? Tiến độ hiện tại chưa được lưu.')) {
+                if (window.confirm('Bạn có chắc muốn thoát bài thi? Tiến độ hiện tại đã được lưu trên thiết bị này.')) {
                   handleCloseExam();
                 }
               } else {

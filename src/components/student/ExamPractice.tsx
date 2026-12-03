@@ -94,16 +94,7 @@ export const ExamPractice: React.FC<ExamPracticeProps> = ({
   };
 
   const getExamTakers = (examId: string): number => {
-    const seedTakers: Record<string, number> = {
-      thpt_thu_xa_2026: 18,
-      thuxa_p1_c1: 32,
-      bso_p1_c1: 54,
-      lkh_p1_c1: 27,
-      qtr_p1_c1: 39,
-    };
-    const base = seedTakers[examId] || 18;
-    const attempts = examAttempts.filter((a) => a.examId === examId).length;
-    return base + attempts;
+    return examAttempts.filter((attempt) => attempt.examId === examId).length;
   };
 
   // ---------------------------------------------------------------------------
